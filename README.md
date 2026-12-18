@@ -2,7 +2,11 @@
 
 **A 64-bit RISC-V SoC with a 64×64 INT8 systolic NPU, sized and verified for
 real-time mobile XR — released open, with the RTL, the flow, the layout and
-the evidence, so that anyone can tape it out.**
+the evidence, so that the work can be reproduced and continued.**
+
+Read §2 and §5 before you quote a number: the foundry DRC and antenna decks
+are clean, the global density floors are met, and the **local** density
+windows are not.
 
 PRYZM · <https://pryzm.at> · Apache-2.0
 
