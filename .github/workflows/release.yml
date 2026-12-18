@@ -171,7 +171,18 @@ jobs:
           print("filled die:", size, "bytes, asset sha256", digest)
           print("decompressed sha256", source.hexdigest(), "matches the manifest")
           PY
-          printf "files=%s\n%s\n" "$ASSET" "$MANIFEST" >> "$GITHUB_OUTPUT"
+          # A MULTI-LINE step output uses the delimiter form. The one-line
+          # form ("files=a\nb") is NOT valid: the runner reads the bare
+          # second line as a NEW output named "b", and fails the step with
+          # "Invalid format 'gds/filled-die.gds.gz.manifest.json'" — which
+          # reads like a digest problem and is not one. The digests are
+          # proven above; this is the output syntax.
+          {
+            echo "files<<XR64_ASSET_EOF"
+            echo "$ASSET"
+            echo "$MANIFEST"
+            echo "XR64_ASSET_EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Publish
         uses: softprops/action-gh-release@v2
