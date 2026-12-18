@@ -5,7 +5,7 @@ executed by a person or an agent without asking follow-up questions.
 
 - **Repository:** <https://github.com/pryzmatpl/xr64>
 - **Licence:** Apache-2.0
-- **The tag IS the version.** `v0.2.0` is revision 0.2.0. There is no version
+- **The tag IS the version.** `v0.3.0` is revision 0.3.0. There is no version
   string anywhere else that can disagree with it.
 
 ---
@@ -21,17 +21,21 @@ published with the release.
 **The release ladder.** The PhotonIP open-silicon strategy defines four
 states, and a revision says which one it is:
 
-| state | what it means | XR64 at `v0.2.0` |
+| state | what it means | XR64 at `v0.3.0` |
 |---|---|---|
 | `blueprint-complete` | the spec, the reference package, the bench, the floorplan and the GDS/LEF/DEF are reproducible from the committed generator | **this revision** |
 | `local-verified` | local preconditions pass: wiring, functional bench, a local DRC subset, package completeness, manifest digests | not reached |
 | `tapeout-ready` | every applicable signoff gate passes with independent evidence | **not reached** |
 | `released` | a digest-addressed, immutable release package with human approval | the tag, not the signoff |
 
-`v0.2.0` publishes the `blueprint-complete` rung. **Do not describe a
+`v0.3.0` publishes the `blueprint-complete` rung. **Do not describe a
 `blueprint-complete` revision as tape-out-ready** — the density deck fails
 with 24 violations, LVS has not run, and there is no fabricated part. The
 release workflow's own notes say so, and the README's §5 says so.
+
+`v0.3.0` publishes **two** dies: the filled one and the placed-and-routed
+one. The routed die's own gates do not pass, and its ledger ships with the
+release. Publishing it is not a sign-off claim; the ladder is unchanged.
 
 ---
 
@@ -209,6 +213,8 @@ PY
 | `gds/photonip_xr64_lp.gds` | the **blueprint floorplan** (9 KB), not the filled die |
 | `gds/top_filled.gds.gz` | the **filled die** — the floorplan's geometry plus 1,015,185 fill cells, **not** placed-and-routed — the one the DRC, antenna and density reports were measured on — at `gzip -1 -n` |
 | `gds/filled-die.gds.gz.manifest.json` | the filled die's identity: compressed digest, source digest, and what the asset does not establish |
+| `gds/top_routed.gds.gz` | the **placed-and-routed die** — top cell `photonip_xr64_lp_hardened_routed`, 4554.621 × 7471.621 µm, 232 cells, 2,230,333 placed references — at `gzip -1 -n`. Its own gates do not pass, and it says so. |
+| `gds/routed-die.gds.gz.manifest.json` | the routed die's identity: compressed digest, source digest, and what the asset does not establish |
 | `reports/foundry-drc.lyrdb` | the foundry DRC report — 0 violations |
 | `reports/foundry-antenna.lyrdb` | the foundry antenna report — 0 violations |
 | `reports/density.json` | the **global** density measurement — 9/9 layers inside the window |
@@ -244,14 +250,31 @@ not placed-and-routed." The DRC and density numbers above are real
 measurements **of this filled die** — they say the filled die is clean on
 the foundry deck, not that a routed layout exists.
 
-**It is not the four-chip die.** The run corpus holds a second routed die —
+**The ROUTED die is a different geometry, and it is published too.**
+`gds/top_routed.gds.gz` is the **placed-and-routed** layout: top cell
+`photonip_xr64_lp_hardened_routed`, 4554.621 × 7471.621 µm, 232 cells,
+2,230,333 placed references, source `harden/gds/top_routed.gds`
+(246,452,914 B, sha256 `e32216b9…`), compressed with `gzip -1 -n` to
+39,850,771 B. `gds/routed-die.gds.gz.manifest.json` carries the same two-way
+digest binding, so a reader proves the asset is that die.
+
+It is published **as a routed layout whose own sign-off has not passed**, and
+its evidence ships with it: `reports/routed-die/gates.md` (A not_run, B fail,
+C fail, D fail, E pass), `reports/routed-die/pdn-check.json` (core `VDD` and
+`VSS` **not connected**), `reports/routed-die/top_wns.rpt` (WNS −9.6351 ns),
+`reports/routed-die/top_drc.rpt` (296 violations), and
+`reports/routed-die/antenna-check.rpt` (735 net / 1003 pin violations).
+
+The DRC, antenna and density verdicts above were measured on the **filled**
+die. They are **not** measurements of the routed die, and the two are never
+conflated. `docs/DIE.md` states which report belongs to which die.
+
+**One more routed file exists and is still not published.** The run corpus
+holds a second routed layout,
 `runs/four-chip-showcase/xr64-64/gds/top_routed.gds` (347,747,722 B, sha256
-`d92051af…`). It is a **different design**: its top structure is
-`photonip_xr64_lp_hardened_routed` and it holds 193 structures, against the
-single structure `photonip_xr64_lp` of the die the reports were measured on.
-Publishing it would attach a die that none of this release's reports
-describe. It is not published, and the identity record names the die that
-is.
+`d92051af…`) — a different file from the same run, with a different top
+structure. It is not published, because no report in this release describes
+it and it would attach a die the evidence does not cover.
 
 ---
 

@@ -12,7 +12,12 @@ release manifest pins.
 
 ---
 
-## [Unreleased]
+## [0.3.0] — 2026-12-18
+
+The third public revision. It publishes the **placed-and-routed** die beside
+the filled one, and it publishes the pictures of both. Every entry below is
+about what the release now carries; nothing here claims a sign-off that did
+not happen.
 
 ### Added
 
@@ -69,6 +74,29 @@ release manifest pins.
   picture to a die the release ships. Two new gates: the two-way digest
   binding for both assets, and the sidecar-to-asset check that refuses a
   picture whose sidecar names a geometry the release does not publish.
+- **The release published the wrong die, and said so.** The `0.2.0` release
+  shipped the **filled** die — 1,015,185 fill cells, **zero** placed cell
+  instances — and described it as the "filled, placed-and-routed die". The
+  die that is actually placed and routed was never published. `0.3.0`
+  publishes it, and the two are never conflated again.
+
+### Known limitations at this revision
+
+- The **routed die's** own gates do not pass: the power grid reports core
+  `VDD`/`VSS` **not connected**, timing is WNS −9.6351 ns, six routed layers
+  are outside the density limit, and the antenna deck reports 735 net /
+  1003 pin violations. Its ledger ships with the release
+  (`reports/routed-die/gates.md`).
+- The foundry's **DRC, antenna and density verdicts were measured on the
+  FILLED die**, not on the routed one. They must be re-run against the
+  routed die before they are quoted as properties of it.
+- The foundry's **local density windows fail** with 24 violations; the global
+  floors are met. Both reports ship.
+- **LVS has not run** — the IHP SG13G2 PDK ships no runnable LVS deck.
+- **Multi-corner STA is not closed**, and **IR/EM never ran**.
+- **There is no fabricated part**, so nothing about silicon timing, power or
+  yield is claimed.
+- `camera`, `imu` and `display` are register-file stubs.
 
 ---
 
@@ -233,6 +261,7 @@ anything older.
 
 ---
 
-[Unreleased]: https://github.com/pryzmatpl/xr64/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/pryzmatpl/xr64/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/pryzmatpl/xr64/releases/tag/v0.3.0
 [0.2.0]: https://github.com/pryzmatpl/xr64/releases/tag/v0.2.0
 [0.1.0]: https://github.com/pryzmatpl/xr64/releases/tag/v0.1.0
