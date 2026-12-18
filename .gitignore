@@ -1,0 +1,31 @@
+# Build artefacts
+*.vvp
+*.vcd
+sim.vvp
+sim.log
+simulation.vvp
+
+# The flow's working directory. The routed GDS and DEF are large
+# (hundreds of MB) and are reproduced by running the flow, not shipped.
+harden/netlist/
+harden/pnr/
+harden/gds/
+harden/reports/
+harden/partitions/
+harden/tapeout/
+harden/gpu/
+harden/physical-die.tcl
+harden/die-overrides.tcl
+harden/__pycache__/
+
+# The PDK is downloaded and indexed by commit. It is NEVER redistributed.
+.pdk-cache/
+pdk/
+*.pdk
+
+# Editor and OS noise
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

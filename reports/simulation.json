@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "photonip.device-simulation/v1",
+  "deviceId": "photonip.xr64.lp",
+  "kind": "functional-iss+npu",
+  "clockMHz": 800,
+  "instructions": 187,
+  "cycles": 251,
+  "ipc": 0.7450199203187251,
+  "npu": {
+    "macs": 1840101000000,
+    "macsPerCycle": 4096,
+    "computeCycles": 0,
+    "busyCycles": 0,
+    "utilization": 0.5615542602539062,
+    "peakGops": 6553.6,
+    "achievedGops": 4600.2525,
+    "gopsPerW": 4751.207715539869
+  },
+  "power": {
+    "dynamic": 1278.03131706,
+    "leakage": 101.32323706,
+    "total": 1379.35455412
+  },
+  "memory": {
+    "sramBytes": 262144,
+    "npuSramBytes": 131072,
+    "romBytes": 65536
+  },
+  "notes": [
+    "Functional RV64IM + Zicsr interpreter with a behavioural NPU; not an RTL or gate-level simulation.",
+    "The workload is XRBench (MLSys 2023); the design scenario is ar-assistant.",
+    "The array's peak is 3.277e+12 INT8 MAC/s and the scenario needs 1.840e+12 MAC/s (56% utilisation).",
+    "Power is an architectural estimate: 1379.4 mW against a 3000 mW envelope, junction 59.5 °C.",
+    "The energy assumptions and the break-even table are in the spec's notes and in the power artefact."
+  ]
+}

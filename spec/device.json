@@ -1,0 +1,6208 @@
+{
+  "schemaVersion": "photonip.device-spec/v1",
+  "id": "photonip.xr64.lp",
+  "title": "PRIZM XR64 — low-power 64-bit XR compute subsystem",
+  "profile": {
+    "id": "photonip.xr64.lp",
+    "vendor": "PRIZM",
+    "family": "XR64",
+    "variant": "XR",
+    "title": "PRIZM XR64 — low-power 64-bit XR compute subsystem",
+    "summary": "A 64-bit RISC-V compute subsystem for real-time mobile XR: an RV64IM host, an INT8 systolic NPU and camera/IMU/display interfaces, sized against an XRBench-class workload for a 3 W envelope.",
+    "useCase": "On-device hand, eye and scene understanding plus visual-inertial tracking for a mobile XR headset or glasses.",
+    "isa": "RV64IM",
+    "abi": "lp64",
+    "xlen": 64,
+    "busDataWidth": 64,
+    "addressWidth": 64,
+    "clockMHz": 800,
+    "npuRows": 64,
+    "npuCols": 64,
+    "npuSramKiB": 128,
+    "sramKiB": 256,
+    "romKiB": 64,
+    "pqcAlgorithms": [],
+    "linkKind": "display-and-sensor-link",
+    "tmr": false,
+    "pdkId": "lp3nm-class",
+    "processNodeNm": 3
+  },
+  "compatibility": {
+    "profile": "photonip-xr64",
+    "isa": "RV64IM",
+    "abi": "lp64",
+    "bus": "AXI4-Lite",
+    "busDataWidth": 64,
+    "addressWidth": 64,
+    "debug": "RISC-V Debug 0.13 abstract-command subset",
+    "pdk": "lp3nm-class",
+    "claimed": [
+      "ISA-level interoperability with RV64IM + Zicsr machine-mode software",
+      "AXI4-Lite master/slave integration at 64-bit data width",
+      "A 64-bit physical address space, with a memory region above 4 GiB",
+      "RISC-V Debug 0.13 abstract-command access to the core",
+      "A workload-sized INT8 NPU and a 3 W thermal-envelope evaluation"
+    ],
+    "notClaimed": [
+      "Silicon-proven timing, power or yield",
+      "A foundry DRC/LVS signoff: no 3 nm-class rule deck is public",
+      "A characterised energy number: the power model is an architectural estimate",
+      "Any vendor, product or mask compatibility",
+      "The compressed, floating-point or vector extensions: the contract is RV64IM + Zicsr"
+    ],
+    "notes": [
+      "XR64 is PhotonIP's own reference design, not a vendor product claim.",
+      "The implemented contract is RV64IM + Zicsr. The C extension is rejected explicitly by the interpreter and is not claimed.",
+      "The target process is a process *class* with published parameters, not a PDK: no DRC or LVS deck exists for it."
+    ]
+  },
+  "hardeningBinding": {
+    "deckId": "ihp-sg13g2",
+    "reason": "the 3 nm-class LP target has no public rule deck; the reference floorplan and hardening flow run on the IHP SG13G2 deck, and every technology-scoped claim remains scoped to that deck"
+  },
+  "strategy": {
+    "id": "photonip.open-silicon/v1",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "pdkPolicy": "Open PDK first (IHP SG13G2, sky130, GF180). PDK files are downloaded and indexed, never redistributed. Commercial-PDK designs are out of scope for the open release.",
+    "targetPdk": "IHP SG13G2 (open PDK, 130 nm)",
+    "repoLayout": [
+      "rtl/",
+      "tb/",
+      "flow/",
+      "gds/",
+      "reports/",
+      "docs/",
+      "ai_artifacts/"
+    ],
+    "requiredArtifacts": [
+      "Source RTL (SystemVerilog) and constraints",
+      "Self-checking testbenches, reference models and verification scripts",
+      "Flow scripts/configs: OpenLane/OpenROAD, Yosys, Magic, KLayout",
+      "Flat-port full-die hardening flow with deterministic macro/pin placement and a digest-bound run report",
+      "GDSII or equivalent layout, plus extracted netlists when available",
+      "Signoff reports: DRC, LVS, STA, power, lock/functional results",
+      "Behavioural/real-number models for mixed-signal blocks",
+      "AI provenance: prompts, agent traces, human interventions, generators, feedback loops",
+      "Screenshots or layout views of key blocks",
+      "README with story, key results, reproduction commands and licence",
+      "LICENSE, NOTICE and attribution of AI tool/model and human role"
+    ],
+    "releaseLadder": [
+      {
+        "state": "blueprint-complete",
+        "requirement": "Device spec, RTL/reference package, bench, simulation, floorplan, GDS/LEF/DEF and viewer are reproducible from the committed generator."
+      },
+      {
+        "state": "local-verified",
+        "requirement": "Local preconditions pass: wiring, functional bench, local DRC subset, package completeness and manifest digests."
+      },
+      {
+        "state": "tapeout-ready",
+        "requirement": "All applicable G-R1-* gates pass with independent evidence: signoff, STA, power, PDK DRC/LVS, package, yield, manufacturing binding and replay."
+      },
+      {
+        "state": "released",
+        "requirement": "A digest-addressed, immutable release package is published with a human approval and post-release validation plan."
+      }
+    ],
+    "publication": [
+      "Publish one complete, well-documented design before adding breadth.",
+      "Tag releases at verified milestones; keep the generator and AI provenance in the same tree.",
+      "Submit to Tiny Tapeout, Efabless/ChipIgnite, SSCS open-source ecosystem chipathons and OpenFASOC when the design fits the shuttle.",
+      "Write a public process note covering the prompts, agent/human split, failures, limits and evidence.",
+      "Offer a commercial/dual-licence path alongside the Apache-2.0 release."
+    ],
+    "aiProvenance": [
+      "Record the operator prompts verbatim.",
+      "Record the agent/tool sequence and the commit that produced each artefact.",
+      "Record human interventions and approvals as first-class evidence.",
+      "Keep the generator scripts and feedback-loop notes; do not publish only the netlist.",
+      "State that AI-generated content is not a warranty and remains subject to the same gates as human-authored content."
+    ]
+  },
+  "process": {
+    "id": "lp3nm-class",
+    "title": "3 nm-class low-power FinFET (process class, not a PDK)",
+    "nodeNm": 3,
+    "flavor": "LP",
+    "voltageV": 0.7,
+    "junctionTempC": 105,
+    "metalPitchUm": 0.045,
+    "stdCellAreaUm2": 0.0181,
+    "sramBitAreaUm2": 0.021,
+    "leakageDensityMwPerMm2": 1.5,
+    "sramLeakageUwPerMbit": 27.5,
+    "sramAccessPicojoules": 3.89,
+    "thetaJaKPerW": 25,
+    "parameters": [
+      {
+        "name": "sramBitCellArea",
+        "value": 0.021,
+        "unit": "µm²/bit",
+        "provenance": "published",
+        "source": "TSMC IEDM 2022 N3/N3E disclosure: 6T high-density bit cell 0.0199 µm² (N3B) and 0.021 µm² (N3E, unchanged from N5). The N3E value is used as the conservative low-power choice."
+      },
+      {
+        "name": "sramMacroDensity",
+        "value": 21.1,
+        "unit": "Mb/mm²",
+        "provenance": "published",
+        "source": "ISSCC 2024 paper 15.3 (TSMC Design Technology Japan): measured 3 nm FinFET pseudo-2-port 6T SRAM density 21.1 Mb/mm² at 4.3 GHz / 1.0 V / 100 °C. This is macro density (cell plus periphery) and is what the area estimate uses. Later 3 nm results are higher (35.5 Mbit/mm², VLSI 2025; 38 Mb/mm², ISSCC 2025 paper 29.4), so this figure is the conservative one."
+      },
+      {
+        "name": "sramAccessEnergy",
+        "tolerancePct": 20,
+        "value": 3.89,
+        "unit": "pJ/access",
+        "provenance": "published",
+        "source": "VLSI 2025: measured access energy of a 3 nm FinFET dual-rail SRAM. Used directly by the power model for the memory traffic term."
+      },
+      {
+        "name": "sramLeakage",
+        "value": 27.5,
+        "unit": "µW/Mbit",
+        "provenance": "published",
+        "source": "VLSI 2025: measured leakage of a 3 nm FinFET SRAM in its low-leakage (1-cycle) mode. The power model applies it to the device's SRAM bits."
+      },
+      {
+        "name": "contactedGatePitch",
+        "value": 0.045,
+        "unit": "µm",
+        "provenance": "published",
+        "source": "TSMC IEDM 2022 N3B disclosure: contacted gate pitch of 45 nm."
+      },
+      {
+        "name": "logicDensityScaling",
+        "value": 1.6,
+        "unit": "× vs N5",
+        "provenance": "published",
+        "source": "TSMC published N3 logic density 1.6× against N5 (1.7× for N3E)."
+      },
+      {
+        "name": "nominalVoltage",
+        "value": 0.7,
+        "unit": "V",
+        "provenance": "published",
+        "source": "ISSCC 2024 paper 15.3 characterises a 3 nm FinFET SRAM at 1.0 V nominal with 0.65 V operation; the low-power flavour is taken at 0.7 V."
+      },
+      {
+        "name": "stdCellArea",
+        "value": 0.0181,
+        "unit": "µm²",
+        "provenance": "published",
+        "source": "GT3 open 3 nm GAAFET predictive PDK (IEEE TED 2025): NAND2 x1 cell 0.126 × 0.144 µm. A TCAD-derived academic library, not a foundry PDK: the shape of the number is right for a 3 nm-class node but a foundry's own library will differ."
+      },
+      {
+        "name": "computeEnergyAnchor",
+        "value": 23.2,
+        "unit": "TOPS/W",
+        "provenance": "published",
+        "source": "ISSCC 2024 paper 20.1: a 3 nm digital compute-in-memory accelerator measured at 23.2 TOPS/W at 0.46 V (≈43 fJ per operation), and ISSCC 2026 paper 2.8: a 3 nm diffusion accelerator at 17.4 TOPS/W (≈57 fJ per operation). These exclude the memory traffic a conventional systolic array pays, so the NPU energy assumption is set well above them."
+      },
+      {
+        "name": "leakagePowerDensity",
+        "tolerancePct": 25,
+        "value": 1.5,
+        "unit": "mW/mm²",
+        "provenance": "assumption",
+        "source": "No public measured logic leakage density exists for a 3 nm-class LP node at 0.7 V and 105 °C. Engineering estimate for the logic area only; the memory's leakage is measured and handled separately. The power model's break-even analysis reports how far this can move before the 3 W verdict changes."
+      },
+      {
+        "name": "thetaJunctionToAmbient",
+        "tolerancePct": 20,
+        "value": 25,
+        "unit": "K/W",
+        "provenance": "assumption",
+        "source": "No published ΘJA exists for a specific 3 nm mobile SoC die. Amkor's mobile-package study gives junction-to-board resistances of 2-18 °C/W and JESD51 practice gives ΨJT of 0.5-2.0 °C/W for a plastic package; 25 K/W is assumed because the die-to-ambient path of a wearable-mounted part includes the headset's own thermal path, which is worse than a phone's. The thermal check reports the junction temperature this implies."
+      }
+    ],
+    "notes": [
+      "This is a process class, not a PDK: no DRC, LVS or antenna deck exists for it, and PhotonIP's DRC runs against IHP SG13G2 as a geometric sanity check only.",
+      "Published values describe the node family. A specific foundry's low-power flavour will differ, and a real programme would re-derive every number from the foundry's own design kit.",
+      "The logic leakage density, the junction-to-ambient thermal resistance and the NPU energy per MAC are engineering assumptions, not measured values.",
+      "There is no 3 nm XR part in silicon: the SoC in Quest 3 (XR2 Gen 2) is 4 nm."
+    ]
+  },
+  "workload": {
+    "benchmark": "XRBench (MLSys 2023)",
+    "citation": "Kwon et al., \"XRBench: An Extended Reality (XR) Machine Learning Benchmark Suite for the Metaverse\", MLSys 2023, arXiv:2211.08675 (Tables 1-3, §4.1).",
+    "scenarios": [
+      {
+        "id": "social-interaction-a",
+        "name": "Social Interaction A",
+        "description": "AR messaging with AR object rendering",
+        "frameHz": 60,
+        "deadlineMs": 16.666666666666668,
+        "tasks": [
+          {
+            "id": "HT",
+            "name": "Hand tracking",
+            "targetFps": 30,
+            "macsPerInference": 4170000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "ES",
+            "name": "Eye segmentation",
+            "targetFps": 60,
+            "macsPerInference": 1090000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "GE",
+            "name": "Gaze estimation",
+            "targetFps": 60,
+            "macsPerInference": 7080000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "DR",
+            "name": "Depth refinement",
+            "targetFps": 30,
+            "macsPerInference": 19080000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          }
+        ]
+      },
+      {
+        "id": "social-interaction-b",
+        "name": "Social Interaction B",
+        "description": "In-person interaction with AR glasses",
+        "frameHz": 60,
+        "deadlineMs": 16.666666666666668,
+        "tasks": [
+          {
+            "id": "ES",
+            "name": "Eye segmentation",
+            "targetFps": 60,
+            "macsPerInference": 1090000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "GE",
+            "name": "Gaze estimation",
+            "targetFps": 60,
+            "macsPerInference": 7080000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "OD",
+            "name": "Object detection",
+            "targetFps": 30,
+            "macsPerInference": 14350000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          }
+        ]
+      },
+      {
+        "id": "outdoor-activity-a",
+        "name": "Outdoor Activity A",
+        "description": "Hiking with smart photo capture",
+        "frameHz": 60,
+        "deadlineMs": 16.666666666666668,
+        "tasks": [
+          {
+            "id": "KD",
+            "name": "Keyword detection",
+            "targetFps": 3,
+            "macsPerInference": 7000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "SR",
+            "name": "Speech recognition",
+            "targetFps": 3,
+            "macsPerInference": 9660000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "SS",
+            "name": "Semantic segmentation",
+            "targetFps": 10,
+            "macsPerInference": 27020000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "OD",
+            "name": "Object detection",
+            "targetFps": 30,
+            "macsPerInference": 14350000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          }
+        ]
+      },
+      {
+        "id": "outdoor-activity-b",
+        "name": "Outdoor Activity B",
+        "description": "Rest during hike",
+        "frameHz": 60,
+        "deadlineMs": 16.666666666666668,
+        "tasks": [
+          {
+            "id": "KD",
+            "name": "Keyword detection",
+            "targetFps": 3,
+            "macsPerInference": 7000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "SR",
+            "name": "Speech recognition",
+            "targetFps": 3,
+            "macsPerInference": 9660000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "OD",
+            "name": "Object detection",
+            "targetFps": 30,
+            "macsPerInference": 14350000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          }
+        ]
+      },
+      {
+        "id": "ar-assistant",
+        "name": "AR Assistant",
+        "description": "Urban walk with informative AR objects",
+        "frameHz": 60,
+        "deadlineMs": 16.666666666666668,
+        "tasks": [
+          {
+            "id": "KD",
+            "name": "Keyword detection",
+            "targetFps": 3,
+            "macsPerInference": 7000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "SR",
+            "name": "Speech recognition",
+            "targetFps": 3,
+            "macsPerInference": 9660000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "SS",
+            "name": "Semantic segmentation",
+            "targetFps": 10,
+            "macsPerInference": 27020000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "OD",
+            "name": "Object detection",
+            "targetFps": 10,
+            "macsPerInference": 14350000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "DE",
+            "name": "Depth estimation",
+            "targetFps": 30,
+            "macsPerInference": 37840000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "PD",
+            "name": "Plane detection",
+            "targetFps": 30,
+            "macsPerInference": 8740000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          }
+        ]
+      },
+      {
+        "id": "ar-gaming",
+        "name": "AR Gaming",
+        "description": "Gaming with AR object",
+        "frameHz": 60,
+        "deadlineMs": 16.666666666666668,
+        "tasks": [
+          {
+            "id": "HT",
+            "name": "Hand tracking",
+            "targetFps": 45,
+            "macsPerInference": 4170000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "DE",
+            "name": "Depth estimation",
+            "targetFps": 30,
+            "macsPerInference": 37840000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "PD",
+            "name": "Plane detection",
+            "targetFps": 30,
+            "macsPerInference": 8740000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          }
+        ]
+      },
+      {
+        "id": "vr-gaming",
+        "name": "VR Gaming",
+        "description": "Highly-interactive Immersive VR gaming",
+        "frameHz": 60,
+        "deadlineMs": 16.666666666666668,
+        "tasks": [
+          {
+            "id": "HT",
+            "name": "Hand tracking",
+            "targetFps": 45,
+            "macsPerInference": 4170000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "ES",
+            "name": "Eye segmentation",
+            "targetFps": 60,
+            "macsPerInference": 1090000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          },
+          {
+            "id": "GE",
+            "name": "Gaze estimation",
+            "targetFps": 60,
+            "macsPerInference": 7080000000,
+            "accelerator": "npu",
+            "basis": "Derived from the XRBench harness's MAESTRO layer files (per-layer tensor dimensions) using the repository's own MAC-counting convention, which over-counts by the halo factor. XRBench publishes no per-inference MAC count, so this is a derivation, not a published figure. It is the dominant assumption of the power model; the break-even table states how far it can move before the envelope verdict changes."
+          }
+        ]
+      }
+    ],
+    "designScenario": "ar-assistant",
+    "activity": {
+      "KD": 0.000011412417035804012,
+      "SR": 0.015749135509409536,
+      "SS": 0.1468397658606783,
+      "OD": 0.07798484974466076,
+      "DE": 0.6169226580497483,
+      "PD": 0.14249217841846726
+    },
+    "notes": [
+      "Task list, unit models, usage scenarios and target processing rates are transcribed from XRBench (MLSys 2023), Tables 1-3.",
+      "Per-inference MAC counts are derived from the benchmark's own MAESTRO layer files; XRBench publishes no compute cost per model.",
+      "The paper's Table 2 column 8 header reads 'OS'; every other table in the paper calls that task OD (Object Detection), and this transcription uses 'OD'.",
+      "The paper and its released code disagree on two rates: Social Interaction B's 30 FPS (paper: OS/OD, code: AS) and Plane Detection's 15 FPS in the code against 30 FPS in the paper. This model follows the paper's table, which is the cited source.",
+      "The scenario's frame rate is the display/sensor rate the deadlines are derived from; the paper's camera and lidar streams run at 60 FPS and the microphone at 3 FPS.",
+      "XRBench does not model the pre- and post-processing of the pipelines; this model does not either.",
+      "The paper's own evaluation platform is a 4K-8K PE accelerator at 1 GHz with 8 MiB of shared memory; this device is a smaller compute subsystem, not that accelerator."
+    ]
+  },
+  "workloadEvaluation": {
+    "scenarioId": "ar-assistant",
+    "requiredMacsPerSecond": 1840101000000,
+    "deliveredMacsPerSecond": 3276800000000,
+    "npuUtilization": 0.5615542602539062,
+    "worstDeadlineMarginMs": 21.785481770833336,
+    "meetsDeadlines": true,
+    "misses": []
+  },
+  "corners": [
+    {
+      "id": "sramAccessEnergy_low",
+      "parameter": "sramAccessEnergy",
+      "value": 3.112,
+      "unit": "pJ/access",
+      "deviation": -0.778,
+      "tolerancePct": 20,
+      "totalPowerMw": 1307.758797588,
+      "junctionTempC": 57.693969939700004,
+      "withinEnvelope": true
+    },
+    {
+      "id": "sramAccessEnergy_high",
+      "parameter": "sramAccessEnergy",
+      "value": 4.668,
+      "unit": "pJ/access",
+      "deviation": 0.778,
+      "tolerancePct": 20,
+      "totalPowerMw": 1450.950310652,
+      "junctionTempC": 61.2737577663,
+      "withinEnvelope": true
+    },
+    {
+      "id": "leakagePowerDensity_low",
+      "parameter": "leakagePowerDensity",
+      "value": 1.125,
+      "unit": "mW/mm²",
+      "deviation": -0.375,
+      "tolerancePct": 25,
+      "totalPowerMw": 1379.255104855,
+      "junctionTempC": 59.481377621374996,
+      "withinEnvelope": true
+    },
+    {
+      "id": "leakagePowerDensity_high",
+      "parameter": "leakagePowerDensity",
+      "value": 1.875,
+      "unit": "mW/mm²",
+      "deviation": 0.375,
+      "tolerancePct": 25,
+      "totalPowerMw": 1379.454003385,
+      "junctionTempC": 59.486350084625,
+      "withinEnvelope": true
+    },
+    {
+      "id": "thetaJunctionToAmbient_low",
+      "parameter": "thetaJunctionToAmbient",
+      "value": 20,
+      "unit": "K/W",
+      "deviation": -5,
+      "tolerancePct": 20,
+      "totalPowerMw": 1379.35455412,
+      "junctionTempC": 52.5870910824,
+      "withinEnvelope": true
+    },
+    {
+      "id": "thetaJunctionToAmbient_high",
+      "parameter": "thetaJunctionToAmbient",
+      "value": 30,
+      "unit": "K/W",
+      "deviation": 5,
+      "tolerancePct": 20,
+      "totalPowerMw": 1379.35455412,
+      "junctionTempC": 66.3806366236,
+      "withinEnvelope": true
+    },
+    {
+      "id": "combined_low",
+      "parameter": "sramAccessEnergy+leakagePowerDensity+thetaJunctionToAmbient",
+      "value": 0,
+      "unit": "1",
+      "deviation": 0,
+      "tolerancePct": 25,
+      "totalPowerMw": 1307.659348323,
+      "junctionTempC": 51.15318696646,
+      "withinEnvelope": true
+    },
+    {
+      "id": "combined_high",
+      "parameter": "sramAccessEnergy+leakagePowerDensity+thetaJunctionToAmbient",
+      "value": 0,
+      "unit": "1",
+      "deviation": 0,
+      "tolerancePct": 25,
+      "totalPowerMw": 1451.049759917,
+      "junctionTempC": 68.53149279751,
+      "withinEnvelope": true
+    }
+  ],
+  "cornerMonteCarlo": {
+    "samples": 256,
+    "seed": "0x2f6e2b1",
+    "minTotalPowerMw": 1308.1170355556014,
+    "maxTotalPowerMw": 1450.5309167165883,
+    "minJunctionTempC": 51.42486864227055,
+    "maxJunctionTempC": 67.45544291841048,
+    "cornersBoundSamples": true,
+    "note": "A sampled sweep of the same model, checked against the analytic corners. It confirms the corner evaluation, not the model: the model is cross-checked against the published energy reference instead."
+  },
+  "energyCrossCheck": [
+    {
+      "taskId": "ES",
+      "scenario": "social-interaction-a",
+      "impliedMacsPerInference": 12267361.111111112,
+      "macRatio": 88.85366544013586,
+      "modelEnergyMj": 0.545,
+      "referenceEnergyMj": 35.33,
+      "ratio": 0.015425983583356923,
+      "withinBand": false,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_social_interactionA__Single_4K__WS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "GE",
+      "scenario": "social-interaction-a",
+      "impliedMacsPerInference": 12125000,
+      "macRatio": 583.9175257731958,
+      "modelEnergyMj": 3.54,
+      "referenceEnergyMj": 34.92,
+      "ratio": 0.1013745704467354,
+      "withinBand": true,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_social_interactionA__Single_4K__WS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "HT",
+      "scenario": "social-interaction-a",
+      "impliedMacsPerInference": 72024305.55555555,
+      "macRatio": 57.89712192064793,
+      "modelEnergyMj": 2.085,
+      "referenceEnergyMj": 207.43,
+      "ratio": 0.010051583666779154,
+      "withinBand": false,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_social_interactionA__Single_4K__WS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "DR",
+      "scenario": "social-interaction-a",
+      "impliedMacsPerInference": 109138888.8888889,
+      "macRatio": 174.82311020615933,
+      "modelEnergyMj": 9.54,
+      "referenceEnergyMj": 314.32,
+      "ratio": 0.030351234410791548,
+      "withinBand": false,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_social_interactionA__Single_4K__WS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "ES",
+      "scenario": "social-interaction-b",
+      "impliedMacsPerInference": 12267361.111111112,
+      "macRatio": 88.85366544013586,
+      "modelEnergyMj": 0.545,
+      "referenceEnergyMj": 35.33,
+      "ratio": 0.015425983583356923,
+      "withinBand": false,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_social_interactionA__Single_4K__WS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "GE",
+      "scenario": "social-interaction-b",
+      "impliedMacsPerInference": 12125000,
+      "macRatio": 583.9175257731958,
+      "modelEnergyMj": 3.54,
+      "referenceEnergyMj": 34.92,
+      "ratio": 0.1013745704467354,
+      "withinBand": true,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_social_interactionA__Single_4K__WS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "DE",
+      "scenario": "ar-assistant",
+      "impliedMacsPerInference": 103350694.44444445,
+      "macRatio": 366.1320342684361,
+      "modelEnergyMj": 18.92,
+      "referenceEnergyMj": 297.65,
+      "ratio": 0.0635645892827146,
+      "withinBand": true,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_AR_Assistant__Single_8K__OS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "HT",
+      "scenario": "ar-gaming",
+      "impliedMacsPerInference": 72024305.55555555,
+      "macRatio": 57.89712192064793,
+      "modelEnergyMj": 2.085,
+      "referenceEnergyMj": 207.43,
+      "ratio": 0.010051583666779154,
+      "withinBand": false,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_social_interactionA__Single_4K__WS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "DE",
+      "scenario": "ar-gaming",
+      "impliedMacsPerInference": 103350694.44444445,
+      "macRatio": 366.1320342684361,
+      "modelEnergyMj": 18.92,
+      "referenceEnergyMj": 297.65,
+      "ratio": 0.0635645892827146,
+      "withinBand": true,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_AR_Assistant__Single_8K__OS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "ES",
+      "scenario": "vr-gaming",
+      "impliedMacsPerInference": 12267361.111111112,
+      "macRatio": 88.85366544013586,
+      "modelEnergyMj": 0.5449999999999999,
+      "referenceEnergyMj": 35.33,
+      "ratio": 0.015425983583356919,
+      "withinBand": false,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_social_interactionA__Single_4K__WS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "GE",
+      "scenario": "vr-gaming",
+      "impliedMacsPerInference": 12125000,
+      "macRatio": 583.9175257731958,
+      "modelEnergyMj": 3.54,
+      "referenceEnergyMj": 34.92,
+      "ratio": 0.1013745704467354,
+      "withinBand": true,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_social_interactionA__Single_4K__WS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    },
+    {
+      "taskId": "HT",
+      "scenario": "vr-gaming",
+      "impliedMacsPerInference": 72024305.55555555,
+      "macRatio": 57.89712192064793,
+      "modelEnergyMj": 2.085,
+      "referenceEnergyMj": 207.43,
+      "ratio": 0.010051583666779154,
+      "withinBand": false,
+      "band": {
+        "min": 0.05,
+        "max": 20
+      },
+      "referenceSource": "XRBench artifact, schedule/schedule_social_interactionA__Single_4K__WS.csv",
+      "note": "An order-of-magnitude comparison against a different implementation's simulated energy, not a measurement. It catches an energy assumption that is wrong by a large factor."
+    }
+  ],
+  "thermal": {
+    "totalPowerMw": 1379.35455412,
+    "envelopeMw": 3000,
+    "headroomMw": 1620.64544588,
+    "ambientTempC": 25,
+    "thetaJaKPerW": 25,
+    "junctionTempC": 59.483863853,
+    "junctionLimitC": 105,
+    "withinPowerEnvelope": true,
+    "withinThermalLimit": true,
+    "basis": "Single thermal resistance from die to ambient, applied to the architectural power estimate. The resistance is an engineering assumption for an unpackaged die; the junction limit is a design target. Not a thermal simulation and not a signoff."
+  },
+  "parameters": {
+    "clockMHz": 800,
+    "npuRows": 64,
+    "npuCols": 64,
+    "npuMacs": 4096,
+    "sramKiB": 256,
+    "npuSramKiB": 128,
+    "romKiB": 64,
+    "dieWidthMm": 1.4,
+    "dieHeightMm": 1.4,
+    "padCount": 34,
+    "envelopeMw": 3000,
+    "junctionLimitC": 105,
+    "ambientC": 25,
+    "npuMacsPerSecond": 3276800000000,
+    "npuPicojoulesPerMac": 0.5,
+    "cpuPicojoulesPerInstruction": 0.2,
+    "sramPicojoulesPerAccess": 3.89
+  },
+  "blocks": [
+    {
+      "id": "cpu",
+      "name": "RV64IM core",
+      "kind": "cpu",
+      "domain": "compute",
+      "description": "Single-issue in-order RV64IM + Zicsr machine-mode core with a 64-bit AXI4-Lite master and a Debug 0.13 port. The device wraps a core; it does not claim a core microarchitecture.",
+      "bus": "axi4-lite",
+      "areaMm2": 0.000543,
+      "powerMw": 0.0020344,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "m_axi",
+          "direction": "master",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite master: 64-bit data, 64-bit address"
+        },
+        {
+          "name": "irq",
+          "direction": "input",
+          "kind": "irq",
+          "width": 1,
+          "description": "Interrupt input from the PLIC"
+        },
+        {
+          "name": "debug",
+          "direction": "slave",
+          "kind": "native",
+          "width": 1,
+          "description": "RISC-V Debug abstract-command port"
+        }
+      ],
+      "rtlModule": "photonip_rv64im_wrapper",
+      "ipSource": "external-open-source",
+      "license": "core-dependent (wrapper is Apache-2.0)",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.9325689751756094,
+        "y": 1.063115435475836,
+        "widthMm": 0.02825826271667644,
+        "heightMm": 0.02825826271667644
+      }
+    },
+    {
+      "id": "npu",
+      "name": "INT8 systolic NPU 64×64",
+      "kind": "npu",
+      "domain": "compute",
+      "description": "Dense INT8 GEMM array with 4096 MACs, AXI4-Lite control and a dedicated 64-bit SRAM tile port.",
+      "bus": "axi4-lite",
+      "baseAddress": 17179869184,
+      "sizeBytes": 65536,
+      "areaMm2": 0.02965504,
+      "powerMw": 920.0505,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "mem",
+          "direction": "master",
+          "kind": "native",
+          "width": 64,
+          "description": "Dedicated SRAM tile port: input, weight and output traffic"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_npu",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.8066226560316971,
+        "y": 0.579983411171031,
+        "widthMm": 0.1722063878025435,
+        "heightMm": 0.1722063878025435
+      }
+    },
+    {
+      "id": "sram",
+      "name": "System SRAM 256 KiB",
+      "kind": "sram",
+      "domain": "memory",
+      "description": "Single-port SRAM macro for activations, weights, frame buffers and the runtime heap. Mapped above 4 GiB.",
+      "bus": "axi4-lite",
+      "baseAddress": 4294967296,
+      "sizeBytes": 524288,
+      "areaMm2": 0.09939109004739337,
+      "powerMw": 119.32626088666666,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "mem_b",
+          "direction": "slave",
+          "kind": "native",
+          "width": 64,
+          "description": "Native tile port for the NPU"
+        }
+      ],
+      "rtlModule": "photonip_axi_memory",
+      "ipSource": "external-open-source",
+      "license": "macro-dependent (wrapper is Apache-2.0)",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.18,
+        "y": 0.18,
+        "widthMm": 0.29234099894772214,
+        "heightMm": 0.33998341117103104
+      }
+    },
+    {
+      "id": "npu_sram",
+      "name": "NPU tile SRAM 128 KiB",
+      "kind": "sram",
+      "domain": "memory",
+      "description": "Weight and output staging for the systolic array. The CPU reaches it over AXI; the array itself DMAs through the system SRAM's tile port.",
+      "bus": "axi4-lite",
+      "baseAddress": 4563402752,
+      "sizeBytes": 131072,
+      "areaMm2": 0.049695545023696684,
+      "powerMw": 119.32626088666666,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        }
+      ],
+      "rtlModule": "photonip_axi_memory",
+      "ipSource": "external-open-source",
+      "license": "macro-dependent (wrapper is Apache-2.0)",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.5323409989477221,
+        "y": 0.18,
+        "widthMm": 0.20671630277478367,
+        "heightMm": 0.24040457552997027
+      }
+    },
+    {
+      "id": "rom",
+      "name": "Boot ROM 64 KiB",
+      "kind": "rom",
+      "domain": "memory",
+      "description": "Reset vector, the bring-up runtime and the debug loader.",
+      "bus": "axi4-lite",
+      "baseAddress": 0,
+      "sizeBytes": 65536,
+      "areaMm2": 0.024847772511848342,
+      "powerMw": 119.32626088666666,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        }
+      ],
+      "rtlModule": "photonip_boot_rom_1k",
+      "ipSource": "external-open-source",
+      "license": "macro-dependent (wrapper is Apache-2.0)",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.4355384722187607,
+        "y": 0.8527012260767894,
+        "widthMm": 0.18651241652122702,
+        "heightMm": 0.13322315465801932
+      }
+    },
+    {
+      "id": "camera",
+      "name": "Camera and ISP input",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "Camera input and image signal processing: frame buffer write pointer, crop/scale control and the pixel-pipeline handshake that feeds the vision models.",
+      "bus": "axi4-lite",
+      "baseAddress": 12884901888,
+      "sizeBytes": 4096,
+      "areaMm2": 0.04,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_axi_regfile",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.18,
+        "y": 0.579983411171031,
+        "widthMm": 0.27653315937748607,
+        "heightMm": 0.21271781490575853
+      }
+    },
+    {
+      "id": "imu",
+      "name": "IMU and VIO input",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "Inertial sensor input and the visual-inertial odometry front end: a timestamped sample FIFO and the gyro/accelerometer control registers.",
+      "bus": "axi4-lite",
+      "baseAddress": 12884967424,
+      "sizeBytes": 4096,
+      "areaMm2": 0.02,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_axi_regfile",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.18,
+        "y": 0.8527012260767894,
+        "widthMm": 0.19553847221876072,
+        "heightMm": 0.1504142093990467
+      }
+    },
+    {
+      "id": "display",
+      "name": "Display output",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "Display output: the scan-out buffer descriptor and the compositor handshake that hands rendered frames to the display controller.",
+      "bus": "axi4-lite",
+      "baseAddress": 12885032960,
+      "sizeBytes": 4096,
+      "areaMm2": 0.05,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_axi_regfile",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.7990573017225058,
+        "y": 0.18,
+        "widthMm": 0.30917347120042116,
+        "heightMm": 0.23782574707724705
+      }
+    },
+    {
+      "id": "interconnect",
+      "name": "AXI4-Lite crossbar",
+      "kind": "interconnect",
+      "domain": "infra",
+      "description": "Single-outstanding 64-bit AXI4-Lite crossbar with one master and sixteen slaves.",
+      "bus": "axi4-lite",
+      "areaMm2": 0.03,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_cpu",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave port from the core"
+        }
+      ],
+      "rtlModule": "photonip_crossbar",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.516533159377486,
+        "y": 0.579983411171031,
+        "widthMm": 0.2300894966542111,
+        "heightMm": 0.1917412472118426
+      }
+    },
+    {
+      "id": "timer",
+      "name": "Machine timer",
+      "kind": "peripheral",
+      "domain": "infra",
+      "description": "64-bit machine timer with a compare interrupt and a 32.768 kHz always-on domain.",
+      "bus": "axi4-lite",
+      "baseAddress": 12885098496,
+      "sizeBytes": 4096,
+      "areaMm2": 0.01,
+      "powerMw": 0,
+      "clock": "rtc",
+      "reset": "rst_aon_n",
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_timer",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "bounds": {
+        "x": 0.8692376435072797,
+        "y": 0.8527012260767894,
+        "widthMm": 0.13826657968874304,
+        "heightMm": 0.10635890745287926
+      }
+    },
+    {
+      "id": "watchdog",
+      "name": "Watchdog",
+      "kind": "peripheral",
+      "domain": "infra",
+      "description": "Watchdog timer.",
+      "bus": "axi4-lite",
+      "baseAddress": 12885164032,
+      "sizeBytes": 4096,
+      "areaMm2": 0.005,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_watchdog",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.7747997390662291,
+        "y": 1.063115435475836,
+        "widthMm": 0.09776923610938036,
+        "heightMm": 0.07520710469952335
+      }
+    },
+    {
+      "id": "plic",
+      "name": "PLIC",
+      "kind": "peripheral",
+      "domain": "infra",
+      "description": "Platform-level interrupt controller.",
+      "bus": "axi4-lite",
+      "baseAddress": 12885229568,
+      "sizeBytes": 4096,
+      "areaMm2": 0.01,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_plic",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.0675042231960228,
+        "y": 0.8527012260767894,
+        "widthMm": 0.13826657968874304,
+        "heightMm": 0.10635890745287926
+      }
+    },
+    {
+      "id": "clock",
+      "name": "Clock and reset",
+      "kind": "clock-reset",
+      "domain": "infra",
+      "description": "Clock gating, reset synchronisation and the always-on 32.768 kHz domain.",
+      "bus": "axi4-lite",
+      "baseAddress": 12885295104,
+      "sizeBytes": 4096,
+      "areaMm2": 0.01,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "clk_sys",
+          "direction": "output",
+          "kind": "clock",
+          "width": 1,
+          "description": "System clock source for the core, array and fabric"
+        },
+        {
+          "name": "clk_rtc",
+          "direction": "output",
+          "kind": "clock",
+          "width": 1,
+          "description": "Always-on 32.768 kHz clock source"
+        },
+        {
+          "name": "rst_sys_n",
+          "direction": "output",
+          "kind": "reset",
+          "width": 1,
+          "description": "System reset, active low"
+        },
+        {
+          "name": "rst_aon_n",
+          "direction": "output",
+          "kind": "reset",
+          "width": 1,
+          "description": "Always-on reset, active low"
+        }
+      ],
+      "rtlModule": "photonip_clk_rst",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.6820508887399876,
+        "y": 0.8527012260767894,
+        "widthMm": 0.12718675476729208,
+        "heightMm": 0.11562432251572007
+      }
+    },
+    {
+      "id": "debug",
+      "name": "Debug module",
+      "kind": "debug",
+      "domain": "infra",
+      "description": "RISC-V Debug 0.13 abstract-command access to the core.",
+      "bus": "axi4-lite",
+      "baseAddress": 12885360640,
+      "sizeBytes": 4096,
+      "areaMm2": 0.02,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "core_debug",
+          "direction": "master",
+          "kind": "native",
+          "width": 1,
+          "description": "Debug abstract-command bridge to the core"
+        }
+      ],
+      "rtlModule": "photonip_debug",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 1.0388290438342407,
+        "y": 0.579983411171031,
+        "widthMm": 0.17986923354612536,
+        "heightMm": 0.16351748504193214
+      }
+    },
+    {
+      "id": "gpio",
+      "name": "GPIO",
+      "kind": "io",
+      "domain": "io",
+      "description": "General-purpose IO.",
+      "bus": "axi4-lite",
+      "baseAddress": 12885426176,
+      "sizeBytes": 4096,
+      "areaMm2": 0.01,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        }
+      ],
+      "rtlModule": "photonip_gpio",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "widthMm": 1.4,
+        "heightMm": 1.4
+      }
+    },
+    {
+      "id": "uart",
+      "name": "UART",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "UART for logs and the debug console.",
+      "bus": "axi4-lite",
+      "baseAddress": 12885491712,
+      "sizeBytes": 4096,
+      "areaMm2": 0.01,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        }
+      ],
+      "rtlModule": "photonip_uart",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.18,
+        "y": 1.063115435475836,
+        "widthMm": 0.13826657968874304,
+        "heightMm": 0.10635890745287926
+      }
+    },
+    {
+      "id": "spi",
+      "name": "SPI master",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "SPI master for the IMU and the display bridge.",
+      "bus": "axi4-lite",
+      "baseAddress": 12885557248,
+      "sizeBytes": 4096,
+      "areaMm2": 0.01,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_spi",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.378266579688743,
+        "y": 1.063115435475836,
+        "widthMm": 0.13826657968874304,
+        "heightMm": 0.10635890745287926
+      }
+    },
+    {
+      "id": "i2c",
+      "name": "I2C master",
+      "kind": "peripheral",
+      "domain": "io",
+      "description": "I2C master.",
+      "bus": "axi4-lite",
+      "baseAddress": 12885622784,
+      "sizeBytes": 4096,
+      "areaMm2": 0.01,
+      "powerMw": 0,
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "kind": "clock",
+          "width": 1,
+          "description": "Functional clock"
+        },
+        {
+          "name": "rst_n",
+          "direction": "input",
+          "kind": "reset",
+          "width": 1,
+          "description": "Active-low synchronous reset"
+        },
+        {
+          "name": "s_axi",
+          "direction": "slave",
+          "kind": "axi4-lite",
+          "width": 64,
+          "description": "AXI4-Lite slave: control and status registers"
+        },
+        {
+          "name": "irq",
+          "direction": "output",
+          "kind": "irq",
+          "width": 1,
+          "description": "Level interrupt to the PLIC"
+        }
+      ],
+      "rtlModule": "photonip_i2c",
+      "ipSource": "generated",
+      "license": "Apache-2.0",
+      "clock": "sys",
+      "reset": "rst_sys_n",
+      "bounds": {
+        "x": 0.5765331593774861,
+        "y": 1.063115435475836,
+        "widthMm": 0.13826657968874304,
+        "heightMm": 0.10635890745287926
+      }
+    }
+  ],
+  "memoryMap": [
+    {
+      "id": "rom.mmio",
+      "blockId": "rom",
+      "base": 0,
+      "size": 65536,
+      "permissions": "ro",
+      "description": "Boot ROM: reset vector, the bring-up runtime and the debug loader."
+    },
+    {
+      "id": "sram.mmio",
+      "blockId": "sram",
+      "base": 4294967296,
+      "size": 524288,
+      "permissions": "rw",
+      "description": "System SRAM: activations, weights, frame buffers and the runtime heap. Above 4 GiB, so the address path has to be 64-bit end to end."
+    },
+    {
+      "id": "npu_sram.mmio",
+      "blockId": "npu_sram",
+      "base": 4563402752,
+      "size": 131072,
+      "permissions": "rw",
+      "description": "NPU tile buffer: weight staging and output staging for the systolic array."
+    },
+    {
+      "id": "npu.mmio",
+      "blockId": "npu",
+      "base": 17179869184,
+      "size": 65536,
+      "permissions": "rw",
+      "description": "NPU control and status registers."
+    },
+    {
+      "id": "camera.mmio",
+      "blockId": "camera",
+      "base": 12884901888,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "Camera and ISP input: frame buffers, exposure and the pixel pipeline."
+    },
+    {
+      "id": "imu.mmio",
+      "blockId": "imu",
+      "base": 12884967424,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "IMU and visual-inertial odometry input: timestamped sample FIFO."
+    },
+    {
+      "id": "display.mmio",
+      "blockId": "display",
+      "base": 12885032960,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "Display output: scan-out buffer descriptor and the compositor handshake."
+    },
+    {
+      "id": "timer.mmio",
+      "blockId": "timer",
+      "base": 12885098496,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "64-bit machine timer with a compare interrupt."
+    },
+    {
+      "id": "watchdog.mmio",
+      "blockId": "watchdog",
+      "base": 12885164032,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "Watchdog timer."
+    },
+    {
+      "id": "plic.mmio",
+      "blockId": "plic",
+      "base": 12885229568,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "Platform-level interrupt controller."
+    },
+    {
+      "id": "clock.mmio",
+      "blockId": "clock",
+      "base": 12885295104,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "Clock and reset control, including the always-on 32.768 kHz domain."
+    },
+    {
+      "id": "debug.mmio",
+      "blockId": "debug",
+      "base": 12885360640,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "RISC-V Debug 0.13 abstract-command access."
+    },
+    {
+      "id": "gpio.mmio",
+      "blockId": "gpio",
+      "base": 12885426176,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "General-purpose IO."
+    },
+    {
+      "id": "uart.mmio",
+      "blockId": "uart",
+      "base": 12885491712,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "UART."
+    },
+    {
+      "id": "spi.mmio",
+      "blockId": "spi",
+      "base": 12885557248,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "SPI master, used for the IMU and the display bridge."
+    },
+    {
+      "id": "i2c.mmio",
+      "blockId": "i2c",
+      "base": 12885622784,
+      "size": 4096,
+      "permissions": "rw",
+      "description": "I2C master."
+    }
+  ],
+  "wires": [
+    {
+      "id": "w000",
+      "from": {
+        "block": "cpu",
+        "port": "m_axi"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "s_cpu"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.9466981065339477,
+          "y": 1.0772445668341744
+        },
+        {
+          "x": 0.7891380071192696,
+          "y": 1.0772445668341744
+        },
+        {
+          "x": 0.7891380071192696,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        }
+      ],
+      "description": "CPU instruction/data master"
+    },
+    {
+      "id": "w001",
+      "from": {
+        "block": "npu",
+        "port": "mem"
+      },
+      "to": {
+        "block": "sram",
+        "port": "mem_b"
+      },
+      "kind": "native",
+      "width": 64,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 0.8927258499329689,
+          "y": 0.6660866050723028
+        },
+        {
+          "x": 0.609448174703415,
+          "y": 0.6660866050723028
+        },
+        {
+          "x": 0.609448174703415,
+          "y": 0.3499917055855155
+        },
+        {
+          "x": 0.32617049947386106,
+          "y": 0.3499917055855155
+        }
+      ],
+      "description": "NPU tile port to the system SRAM"
+    },
+    {
+      "id": "w002",
+      "from": {
+        "block": "interconnect",
+        "port": "m_cpu"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.7891380071192696,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.7891380071192696,
+          "y": 1.0772445668341744
+        },
+        {
+          "x": 0.9466981065339477,
+          "y": 1.0772445668341744
+        }
+      ],
+      "description": "AXI4-Lite to cpu"
+    },
+    {
+      "id": "w003",
+      "from": {
+        "block": "interconnect",
+        "port": "m_npu"
+      },
+      "to": {
+        "block": "npu",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.7621518788187802,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.7621518788187802,
+          "y": 0.6660866050723028
+        },
+        {
+          "x": 0.8927258499329689,
+          "y": 0.6660866050723028
+        }
+      ],
+      "description": "AXI4-Lite to npu"
+    },
+    {
+      "id": "w004",
+      "from": {
+        "block": "interconnect",
+        "port": "m_sram"
+      },
+      "to": {
+        "block": "sram",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.4788742035892263,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.4788742035892263,
+          "y": 0.3499917055855155
+        },
+        {
+          "x": 0.32617049947386106,
+          "y": 0.3499917055855155
+        }
+      ],
+      "description": "AXI4-Lite to sram"
+    },
+    {
+      "id": "w005",
+      "from": {
+        "block": "interconnect",
+        "port": "m_npu_sram"
+      },
+      "to": {
+        "block": "npu_sram",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6336385290198527,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6336385290198527,
+          "y": 0.30020228776498514
+        },
+        {
+          "x": 0.6356991503351139,
+          "y": 0.30020228776498514
+        }
+      ],
+      "description": "AXI4-Lite to npu_sram"
+    },
+    {
+      "id": "w006",
+      "from": {
+        "block": "interconnect",
+        "port": "m_rom"
+      },
+      "to": {
+        "block": "rom",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.5801862940919829,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.5801862940919829,
+          "y": 0.9193128034057991
+        },
+        {
+          "x": 0.5287946804793742,
+          "y": 0.9193128034057991
+        }
+      ],
+      "description": "AXI4-Lite to rom"
+    },
+    {
+      "id": "w007",
+      "from": {
+        "block": "interconnect",
+        "port": "m_camera"
+      },
+      "to": {
+        "block": "camera",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.4749222436966673,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.4749222436966673,
+          "y": 0.6863423186239103
+        },
+        {
+          "x": 0.31826657968874306,
+          "y": 0.6863423186239103
+        }
+      ],
+      "description": "AXI4-Lite to camera"
+    },
+    {
+      "id": "w008",
+      "from": {
+        "block": "interconnect",
+        "port": "m_imu"
+      },
+      "to": {
+        "block": "imu",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.454673571906986,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.454673571906986,
+          "y": 0.9279083307763127
+        },
+        {
+          "x": 0.27776923610938037,
+          "y": 0.9279083307763127
+        }
+      ],
+      "description": "AXI4-Lite to imu"
+    },
+    {
+      "id": "w009",
+      "from": {
+        "block": "interconnect",
+        "port": "m_display"
+      },
+      "to": {
+        "block": "display",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.792610972513654,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.792610972513654,
+          "y": 0.2989128735386235
+        },
+        {
+          "x": 0.9536440373227164,
+          "y": 0.2989128735386235
+        }
+      ],
+      "description": "AXI4-Lite to display"
+    },
+    {
+      "id": "w010",
+      "from": {
+        "block": "interconnect",
+        "port": "m_timer"
+      },
+      "to": {
+        "block": "timer",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.7849744205281214,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.7849744205281214,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 0.9383709333516512,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "AXI4-Lite to timer"
+    },
+    {
+      "id": "w011",
+      "from": {
+        "block": "interconnect",
+        "port": "m_watchdog"
+      },
+      "to": {
+        "block": "watchdog",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.7276311324127553,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.7276311324127553,
+          "y": 1.1007189878255978
+        },
+        {
+          "x": 0.8236843571209193,
+          "y": 1.1007189878255978
+        }
+      ],
+      "description": "AXI4-Lite to watchdog"
+    },
+    {
+      "id": "w012",
+      "from": {
+        "block": "interconnect",
+        "port": "m_plic"
+      },
+      "to": {
+        "block": "plic",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.8841077103724929,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.8841077103724929,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "AXI4-Lite to plic"
+    },
+    {
+      "id": "w013",
+      "from": {
+        "block": "interconnect",
+        "port": "m_clock"
+      },
+      "to": {
+        "block": "clock",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6886110869141127,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6886110869141127,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        }
+      ],
+      "description": "AXI4-Lite to clock"
+    },
+    {
+      "id": "w014",
+      "from": {
+        "block": "interconnect",
+        "port": "m_debug"
+      },
+      "to": {
+        "block": "debug",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.8801707841559474,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.8801707841559474,
+          "y": 0.6617421536919971
+        },
+        {
+          "x": 1.1287636606073033,
+          "y": 0.6617421536919971
+        }
+      ],
+      "description": "AXI4-Lite to debug"
+    },
+    {
+      "id": "w015",
+      "from": {
+        "block": "interconnect",
+        "port": "m_gpio"
+      },
+      "to": {
+        "block": "gpio",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6657889538522958,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6657889538522958,
+          "y": 0.7
+        },
+        {
+          "x": 0.7,
+          "y": 0.7
+        }
+      ],
+      "description": "AXI4-Lite to gpio"
+    },
+    {
+      "id": "w016",
+      "from": {
+        "block": "interconnect",
+        "port": "m_uart"
+      },
+      "to": {
+        "block": "uart",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.4403555987744815,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.4403555987744815,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.2491332898443715,
+          "y": 1.1162948892022757
+        }
+      ],
+      "description": "AXI4-Lite to uart"
+    },
+    {
+      "id": "w017",
+      "from": {
+        "block": "interconnect",
+        "port": "m_spi"
+      },
+      "to": {
+        "block": "spi",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.539488888618853,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.539488888618853,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.4473998695331145,
+          "y": 1.1162948892022757
+        }
+      ],
+      "description": "AXI4-Lite to spi"
+    },
+    {
+      "id": "w018",
+      "from": {
+        "block": "interconnect",
+        "port": "m_i2c"
+      },
+      "to": {
+        "block": "i2c",
+        "port": "s_axi"
+      },
+      "kind": "axi4-lite",
+      "width": 64,
+      "layer": "metal4",
+      "route": [
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6386221784632246,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6386221784632246,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.6456664492218576,
+          "y": 1.1162948892022757
+        }
+      ],
+      "description": "AXI4-Lite to i2c"
+    },
+    {
+      "id": "w019",
+      "from": {
+        "block": "npu",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.8927258499329689,
+          "y": 0.6660866050723028
+        },
+        {
+          "x": 1.0146816814866817,
+          "y": 0.6660866050723028
+        },
+        {
+          "x": 1.0146816814866817,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "npu interrupt"
+    },
+    {
+      "id": "w020",
+      "from": {
+        "block": "camera",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.31826657968874306,
+          "y": 0.6863423186239103
+        },
+        {
+          "x": 0.7274520463645686,
+          "y": 0.6863423186239103
+        },
+        {
+          "x": 0.7274520463645686,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "camera interrupt"
+    },
+    {
+      "id": "w021",
+      "from": {
+        "block": "imu",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.27776923610938037,
+          "y": 0.9279083307763127
+        },
+        {
+          "x": 0.7072033745748874,
+          "y": 0.9279083307763127
+        },
+        {
+          "x": 0.7072033745748874,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "imu interrupt"
+    },
+    {
+      "id": "w022",
+      "from": {
+        "block": "display",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.9536440373227164,
+          "y": 0.2989128735386235
+        },
+        {
+          "x": 1.0451407751815553,
+          "y": 0.2989128735386235
+        },
+        {
+          "x": 1.0451407751815553,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "display interrupt"
+    },
+    {
+      "id": "w023",
+      "from": {
+        "block": "timer",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.9383709333516512,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.0375042231960228,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.0375042231960228,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "timer interrupt"
+    },
+    {
+      "id": "w024",
+      "from": {
+        "block": "watchdog",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.8236843571209193,
+          "y": 1.1007189878255978
+        },
+        {
+          "x": 0.9801609350806568,
+          "y": 1.1007189878255978
+        },
+        {
+          "x": 0.9801609350806568,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "watchdog interrupt"
+    },
+    {
+      "id": "w025",
+      "from": {
+        "block": "spi",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.4473998695331145,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.7920186912867544,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.7920186912867544,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "spi interrupt"
+    },
+    {
+      "id": "w026",
+      "from": {
+        "block": "i2c",
+        "port": "irq"
+      },
+      "to": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.6456664492218576,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.8911519811311259,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.8911519811311259,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "i2c interrupt"
+    },
+    {
+      "id": "w027",
+      "from": {
+        "block": "plic",
+        "port": "irq"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "irq"
+      },
+      "kind": "irq",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.041667809787171,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.041667809787171,
+          "y": 1.0772445668341744
+        },
+        {
+          "x": 0.9466981065339477,
+          "y": 1.0772445668341744
+        }
+      ],
+      "description": "PLIC interrupt to the core"
+    },
+    {
+      "id": "w028",
+      "from": {
+        "block": "debug",
+        "port": "core_debug"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "debug"
+      },
+      "kind": "native",
+      "width": 1,
+      "layer": "metal3",
+      "route": [
+        {
+          "x": 1.1287636606073033,
+          "y": 0.6617421536919971
+        },
+        {
+          "x": 1.0377308835706254,
+          "y": 0.6617421536919971
+        },
+        {
+          "x": 1.0377308835706254,
+          "y": 1.0772445668341744
+        },
+        {
+          "x": 0.9466981065339477,
+          "y": 1.0772445668341744
+        }
+      ],
+      "description": "Debug abstract-command bridge"
+    },
+    {
+      "id": "w029",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8461711863287906,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8461711863287906,
+          "y": 1.0772445668341744
+        },
+        {
+          "x": 0.9466981065339477,
+          "y": 1.0772445668341744
+        }
+      ],
+      "description": "sys clock to cpu"
+    },
+    {
+      "id": "w030",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "npu",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8191850580283013,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8191850580283013,
+          "y": 0.6660866050723028
+        },
+        {
+          "x": 0.8927258499329689,
+          "y": 0.6660866050723028
+        }
+      ],
+      "description": "sys clock to npu"
+    },
+    {
+      "id": "w031",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "sram",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.5359073827987474,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.5359073827987474,
+          "y": 0.3499917055855155
+        },
+        {
+          "x": 0.32617049947386106,
+          "y": 0.3499917055855155
+        }
+      ],
+      "description": "sys clock to sram"
+    },
+    {
+      "id": "w032",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "npu_sram",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6906717082293738,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6906717082293738,
+          "y": 0.30020228776498514
+        },
+        {
+          "x": 0.6356991503351139,
+          "y": 0.30020228776498514
+        }
+      ],
+      "description": "sys clock to npu_sram"
+    },
+    {
+      "id": "w033",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "rom",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.637219473301504,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.637219473301504,
+          "y": 0.9193128034057991
+        },
+        {
+          "x": 0.5287946804793742,
+          "y": 0.9193128034057991
+        }
+      ],
+      "description": "sys clock to rom"
+    },
+    {
+      "id": "w034",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "camera",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.5319554229061884,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.5319554229061884,
+          "y": 0.6863423186239103
+        },
+        {
+          "x": 0.31826657968874306,
+          "y": 0.6863423186239103
+        }
+      ],
+      "description": "sys clock to camera"
+    },
+    {
+      "id": "w035",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "imu",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.511706751116507,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.511706751116507,
+          "y": 0.9279083307763127
+        },
+        {
+          "x": 0.27776923610938037,
+          "y": 0.9279083307763127
+        }
+      ],
+      "description": "sys clock to imu"
+    },
+    {
+      "id": "w036",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "display",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.849644151723175,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.849644151723175,
+          "y": 0.2989128735386235
+        },
+        {
+          "x": 0.9536440373227164,
+          "y": 0.2989128735386235
+        }
+      ],
+      "description": "sys clock to display"
+    },
+    {
+      "id": "w037",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6886110869141127,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6886110869141127,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        }
+      ],
+      "description": "sys clock to interconnect"
+    },
+    {
+      "id": "w038",
+      "from": {
+        "block": "clock",
+        "port": "clk_rtc"
+      },
+      "to": {
+        "block": "timer",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8420075997376424,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8420075997376424,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 0.9383709333516512,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "rtc clock to timer"
+    },
+    {
+      "id": "w039",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "watchdog",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.7846643116222765,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.7846643116222765,
+          "y": 1.1007189878255978
+        },
+        {
+          "x": 0.8236843571209193,
+          "y": 1.1007189878255978
+        }
+      ],
+      "description": "sys clock to watchdog"
+    },
+    {
+      "id": "w040",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "plic",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.9411408895820139,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.9411408895820139,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "sys clock to plic"
+    },
+    {
+      "id": "w041",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "debug",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.9372039633654685,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.9372039633654685,
+          "y": 0.6617421536919971
+        },
+        {
+          "x": 1.1287636606073033,
+          "y": 0.6617421536919971
+        }
+      ],
+      "description": "sys clock to debug"
+    },
+    {
+      "id": "w042",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "gpio",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.7228221330618168,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.7228221330618168,
+          "y": 0.7
+        },
+        {
+          "x": 0.7,
+          "y": 0.7
+        }
+      ],
+      "description": "sys clock to gpio"
+    },
+    {
+      "id": "w043",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "uart",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.4973887779840026,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.4973887779840026,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.2491332898443715,
+          "y": 1.1162948892022757
+        }
+      ],
+      "description": "sys clock to uart"
+    },
+    {
+      "id": "w044",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "spi",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.596522067828374,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.596522067828374,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.4473998695331145,
+          "y": 1.1162948892022757
+        }
+      ],
+      "description": "sys clock to spi"
+    },
+    {
+      "id": "w045",
+      "from": {
+        "block": "clock",
+        "port": "clk_sys"
+      },
+      "to": {
+        "block": "i2c",
+        "port": "clk"
+      },
+      "kind": "clock",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6956553576727456,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6956553576727456,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.6456664492218576,
+          "y": 1.1162948892022757
+        }
+      ],
+      "description": "sys clock to i2c"
+    },
+    {
+      "id": "w046",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "cpu",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8461711863287906,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8461711863287906,
+          "y": 1.0772445668341744
+        },
+        {
+          "x": 0.9466981065339477,
+          "y": 1.0772445668341744
+        }
+      ],
+      "description": "reset to cpu"
+    },
+    {
+      "id": "w047",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "npu",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8191850580283013,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8191850580283013,
+          "y": 0.6660866050723028
+        },
+        {
+          "x": 0.8927258499329689,
+          "y": 0.6660866050723028
+        }
+      ],
+      "description": "reset to npu"
+    },
+    {
+      "id": "w048",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "sram",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.5359073827987474,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.5359073827987474,
+          "y": 0.3499917055855155
+        },
+        {
+          "x": 0.32617049947386106,
+          "y": 0.3499917055855155
+        }
+      ],
+      "description": "reset to sram"
+    },
+    {
+      "id": "w049",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "npu_sram",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6906717082293738,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6906717082293738,
+          "y": 0.30020228776498514
+        },
+        {
+          "x": 0.6356991503351139,
+          "y": 0.30020228776498514
+        }
+      ],
+      "description": "reset to npu_sram"
+    },
+    {
+      "id": "w050",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "rom",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.637219473301504,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.637219473301504,
+          "y": 0.9193128034057991
+        },
+        {
+          "x": 0.5287946804793742,
+          "y": 0.9193128034057991
+        }
+      ],
+      "description": "reset to rom"
+    },
+    {
+      "id": "w051",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "camera",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.5319554229061884,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.5319554229061884,
+          "y": 0.6863423186239103
+        },
+        {
+          "x": 0.31826657968874306,
+          "y": 0.6863423186239103
+        }
+      ],
+      "description": "reset to camera"
+    },
+    {
+      "id": "w052",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "imu",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.511706751116507,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.511706751116507,
+          "y": 0.9279083307763127
+        },
+        {
+          "x": 0.27776923610938037,
+          "y": 0.9279083307763127
+        }
+      ],
+      "description": "reset to imu"
+    },
+    {
+      "id": "w053",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "display",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.849644151723175,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.849644151723175,
+          "y": 0.2989128735386235
+        },
+        {
+          "x": 0.9536440373227164,
+          "y": 0.2989128735386235
+        }
+      ],
+      "description": "reset to display"
+    },
+    {
+      "id": "w054",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "interconnect",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6886110869141127,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6886110869141127,
+          "y": 0.6758540347769524
+        },
+        {
+          "x": 0.6315779077045915,
+          "y": 0.6758540347769524
+        }
+      ],
+      "description": "reset to interconnect"
+    },
+    {
+      "id": "w055",
+      "from": {
+        "block": "clock",
+        "port": "rst_aon_n"
+      },
+      "to": {
+        "block": "timer",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8420075997376424,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.8420075997376424,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 0.9383709333516512,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "reset to timer"
+    },
+    {
+      "id": "w056",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "watchdog",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.7846643116222765,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.7846643116222765,
+          "y": 1.1007189878255978
+        },
+        {
+          "x": 0.8236843571209193,
+          "y": 1.1007189878255978
+        }
+      ],
+      "description": "reset to watchdog"
+    },
+    {
+      "id": "w057",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "plic",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.9411408895820139,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.9411408895820139,
+          "y": 0.9058806798032291
+        },
+        {
+          "x": 1.1366375130403943,
+          "y": 0.9058806798032291
+        }
+      ],
+      "description": "reset to plic"
+    },
+    {
+      "id": "w058",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "debug",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.9372039633654685,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.9372039633654685,
+          "y": 0.6617421536919971
+        },
+        {
+          "x": 1.1287636606073033,
+          "y": 0.6617421536919971
+        }
+      ],
+      "description": "reset to debug"
+    },
+    {
+      "id": "w059",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "gpio",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.7228221330618168,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.7228221330618168,
+          "y": 0.7
+        },
+        {
+          "x": 0.7,
+          "y": 0.7
+        }
+      ],
+      "description": "reset to gpio"
+    },
+    {
+      "id": "w060",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "uart",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.4973887779840026,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.4973887779840026,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.2491332898443715,
+          "y": 1.1162948892022757
+        }
+      ],
+      "description": "reset to uart"
+    },
+    {
+      "id": "w061",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "spi",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.596522067828374,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.596522067828374,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.4473998695331145,
+          "y": 1.1162948892022757
+        }
+      ],
+      "description": "reset to spi"
+    },
+    {
+      "id": "w062",
+      "from": {
+        "block": "clock",
+        "port": "rst_sys_n"
+      },
+      "to": {
+        "block": "i2c",
+        "port": "rst_n"
+      },
+      "kind": "reset",
+      "width": 1,
+      "layer": "metal5",
+      "route": [
+        {
+          "x": 0.7456442661236337,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6956553576727456,
+          "y": 0.9105133873346495
+        },
+        {
+          "x": 0.6956553576727456,
+          "y": 1.1162948892022757
+        },
+        {
+          "x": 0.6456664492218576,
+          "y": 1.1162948892022757
+        }
+      ],
+      "description": "reset to i2c"
+    }
+  ],
+  "clocks": [
+    {
+      "id": "sys",
+      "frequencyMHz": 800,
+      "source": "clock",
+      "description": "Core, NPU and AXI fabric clock (800 MHz)."
+    },
+    {
+      "id": "rtc",
+      "frequencyMHz": 0.032768,
+      "source": "clock",
+      "description": "Always-on 32.768 kHz domain for the timer and the wake logic."
+    }
+  ],
+  "resets": [
+    {
+      "id": "rst_sys_n",
+      "source": "POR",
+      "activeLow": true,
+      "description": "System reset, released after the clock is stable"
+    },
+    {
+      "id": "rst_aon_n",
+      "source": "POR",
+      "activeLow": true,
+      "description": "Always-on domain reset"
+    }
+  ],
+  "pads": [
+    {
+      "id": "pad_0",
+      "signal": "vdd_core",
+      "kind": "power",
+      "side": "north",
+      "index": 0,
+      "x": 0.15777777777777777,
+      "y": 1.3099999999999998,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_1",
+      "signal": "vss_core",
+      "kind": "ground",
+      "side": "east",
+      "index": 1,
+      "x": 1.3099999999999998,
+      "y": 0.15777777777777777,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_2",
+      "signal": "vdd_io",
+      "kind": "power",
+      "side": "south",
+      "index": 2,
+      "x": 0.15777777777777777,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_3",
+      "signal": "vss_io",
+      "kind": "ground",
+      "side": "west",
+      "index": 3,
+      "x": 0.09,
+      "y": 0.15777777777777777,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_4",
+      "signal": "vdd_aon",
+      "kind": "power",
+      "side": "north",
+      "index": 4,
+      "x": 0.29333333333333333,
+      "y": 1.3099999999999998,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_5",
+      "signal": "vss_aon",
+      "kind": "ground",
+      "side": "east",
+      "index": 5,
+      "x": 1.3099999999999998,
+      "y": 0.29333333333333333,
+      "widthMm": 0.08,
+      "heightMm": 0.08
+    },
+    {
+      "id": "pad_6",
+      "signal": "clk",
+      "kind": "clock",
+      "side": "south",
+      "index": 6,
+      "x": 0.29333333333333333,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "clock"
+    },
+    {
+      "id": "pad_7",
+      "signal": "rtc_clk",
+      "kind": "clock",
+      "side": "west",
+      "index": 7,
+      "x": 0.09,
+      "y": 0.29333333333333333,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "clock"
+    },
+    {
+      "id": "pad_8",
+      "signal": "rst_n",
+      "kind": "reset",
+      "side": "north",
+      "index": 8,
+      "x": 0.4288888888888889,
+      "y": 1.3099999999999998,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "clock"
+    },
+    {
+      "id": "pad_9",
+      "signal": "uart_tx",
+      "kind": "signal",
+      "side": "east",
+      "index": 9,
+      "x": 1.3099999999999998,
+      "y": 0.4288888888888889,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "uart"
+    },
+    {
+      "id": "pad_10",
+      "signal": "uart_rx",
+      "kind": "signal",
+      "side": "south",
+      "index": 10,
+      "x": 0.4288888888888889,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "uart"
+    },
+    {
+      "id": "pad_11",
+      "signal": "spi_sck",
+      "kind": "signal",
+      "side": "west",
+      "index": 11,
+      "x": 0.09,
+      "y": 0.4288888888888889,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "spi"
+    },
+    {
+      "id": "pad_12",
+      "signal": "spi_mosi",
+      "kind": "signal",
+      "side": "north",
+      "index": 12,
+      "x": 0.5644444444444444,
+      "y": 1.3099999999999998,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "spi"
+    },
+    {
+      "id": "pad_13",
+      "signal": "spi_miso",
+      "kind": "signal",
+      "side": "east",
+      "index": 13,
+      "x": 1.3099999999999998,
+      "y": 0.5644444444444444,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "spi"
+    },
+    {
+      "id": "pad_14",
+      "signal": "spi_cs_n",
+      "kind": "signal",
+      "side": "south",
+      "index": 14,
+      "x": 0.5644444444444444,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "spi"
+    },
+    {
+      "id": "pad_15",
+      "signal": "i2c_scl",
+      "kind": "signal",
+      "side": "west",
+      "index": 15,
+      "x": 0.09,
+      "y": 0.5644444444444444,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "i2c"
+    },
+    {
+      "id": "pad_16",
+      "signal": "i2c_sda",
+      "kind": "signal",
+      "side": "north",
+      "index": 16,
+      "x": 0.7,
+      "y": 1.3099999999999998,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "i2c"
+    },
+    {
+      "id": "pad_17",
+      "signal": "gpio_0",
+      "kind": "signal",
+      "side": "east",
+      "index": 17,
+      "x": 1.3099999999999998,
+      "y": 0.7,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_18",
+      "signal": "gpio_1",
+      "kind": "signal",
+      "side": "south",
+      "index": 18,
+      "x": 0.7,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_19",
+      "signal": "gpio_2",
+      "kind": "signal",
+      "side": "west",
+      "index": 19,
+      "x": 0.09,
+      "y": 0.7,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_20",
+      "signal": "gpio_3",
+      "kind": "signal",
+      "side": "north",
+      "index": 20,
+      "x": 0.8355555555555556,
+      "y": 1.3099999999999998,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_21",
+      "signal": "gpio_4",
+      "kind": "signal",
+      "side": "east",
+      "index": 21,
+      "x": 1.3099999999999998,
+      "y": 0.8355555555555556,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_22",
+      "signal": "gpio_5",
+      "kind": "signal",
+      "side": "south",
+      "index": 22,
+      "x": 0.8355555555555556,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_23",
+      "signal": "gpio_6",
+      "kind": "signal",
+      "side": "west",
+      "index": 23,
+      "x": 0.09,
+      "y": 0.8355555555555556,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_24",
+      "signal": "gpio_7",
+      "kind": "signal",
+      "side": "north",
+      "index": 24,
+      "x": 0.971111111111111,
+      "y": 1.3099999999999998,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "gpio"
+    },
+    {
+      "id": "pad_25",
+      "signal": "jtag_tck",
+      "kind": "signal",
+      "side": "east",
+      "index": 25,
+      "x": 1.3099999999999998,
+      "y": 0.971111111111111,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_26",
+      "signal": "jtag_tms",
+      "kind": "signal",
+      "side": "south",
+      "index": 26,
+      "x": 0.971111111111111,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_27",
+      "signal": "jtag_tdi",
+      "kind": "signal",
+      "side": "west",
+      "index": 27,
+      "x": 0.09,
+      "y": 0.971111111111111,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_28",
+      "signal": "jtag_tdo",
+      "kind": "signal",
+      "side": "north",
+      "index": 28,
+      "x": 1.1066666666666667,
+      "y": 1.3099999999999998,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_29",
+      "signal": "jtag_trst_n",
+      "kind": "signal",
+      "side": "east",
+      "index": 29,
+      "x": 1.3099999999999998,
+      "y": 1.1066666666666667,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "debug"
+    },
+    {
+      "id": "pad_30",
+      "signal": "link_tx_p",
+      "kind": "analog",
+      "side": "south",
+      "index": 30,
+      "x": 1.1066666666666667,
+      "y": 0.09,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "link"
+    },
+    {
+      "id": "pad_31",
+      "signal": "link_tx_n",
+      "kind": "analog",
+      "side": "west",
+      "index": 31,
+      "x": 0.09,
+      "y": 1.1066666666666667,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "link"
+    },
+    {
+      "id": "pad_32",
+      "signal": "link_rx_p",
+      "kind": "analog",
+      "side": "north",
+      "index": 32,
+      "x": 1.2422222222222223,
+      "y": 1.3099999999999998,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "link"
+    },
+    {
+      "id": "pad_33",
+      "signal": "link_rx_n",
+      "kind": "analog",
+      "side": "east",
+      "index": 33,
+      "x": 1.3099999999999998,
+      "y": 1.2422222222222223,
+      "widthMm": 0.08,
+      "heightMm": 0.08,
+      "blockId": "link"
+    }
+  ],
+  "floorplan": {
+    "die": {
+      "x": 0,
+      "y": 0,
+      "widthMm": 1.4,
+      "heightMm": 1.4
+    },
+    "core": {
+      "x": 0.18,
+      "y": 0.18,
+      "widthMm": 1.04,
+      "heightMm": 1.04
+    },
+    "padRingMm": 0.18,
+    "utilization": 0.3967570706203203,
+    "powerGrid": [
+      {
+        "layer": "topMetal1",
+        "direction": "horizontal",
+        "widthMm": 0.004,
+        "pitchMm": 0.3,
+        "count": 3
+      },
+      {
+        "layer": "topMetal2",
+        "direction": "vertical",
+        "widthMm": 0.004,
+        "pitchMm": 0.3,
+        "count": 3
+      }
+    ],
+    "sealRingMm": 0.01
+  },
+  "estimates": {
+    "blockAreaMm2": 0.43913244758293846,
+    "dieAreaMm2": 1.9599999999999997,
+    "coreUtilization": 0.3967570706203203,
+    "powerMw": {
+      "dynamic": 1278.03131706,
+      "leakage": 101.32323706,
+      "total": 1379.35455412
+    },
+    "clockMHz": 800,
+    "peakGops": 6553.6,
+    "peakGopsPerW": 4751.207715539869,
+    "energyPjPerMac": 0.4209456036743164,
+    "basis": "Architectural estimate: dynamic power is a rate times a per-operation energy assumption, leakage is placed area times the process class's leakage density. The energy assumptions are engineering estimates; see the break-even table in thermal.json for how far they can move before the envelope verdict changes. Not extracted, not characterised, not signoff."
+  },
+  "benchPlan": {
+    "name": "RV64IM functional bench over the 64-bit address space",
+    "workload": "A 64-bit program stores and loads across the 4 GiB boundary and drives the NPU through its control window.",
+    "vectors": 4,
+    "matrix": {
+      "m": 16,
+      "n": 16,
+      "k": 16
+    },
+    "dtype": "int8",
+    "program": "bench/program.hex",
+    "vectorsFile": "bench/vectors.json"
+  },
+  "shapes": [
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2,
+      "y0": 2,
+      "x1": 1398,
+      "y1": 4
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2,
+      "y0": 1396,
+      "x1": 1398,
+      "y1": 1398
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 2,
+      "y0": 2,
+      "x1": 4,
+      "y1": 1398
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1396,
+      "y0": 2,
+      "x1": 1398,
+      "y1": 1398
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 10,
+      "y0": 10,
+      "x1": 1390,
+      "y1": 20
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 10,
+      "y0": 1380,
+      "x1": 1390,
+      "y1": 1390
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 10,
+      "y0": 10,
+      "x1": 20,
+      "y1": 1390
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 9,
+        "datatype": 0
+      },
+      "x0": 1380,
+      "y0": 10,
+      "x1": 1390,
+      "y1": 1390
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 932.57,
+      "y0": 1063.115,
+      "x1": 960.825,
+      "y1": 1091.375
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "cpu",
+      "x": 946.7,
+      "y": 1077.2450000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 806.625,
+      "y0": 579.985,
+      "x1": 978.83,
+      "y1": 752.19
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "npu",
+      "x": 892.725,
+      "y": 666.085
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 10,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 180,
+      "x1": 472.34000000000003,
+      "y1": 519.985
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "sram",
+      "x": 326.17,
+      "y": 349.99
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 10,
+        "datatype": 0
+      },
+      "x0": 532.34,
+      "y0": 180,
+      "x1": 739.0550000000001,
+      "y1": 420.40500000000003
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "npu_sram",
+      "x": 635.7,
+      "y": 300.2
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 10,
+        "datatype": 0
+      },
+      "x0": 435.54,
+      "y0": 852.7,
+      "x1": 622.0500000000001,
+      "y1": 985.9250000000001
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "rom",
+      "x": 528.795,
+      "y": 919.315
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 579.985,
+      "x1": 456.535,
+      "y1": 792.7
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "camera",
+      "x": 318.265,
+      "y": 686.34
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 852.7,
+      "x1": 375.54,
+      "y1": 1003.115
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "imu",
+      "x": 277.77,
+      "y": 927.91
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 799.0550000000001,
+      "y0": 180,
+      "x1": 1108.23,
+      "y1": 417.825
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "display",
+      "x": 953.645,
+      "y": 298.915
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 516.535,
+      "y0": 579.985,
+      "x1": 746.625,
+      "y1": 771.725
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "interconnect",
+      "x": 631.58,
+      "y": 675.855
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 869.24,
+      "y0": 852.7,
+      "x1": 1007.505,
+      "y1": 959.0600000000001
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "timer",
+      "x": 938.37,
+      "y": 905.88
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 774.8000000000001,
+      "y0": 1063.115,
+      "x1": 872.57,
+      "y1": 1138.325
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "watchdog",
+      "x": 823.6850000000001,
+      "y": 1100.72
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1067.505,
+      "y0": 852.7,
+      "x1": 1205.77,
+      "y1": 959.0600000000001
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "plic",
+      "x": 1136.64,
+      "y": 905.88
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 682.0500000000001,
+      "y0": 852.7,
+      "x1": 809.24,
+      "y1": 968.325
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "clock",
+      "x": 745.645,
+      "y": 910.515
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 1038.83,
+      "y0": 579.985,
+      "x1": 1218.7,
+      "y1": 743.5
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "debug",
+      "x": 1128.765,
+      "y": 661.74
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 1063.115,
+      "x1": 318.265,
+      "y1": 1169.4750000000001
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "uart",
+      "x": 249.13500000000002,
+      "y": 1116.295
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 378.265,
+      "y0": 1063.115,
+      "x1": 516.535,
+      "y1": 1169.4750000000001
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi",
+      "x": 447.40000000000003,
+      "y": 1116.295
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "x0": 576.535,
+      "y0": 1063.115,
+      "x1": 714.8000000000001,
+      "y1": 1169.4750000000001
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2c",
+      "x": 645.665,
+      "y": 1116.295
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 330,
+      "x1": 1220,
+      "y1": 334
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 630,
+      "x1": 1220,
+      "y1": 634
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 930,
+      "x1": 1220,
+      "y1": 934
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 330,
+      "y0": 180,
+      "x1": 334,
+      "y1": 1220
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 630,
+      "y0": 180,
+      "x1": 634,
+      "y1": 1220
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 930,
+      "y0": 180,
+      "x1": 934,
+      "y1": 1220
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 180,
+      "x1": 1220,
+      "y1": 190
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 1210,
+      "x1": 1220,
+      "y1": 1220
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 180,
+      "y0": 180,
+      "x1": 190,
+      "y1": 1220
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "x0": 1210,
+      "y0": 180,
+      "x1": 1220,
+      "y1": 1220
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 30,
+        "datatype": 0
+      },
+      "x0": 200,
+      "y0": 408.8,
+      "x1": 1200,
+      "y1": 409.40000000000003
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 67,
+        "datatype": 0
+      },
+      "x0": 200,
+      "y0": 991.2,
+      "x1": 1200,
+      "y1": 991.8000000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 50,
+        "datatype": 0
+      },
+      "x0": 700,
+      "y0": 200,
+      "x1": 700.6,
+      "y1": 1200
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 117.78,
+      "y0": 1270,
+      "x1": 197.78,
+      "y1": 1350
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 117.78,
+      "y0": 1270,
+      "x1": 197.78,
+      "y1": 1350
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_core",
+      "x": 157.78,
+      "y": 1310
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1270,
+      "y0": 117.78,
+      "x1": 1350,
+      "y1": 197.78
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1270,
+      "y0": 117.78,
+      "x1": 1350,
+      "y1": 197.78
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_core",
+      "x": 1310,
+      "y": 157.78
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 117.78,
+      "y0": 50,
+      "x1": 197.78,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 117.78,
+      "y0": 50,
+      "x1": 197.78,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_io",
+      "x": 157.78,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 117.78,
+      "x1": 130,
+      "y1": 197.78
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 117.78,
+      "x1": 130,
+      "y1": 197.78
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_io",
+      "x": 90,
+      "y": 157.78
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 253.335,
+      "y0": 1270,
+      "x1": 333.335,
+      "y1": 1350
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 253.335,
+      "y0": 1270,
+      "x1": 333.335,
+      "y1": 1350
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vdd_aon",
+      "x": 293.335,
+      "y": 1310
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1270,
+      "y0": 253.335,
+      "x1": 1350,
+      "y1": 333.335
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1270,
+      "y0": 253.335,
+      "x1": 1350,
+      "y1": 333.335
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "vss_aon",
+      "x": 1310,
+      "y": 293.335
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 253.335,
+      "y0": 50,
+      "x1": 333.335,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 253.335,
+      "y0": 50,
+      "x1": 333.335,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "clk",
+      "x": 293.335,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 253.335,
+      "x1": 130,
+      "y1": 333.335
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 253.335,
+      "x1": 130,
+      "y1": 333.335
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "rtc_clk",
+      "x": 90,
+      "y": 293.335
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 388.89,
+      "y0": 1270,
+      "x1": 468.89,
+      "y1": 1350
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 388.89,
+      "y0": 1270,
+      "x1": 468.89,
+      "y1": 1350
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "rst_n",
+      "x": 428.89,
+      "y": 1310
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1270,
+      "y0": 388.89,
+      "x1": 1350,
+      "y1": 468.89
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1270,
+      "y0": 388.89,
+      "x1": 1350,
+      "y1": 468.89
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "uart_tx",
+      "x": 1310,
+      "y": 428.89
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 388.89,
+      "y0": 50,
+      "x1": 468.89,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 388.89,
+      "y0": 50,
+      "x1": 468.89,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "uart_rx",
+      "x": 428.89,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 388.89,
+      "x1": 130,
+      "y1": 468.89
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 388.89,
+      "x1": 130,
+      "y1": 468.89
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi_sck",
+      "x": 90,
+      "y": 428.89
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 524.445,
+      "y0": 1270,
+      "x1": 604.445,
+      "y1": 1350
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 524.445,
+      "y0": 1270,
+      "x1": 604.445,
+      "y1": 1350
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi_mosi",
+      "x": 564.445,
+      "y": 1310
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1270,
+      "y0": 524.445,
+      "x1": 1350,
+      "y1": 604.445
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1270,
+      "y0": 524.445,
+      "x1": 1350,
+      "y1": 604.445
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi_miso",
+      "x": 1310,
+      "y": 564.445
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 524.445,
+      "y0": 50,
+      "x1": 604.445,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 524.445,
+      "y0": 50,
+      "x1": 604.445,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "spi_cs_n",
+      "x": 564.445,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 524.445,
+      "x1": 130,
+      "y1": 604.445
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 524.445,
+      "x1": 130,
+      "y1": 604.445
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2c_scl",
+      "x": 90,
+      "y": 564.445
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 660,
+      "y0": 1270,
+      "x1": 740,
+      "y1": 1350
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 660,
+      "y0": 1270,
+      "x1": 740,
+      "y1": 1350
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "i2c_sda",
+      "x": 700,
+      "y": 1310
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1270,
+      "y0": 660,
+      "x1": 1350,
+      "y1": 740
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1270,
+      "y0": 660,
+      "x1": 1350,
+      "y1": 740
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_0",
+      "x": 1310,
+      "y": 700
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 660,
+      "y0": 50,
+      "x1": 740,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 660,
+      "y0": 50,
+      "x1": 740,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_1",
+      "x": 700,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 660,
+      "x1": 130,
+      "y1": 740
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 660,
+      "x1": 130,
+      "y1": 740
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_2",
+      "x": 90,
+      "y": 700
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 795.5550000000001,
+      "y0": 1270,
+      "x1": 875.5550000000001,
+      "y1": 1350
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 795.5550000000001,
+      "y0": 1270,
+      "x1": 875.5550000000001,
+      "y1": 1350
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_3",
+      "x": 835.5550000000001,
+      "y": 1310
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1270,
+      "y0": 795.5550000000001,
+      "x1": 1350,
+      "y1": 875.5550000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1270,
+      "y0": 795.5550000000001,
+      "x1": 1350,
+      "y1": 875.5550000000001
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_4",
+      "x": 1310,
+      "y": 835.5550000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 795.5550000000001,
+      "y0": 50,
+      "x1": 875.5550000000001,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 795.5550000000001,
+      "y0": 50,
+      "x1": 875.5550000000001,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_5",
+      "x": 835.5550000000001,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 795.5550000000001,
+      "x1": 130,
+      "y1": 875.5550000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 795.5550000000001,
+      "x1": 130,
+      "y1": 875.5550000000001
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_6",
+      "x": 90,
+      "y": 835.5550000000001
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 931.11,
+      "y0": 1270,
+      "x1": 1011.11,
+      "y1": 1350
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 931.11,
+      "y0": 1270,
+      "x1": 1011.11,
+      "y1": 1350
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "gpio_7",
+      "x": 971.11,
+      "y": 1310
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1270,
+      "y0": 931.11,
+      "x1": 1350,
+      "y1": 1011.11
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1270,
+      "y0": 931.11,
+      "x1": 1350,
+      "y1": 1011.11
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "jtag_tck",
+      "x": 1310,
+      "y": 971.11
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 931.11,
+      "y0": 50,
+      "x1": 1011.11,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 931.11,
+      "y0": 50,
+      "x1": 1011.11,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "jtag_tms",
+      "x": 971.11,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 931.11,
+      "x1": 130,
+      "y1": 1011.11
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 931.11,
+      "x1": 130,
+      "y1": 1011.11
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "jtag_tdi",
+      "x": 90,
+      "y": 971.11
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1066.665,
+      "y0": 1270,
+      "x1": 1146.665,
+      "y1": 1350
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1066.665,
+      "y0": 1270,
+      "x1": 1146.665,
+      "y1": 1350
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "jtag_tdo",
+      "x": 1106.665,
+      "y": 1310
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1270,
+      "y0": 1066.665,
+      "x1": 1350,
+      "y1": 1146.665
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1270,
+      "y0": 1066.665,
+      "x1": 1350,
+      "y1": 1146.665
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "jtag_trst_n",
+      "x": 1310,
+      "y": 1106.665
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1066.665,
+      "y0": 50,
+      "x1": 1146.665,
+      "y1": 130
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1066.665,
+      "y0": 50,
+      "x1": 1146.665,
+      "y1": 130
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "link_tx_p",
+      "x": 1106.665,
+      "y": 90
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 50,
+      "y0": 1066.665,
+      "x1": 130,
+      "y1": 1146.665
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 50,
+      "y0": 1066.665,
+      "x1": 130,
+      "y1": 1146.665
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "link_tx_n",
+      "x": 90,
+      "y": 1106.665
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1202.22,
+      "y0": 1270,
+      "x1": 1282.22,
+      "y1": 1350
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1202.22,
+      "y0": 1270,
+      "x1": 1282.22,
+      "y1": 1350
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "link_rx_p",
+      "x": 1242.22,
+      "y": 1310
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "x0": 1270,
+      "y0": 1202.22,
+      "x1": 1350,
+      "y1": 1282.22
+    },
+    {
+      "kind": "rect",
+      "layer": {
+        "layer": 134,
+        "datatype": 2
+      },
+      "x0": 1270,
+      "y0": 1202.22,
+      "x1": 1350,
+      "y1": 1282.22
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "link_rx_n",
+      "x": 1310,
+      "y": 1242.22
+    },
+    {
+      "kind": "label",
+      "layer": {
+        "layer": 63,
+        "datatype": 0
+      },
+      "text": "PHOTONIP / GRANIT REFERENCE",
+      "x": 20,
+      "y": 1380
+    }
+  ],
+  "notes": [
+    "XR64 is PhotonIP's own reference design. It makes no vendor, product or mask claim.",
+    "The system SRAM is mapped above 4 GiB so the 64-bit address path is exercised end to end; a 32-bit build would alias it.",
+    "The implemented ISA contract is RV64IM + Zicsr. The compressed, floating-point and vector extensions are not implemented and are not claimed.",
+    "The target process is a process class with published parameters, not a PDK: no DRC or LVS deck exists for it, and the floorplan is checked against the closest available open PDK as a geometric sanity check only.",
+    "The 3 W envelope is met with 1621 mW of headroom under the stated assumptions; the power model's break-even table states how far each assumption can move before that changes.",
+    "Power and area are architectural estimates with stated bases, not characterised numbers."
+  ]
+}

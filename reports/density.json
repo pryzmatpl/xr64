@@ -1,0 +1,886 @@
+{
+  "schemaVersion": "photonip.tapeout-density/v1",
+  "pdk": "ihp-sg13g2",
+  "gds": "runs/chip-design-xr64/harden/gds/top_filled.gds",
+  "topCell": "photonip_xr64_lp",
+  "dieAreaUm2": 1948816,
+  "dieBasis": "top-cell-drawing",
+  "windowUm": 800,
+  "stepUm": 400,
+  "layers": [
+    {
+      "name": "Activ",
+      "drawing": {
+        "layer": 1,
+        "datatype": 0
+      },
+      "areaUm2": 682087.0000000045,
+      "globalCoverage": 0.35000071838490887,
+      "globalMin": 0.35,
+      "globalMax": 0.55,
+      "globalPass": true,
+      "coverageIsExact": true,
+      "local": {
+        "windowUm": 800,
+        "stepUm": 400,
+        "windows": 4,
+        "minCoverage": 0.2720493749999947,
+        "maxCoverage": 0.6121721875000032,
+        "violationCount": 4,
+        "emptiest": [
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.2720493749999947
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.27216281250000085
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.6111721874999915
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.6121721875000032
+          }
+        ],
+        "fullest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.6121721875000032
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.6111721874999915
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.27216281250000085
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.2720493749999947
+          }
+        ]
+      }
+    },
+    {
+      "name": "GatPoly",
+      "drawing": {
+        "layer": 5,
+        "datatype": 0
+      },
+      "areaUm2": 292325.00000000146,
+      "globalCoverage": 0.15000133414339858,
+      "globalMin": 0.15,
+      "globalMax": 1,
+      "globalPass": true,
+      "coverageIsExact": true,
+      "local": {
+        "windowUm": 800,
+        "stepUm": 400,
+        "windows": 4,
+        "minCoverage": 0.009281749999999556,
+        "maxCoverage": 0.2626687500000036,
+        "violationCount": 2,
+        "emptiest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.009281749999999556
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.009433437500000256
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.26161093750000175
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.2626687500000036
+          }
+        ],
+        "fullest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.2626687500000036
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.26161093750000175
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.009433437500000256
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.009281749999999556
+          }
+        ]
+      }
+    },
+    {
+      "name": "Metal1",
+      "drawing": {
+        "layer": 8,
+        "datatype": 0
+      },
+      "areaUm2": 682087.2569500008,
+      "globalCoverage": 0.35000085023419386,
+      "globalMin": 0.35,
+      "globalMax": 0.6,
+      "globalPass": true,
+      "coverageIsExact": false,
+      "local": {
+        "windowUm": 800,
+        "stepUm": 400,
+        "windows": 4,
+        "minCoverage": 0.30519968390624874,
+        "maxCoverage": 0.604417287226564,
+        "violationCount": 3,
+        "emptiest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.30519968390624874
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.3058434039062501
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.5856647739062467
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.604417287226564
+          }
+        ],
+        "fullest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.604417287226564
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.5856647739062467
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.3058434039062501
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.30519968390624874
+          }
+        ]
+      }
+    },
+    {
+      "name": "Metal2",
+      "drawing": {
+        "layer": 10,
+        "datatype": 0
+      },
+      "areaUm2": 682087.095175001,
+      "globalCoverage": 0.3500007672222524,
+      "globalMin": 0.35,
+      "globalMax": 0.6,
+      "globalPass": true,
+      "coverageIsExact": true,
+      "local": {
+        "windowUm": 800,
+        "stepUm": 400,
+        "windows": 4,
+        "minCoverage": 0.21166641582030943,
+        "maxCoverage": 0.6131183711328029,
+        "violationCount": 3,
+        "emptiest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.21166641582030943
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.25502462238280577
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.5911744421484352
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.6131183711328029
+          }
+        ],
+        "fullest": [
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.6131183711328029
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.5911744421484352
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.25502462238280577
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.21166641582030943
+          }
+        ]
+      }
+    },
+    {
+      "name": "Metal3",
+      "drawing": {
+        "layer": 30,
+        "datatype": 0
+      },
+      "areaUm2": 682086.0000000054,
+      "globalCoverage": 0.3500002052528332,
+      "globalMin": 0.35,
+      "globalMax": 0.6,
+      "globalPass": true,
+      "coverageIsExact": true,
+      "local": {
+        "windowUm": 800,
+        "stepUm": 400,
+        "windows": 4,
+        "minCoverage": 0.2713612500000017,
+        "maxCoverage": 0.611370625000004,
+        "violationCount": 4,
+        "emptiest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.2713612500000017
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.2719474999999926
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.6110703124999894
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.611370625000004
+          }
+        ],
+        "fullest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.611370625000004
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.6110703124999894
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.2719474999999926
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.2713612500000017
+          }
+        ]
+      }
+    },
+    {
+      "name": "Metal4",
+      "drawing": {
+        "layer": 50,
+        "datatype": 0
+      },
+      "areaUm2": 682087.0000000056,
+      "globalCoverage": 0.35000071838490937,
+      "globalMin": 0.35,
+      "globalMax": 0.6,
+      "globalPass": true,
+      "coverageIsExact": true,
+      "local": {
+        "windowUm": 800,
+        "stepUm": 400,
+        "windows": 4,
+        "minCoverage": 0.27197249999999495,
+        "maxCoverage": 0.6117990625000046,
+        "violationCount": 4,
+        "emptiest": [
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.27197249999999495
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.2724984375000017
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.6103865624999926
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.6117990625000046
+          }
+        ],
+        "fullest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.6117990625000046
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.6103865624999926
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.2724984375000017
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.27197249999999495
+          }
+        ]
+      }
+    },
+    {
+      "name": "Metal5",
+      "drawing": {
+        "layer": 67,
+        "datatype": 0
+      },
+      "areaUm2": 682087.0000000044,
+      "globalCoverage": 0.3500007183849088,
+      "globalMin": 0.35,
+      "globalMax": 0.6,
+      "globalPass": true,
+      "coverageIsExact": true,
+      "local": {
+        "windowUm": 800,
+        "stepUm": 400,
+        "windows": 4,
+        "minCoverage": 0.2719734375000004,
+        "maxCoverage": 0.611234687500003,
+        "violationCount": 4,
+        "emptiest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.2719734375000004
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.27216874999999463
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.6107271874999914
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.611234687500003
+          }
+        ],
+        "fullest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.611234687500003
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.6107271874999914
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.27216874999999463
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.2719734375000004
+          }
+        ]
+      }
+    },
+    {
+      "name": "TopMetal1",
+      "drawing": {
+        "layer": 126,
+        "datatype": 0
+      },
+      "areaUm2": 487205,
+      "globalCoverage": 0.2500005131320761,
+      "globalMin": 0.25,
+      "globalMax": 0.7,
+      "globalPass": true,
+      "coverageIsExact": false,
+      "local": {
+        "windowUm": 800,
+        "stepUm": 400,
+        "windows": 4,
+        "minCoverage": 0.2212890625,
+        "maxCoverage": 0.39393125,
+        "violationCount": 2,
+        "emptiest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.2212890625
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.2309390625
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.3896875
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.39393125
+          }
+        ],
+        "fullest": [
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.39393125
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.3896875
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.2309390625
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.2212890625
+          }
+        ]
+      }
+    },
+    {
+      "name": "TopMetal2",
+      "drawing": {
+        "layer": 134,
+        "datatype": 0
+      },
+      "areaUm2": 487205.00000000023,
+      "globalCoverage": 0.2500005131320762,
+      "globalMin": 0.25,
+      "globalMax": 0.7,
+      "globalPass": true,
+      "coverageIsExact": false,
+      "local": {
+        "windowUm": 800,
+        "stepUm": 400,
+        "windows": 4,
+        "minCoverage": 0.0925,
+        "maxCoverage": 0.33958156249999993,
+        "violationCount": 2,
+        "emptiest": [
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.0925
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.14476749999999997
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.30910499999999996
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.33958156249999993
+          }
+        ],
+        "fullest": [
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 2,
+              "x1": 802,
+              "y1": 802
+            },
+            "coverage": 0.33958156249999993
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 2,
+              "x1": 1202,
+              "y1": 802
+            },
+            "coverage": 0.30910499999999996
+          },
+          {
+            "bboxUm": {
+              "x0": 2,
+              "y0": 402,
+              "x1": 802,
+              "y1": 1202
+            },
+            "coverage": 0.14476749999999997
+          },
+          {
+            "bboxUm": {
+              "x0": 402,
+              "y0": 402,
+              "x1": 1202,
+              "y1": 1202
+            },
+            "coverage": 0.0925
+          }
+        ]
+      }
+    }
+  ],
+  "generatedAt": "2026-12-18T10:35:14.182Z"
+}

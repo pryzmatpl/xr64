@@ -1,0 +1,1165 @@
+{
+  "schemaVersion": "photonip.package-pinout/v1",
+  "deviceId": "photonip.granit.lmx",
+  "die_area_um": [
+    0,
+    0,
+    4554,
+    7471
+  ],
+  "core_area_um": [
+    260,
+    260,
+    4294,
+    7211
+  ],
+  "land_pitch_um": 80,
+  "land_size_um": [
+    70.0,
+    3.0
+  ],
+  "land_count": 70,
+  "pins": [
+    {
+      "index": 0,
+      "package_pin": "PKG_CLK",
+      "port": "clk",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        185.0,
+        3.0,
+        255.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 1,
+      "package_pin": "PKG_RST_N",
+      "port": "rst_n",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        265.0,
+        3.0,
+        335.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 2,
+      "package_pin": "PKG_RTC_CLK",
+      "port": "rtc_clk",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        345.0,
+        3.0,
+        415.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 3,
+      "package_pin": "PKG_UART_RX",
+      "port": "uart_rx",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        425.0,
+        3.0,
+        495.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 4,
+      "package_pin": "PKG_SPI_MISO",
+      "port": "spi_miso",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        505.0,
+        3.0,
+        575.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 5,
+      "package_pin": "PKG_JTAG_TCK",
+      "port": "jtag_tck",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        585.0,
+        3.0,
+        655.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 6,
+      "package_pin": "PKG_JTAG_TMS",
+      "port": "jtag_tms",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        665.0,
+        3.0,
+        735.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 7,
+      "package_pin": "PKG_JTAG_TDI",
+      "port": "jtag_tdi",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        745.0,
+        3.0,
+        815.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 8,
+      "package_pin": "PKG_JTAG_TRST_N",
+      "port": "jtag_trst_n",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        825.0,
+        3.0,
+        895.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 9,
+      "package_pin": "PKG_LINK_RX_P",
+      "port": "link_rx_p",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        905.0,
+        3.0,
+        975.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 10,
+      "package_pin": "PKG_LINK_RX_N",
+      "port": "link_rx_n",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        985.0,
+        3.0,
+        1055.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 11,
+      "package_pin": "PKG_UART_TX",
+      "port": "uart_tx",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        185.0,
+        4554.0,
+        255.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 12,
+      "package_pin": "PKG_SPI_SCK",
+      "port": "spi_sck",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        265.0,
+        4554.0,
+        335.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 13,
+      "package_pin": "PKG_SPI_MOSI",
+      "port": "spi_mosi",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        345.0,
+        4554.0,
+        415.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 14,
+      "package_pin": "PKG_SPI_CS_N",
+      "port": "spi_cs_n",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        425.0,
+        4554.0,
+        495.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 15,
+      "package_pin": "PKG_I2C_SCL",
+      "port": "i2c_scl",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        505.0,
+        4554.0,
+        575.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 16,
+      "package_pin": "PKG_JTAG_TDO",
+      "port": "jtag_tdo",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        585.0,
+        4554.0,
+        655.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 17,
+      "package_pin": "PKG_LINK_TX_P",
+      "port": "link_tx_p",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        665.0,
+        4554.0,
+        735.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 18,
+      "package_pin": "PKG_LINK_TX_N",
+      "port": "link_tx_n",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        745.0,
+        4554.0,
+        815.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 19,
+      "package_pin": "PKG_STATUS_0",
+      "port": "status[0]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        825.0,
+        4554.0,
+        895.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 20,
+      "package_pin": "PKG_STATUS_1",
+      "port": "status[1]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        905.0,
+        4554.0,
+        975.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 21,
+      "package_pin": "PKG_STATUS_2",
+      "port": "status[2]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        985.0,
+        4554.0,
+        1055.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 22,
+      "package_pin": "PKG_STATUS_3",
+      "port": "status[3]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1065.0,
+        4554.0,
+        1135.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 23,
+      "package_pin": "PKG_STATUS_4",
+      "port": "status[4]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1145.0,
+        4554.0,
+        1215.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 24,
+      "package_pin": "PKG_STATUS_5",
+      "port": "status[5]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1225.0,
+        4554.0,
+        1295.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 25,
+      "package_pin": "PKG_STATUS_6",
+      "port": "status[6]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1305.0,
+        4554.0,
+        1375.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 26,
+      "package_pin": "PKG_STATUS_7",
+      "port": "status[7]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1385.0,
+        4554.0,
+        1455.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 27,
+      "package_pin": "PKG_I2C_SDA",
+      "port": "i2c_sda",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1465.0,
+        4554.0,
+        1535.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 28,
+      "package_pin": "PKG_GPIO_0",
+      "port": "gpio[0]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1545.0,
+        4554.0,
+        1615.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 29,
+      "package_pin": "PKG_GPIO_1",
+      "port": "gpio[1]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1625.0,
+        4554.0,
+        1695.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 30,
+      "package_pin": "PKG_GPIO_2",
+      "port": "gpio[2]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1705.0,
+        4554.0,
+        1775.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 31,
+      "package_pin": "PKG_GPIO_3",
+      "port": "gpio[3]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1785.0,
+        4554.0,
+        1855.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 32,
+      "package_pin": "PKG_GPIO_4",
+      "port": "gpio[4]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1865.0,
+        4554.0,
+        1935.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 33,
+      "package_pin": "PKG_GPIO_5",
+      "port": "gpio[5]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        1945.0,
+        4554.0,
+        2015.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 34,
+      "package_pin": "PKG_GPIO_6",
+      "port": "gpio[6]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2025.0,
+        4554.0,
+        2095.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 35,
+      "package_pin": "PKG_GPIO_7",
+      "port": "gpio[7]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2105.0,
+        4554.0,
+        2175.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 36,
+      "package_pin": "VDD_1",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        1065.0,
+        3.0,
+        1135.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 37,
+      "package_pin": "VSS_1",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        1145.0,
+        3.0,
+        1215.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 38,
+      "package_pin": "VDD_2",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        1225.0,
+        3.0,
+        1295.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 39,
+      "package_pin": "VSS_2",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        1305.0,
+        3.0,
+        1375.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 40,
+      "package_pin": "VDD_3",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        1385.0,
+        3.0,
+        1455.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 41,
+      "package_pin": "VSS_3",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "west",
+      "land_rect_um": [
+        0.0,
+        1465.0,
+        3.0,
+        1535.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 42,
+      "package_pin": "VDD_4",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2185.0,
+        4554.0,
+        2255.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 43,
+      "package_pin": "VSS_4",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2265.0,
+        4554.0,
+        2335.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 44,
+      "package_pin": "VDD_5",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2345.0,
+        4554.0,
+        2415.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 45,
+      "package_pin": "VSS_5",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2425.0,
+        4554.0,
+        2495.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 46,
+      "package_pin": "VDD_6",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2505.0,
+        4554.0,
+        2575.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 47,
+      "package_pin": "VSS_6",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2585.0,
+        4554.0,
+        2655.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 48,
+      "package_pin": "VDD_7",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2665.0,
+        4554.0,
+        2735.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 49,
+      "package_pin": "VSS_7",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2745.0,
+        4554.0,
+        2815.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 50,
+      "package_pin": "VDD_8",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2825.0,
+        4554.0,
+        2895.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 51,
+      "package_pin": "VSS_8",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2905.0,
+        4554.0,
+        2975.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 52,
+      "package_pin": "VDD_9",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        2985.0,
+        4554.0,
+        3055.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 53,
+      "package_pin": "VSS_9",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        3065.0,
+        4554.0,
+        3135.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 54,
+      "package_pin": "VDD_10",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        3145.0,
+        4554.0,
+        3215.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 55,
+      "package_pin": "VSS_10",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "east",
+      "land_rect_um": [
+        4551.0,
+        3225.0,
+        4554.0,
+        3295.0
+      ],
+      "land_width_um": 3.0,
+      "land_height_um": 70.0
+    },
+    {
+      "index": 56,
+      "package_pin": "VDD_11",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "north",
+      "land_rect_um": [
+        185.0,
+        7468.0,
+        255.0,
+        7471.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 57,
+      "package_pin": "VSS_11",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "north",
+      "land_rect_um": [
+        825.0,
+        7468.0,
+        895.0,
+        7471.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 58,
+      "package_pin": "IOVDD_1",
+      "port": "IOVDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadIOVdd",
+      "edge": "north",
+      "land_rect_um": [
+        1465.0,
+        7468.0,
+        1535.0,
+        7471.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 59,
+      "package_pin": "IOVSS_1",
+      "port": "IOVSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadIOVss",
+      "edge": "north",
+      "land_rect_um": [
+        2105.0,
+        7468.0,
+        2175.0,
+        7471.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 60,
+      "package_pin": "VDD_12",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "north",
+      "land_rect_um": [
+        2745.0,
+        7468.0,
+        2815.0,
+        7471.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 61,
+      "package_pin": "VSS_12",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "north",
+      "land_rect_um": [
+        3385.0,
+        7468.0,
+        3455.0,
+        7471.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 62,
+      "package_pin": "IOVDD_2",
+      "port": "IOVDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadIOVdd",
+      "edge": "north",
+      "land_rect_um": [
+        4025.0,
+        7468.0,
+        4095.0,
+        7471.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 63,
+      "package_pin": "VDD_13",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "south",
+      "land_rect_um": [
+        185.0,
+        0.0,
+        255.0,
+        3.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 64,
+      "package_pin": "VSS_13",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "south",
+      "land_rect_um": [
+        825.0,
+        0.0,
+        895.0,
+        3.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 65,
+      "package_pin": "IOVDD_3",
+      "port": "IOVDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadIOVdd",
+      "edge": "south",
+      "land_rect_um": [
+        1465.0,
+        0.0,
+        1535.0,
+        3.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 66,
+      "package_pin": "IOVSS_2",
+      "port": "IOVSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadIOVss",
+      "edge": "south",
+      "land_rect_um": [
+        2105.0,
+        0.0,
+        2175.0,
+        3.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 67,
+      "package_pin": "VDD_14",
+      "port": "VDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVdd",
+      "edge": "south",
+      "land_rect_um": [
+        2745.0,
+        0.0,
+        2815.0,
+        3.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 68,
+      "package_pin": "VSS_14",
+      "port": "VSS",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadVss",
+      "edge": "south",
+      "land_rect_um": [
+        3385.0,
+        0.0,
+        3455.0,
+        3.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    },
+    {
+      "index": 69,
+      "package_pin": "IOVDD_4",
+      "port": "IOVDD",
+      "core_dir": "power",
+      "master": "sg13g2_IOPadIOVdd",
+      "edge": "south",
+      "land_rect_um": [
+        4025.0,
+        0.0,
+        4095.0,
+        3.0
+      ],
+      "land_width_um": 70.0,
+      "land_height_um": 3.0
+    }
+  ],
+  "attach_technology": {
+    "status": "blocked",
+    "reason": "The sg13g2_io library GDS contains no passivation opening (GDS layer 9/0, Passiv) and no solder-bump/dfpad structure (GDS layer 41/0).  Its layer set is metal+via only.  The 'pad' pin is a 70 x 3 um strip stacked Metal2..TopMetal2 with no passivation window over it.  A wire bond would therefore land on passivated silicon, and no bump-pad library is shipped in this PDK.",
+    "remedy": "Select an attach technology with the IHP/assembly house: (a) a wafer-level passivation opening over the 70 x 3 um strip plus a wire-bond attach, or (b) an IHP bump-pad library / dfpad process option that this PDK revision does not ship.  Until then the land grid below is a die-side definition only and the package is NOT specified.",
+    "land_grid_pitch_um": 80,
+    "note": "The land grid is derived from the placed pad cells, as required by JAISIU-4762 section 4.2; it is independent of the attach technology."
+  },
+  "rejected_alternatives": [
+    {
+      "option": "QFP/LQFP wire-bond package",
+      "reason": "Rejected on geometry: the PDK's IO library provides no passivation opening over the 70 x 3 um strip, so a bond wire has no exposed metal to land on.  A custom bond-pad frame that the PDK does not provide would be required."
+    },
+    {
+      "option": "flip-chip / wafer-level bump attach",
+      "reason": "Not decidable from this PDK: the IHP tech layer set defines Passiv.sbump (9/36) and dfpad.sbump (41/36), but sg13g2_io ships neither, and no bump-pad cell set is present in libs.ref.  Recorded as blocked, not rejected."
+    },
+    {
+      "option": "0.5 mm-pitch BGA with fan-out",
+      "reason": "Rejected: it requires a fan-out from the 80 um die pitch to a 500 um package pitch with no PDK-supported redistribution layer at the die edge, and the redistribution would be a new design, not a package choice."
+    }
+  ]
+}

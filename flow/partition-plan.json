@@ -1,0 +1,293 @@
+{
+  "schemaVersion": "photonip.partition-plan/v1",
+  "gridRows": 4,
+  "gridColumns": 3,
+  "partitionWidthMm": 1.163333,
+  "partitionHeightMm": 1.6325,
+  "maxPartitionEdgeMm": 3,
+  "cuts": {
+    "xCuts": [
+      1.26163,
+      1.94995
+    ],
+    "yCuts": [
+      1.50031,
+      3.14041,
+      4.78051
+    ]
+  },
+  "core": {
+    "xMm": 0.26,
+    "yMm": 0.26,
+    "widthMm": 3.49,
+    "heightMm": 6.53
+  },
+  "boundaryNets": [],
+  "boundaryCrossings": 0,
+  "totalBlockAreaMm2": 0.54527,
+  "utilization": 0.023926,
+  "partitions": [
+    {
+      "id": "p0_0",
+      "row": 0,
+      "column": 0,
+      "xMm": 0,
+      "yMm": 0,
+      "widthMm": 1.26163,
+      "heightMm": 1.50031,
+      "blocks": [
+        "cpu",
+        "npu",
+        "sram",
+        "npu_sram",
+        "rom",
+        "camera",
+        "imu",
+        "display",
+        "interconnect",
+        "timer",
+        "watchdog",
+        "plic",
+        "clock",
+        "debug",
+        "gpio",
+        "uart",
+        "spi",
+        "i2c"
+      ],
+      "macros": [
+        "u_sram.u_bank0",
+        "u_sram.u_bank1"
+      ],
+      "pins": [
+        "clk",
+        "rst_n",
+        "rtc_clk"
+      ],
+      "boundaryNets": [],
+      "blockAreaMm2": 0.5452703299358794,
+      "subPartitions": []
+    },
+    {
+      "id": "p0_1",
+      "row": 0,
+      "column": 1,
+      "xMm": 1.26163,
+      "yMm": 0,
+      "widthMm": 0.68832,
+      "heightMm": 1.50031,
+      "blocks": [],
+      "macros": [
+        "u_sram.u_bank2"
+      ],
+      "pins": [],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    },
+    {
+      "id": "p0_2",
+      "row": 0,
+      "column": 2,
+      "xMm": 1.94995,
+      "yMm": 0,
+      "widthMm": 1.54005,
+      "heightMm": 1.50031,
+      "blocks": [],
+      "macros": [
+        "u_sram.u_bank3",
+        "u_npu_tile_sram.u_sram"
+      ],
+      "pins": [
+        "uart_tx",
+        "spi_sck",
+        "spi_mosi",
+        "spi_cs_n",
+        "i2c_scl"
+      ],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    },
+    {
+      "id": "p1_0",
+      "row": 1,
+      "column": 0,
+      "xMm": 0,
+      "yMm": 1.50031,
+      "widthMm": 1.26163,
+      "heightMm": 1.6401,
+      "blocks": [],
+      "macros": [
+        "u_sram.u_bank4",
+        "u_sram.u_bank5"
+      ],
+      "pins": [
+        "uart_rx",
+        "spi_miso"
+      ],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    },
+    {
+      "id": "p1_1",
+      "row": 1,
+      "column": 1,
+      "xMm": 1.26163,
+      "yMm": 1.50031,
+      "widthMm": 0.68832,
+      "heightMm": 1.6401,
+      "blocks": [],
+      "macros": [
+        "u_sram.u_bank6"
+      ],
+      "pins": [],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    },
+    {
+      "id": "p1_2",
+      "row": 1,
+      "column": 2,
+      "xMm": 1.94995,
+      "yMm": 1.50031,
+      "widthMm": 1.54005,
+      "heightMm": 1.6401,
+      "blocks": [],
+      "macros": [
+        "u_sram.u_bank7",
+        "u_npu_tile_sram.u_sram1"
+      ],
+      "pins": [
+        "jtag_tdo",
+        "link_tx_p",
+        "link_tx_n",
+        "status[0]",
+        "status[1]",
+        "status[2]"
+      ],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    },
+    {
+      "id": "p2_0",
+      "row": 2,
+      "column": 0,
+      "xMm": 0,
+      "yMm": 3.14041,
+      "widthMm": 1.26163,
+      "heightMm": 1.6401,
+      "blocks": [],
+      "macros": [],
+      "pins": [
+        "jtag_tck",
+        "jtag_tms",
+        "jtag_tdi"
+      ],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    },
+    {
+      "id": "p2_1",
+      "row": 2,
+      "column": 1,
+      "xMm": 1.26163,
+      "yMm": 3.14041,
+      "widthMm": 0.68832,
+      "heightMm": 1.6401,
+      "blocks": [],
+      "macros": [],
+      "pins": [],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    },
+    {
+      "id": "p2_2",
+      "row": 2,
+      "column": 2,
+      "xMm": 1.94995,
+      "yMm": 3.14041,
+      "widthMm": 1.54005,
+      "heightMm": 1.6401,
+      "blocks": [],
+      "macros": [
+        "u_npu_tile_sram.u_sram2"
+      ],
+      "pins": [
+        "status[3]",
+        "status[4]",
+        "status[5]",
+        "status[6]",
+        "status[7]",
+        "i2c_sda",
+        "gpio[0]"
+      ],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    },
+    {
+      "id": "p3_0",
+      "row": 3,
+      "column": 0,
+      "xMm": 0,
+      "yMm": 4.78051,
+      "widthMm": 1.26163,
+      "heightMm": 1.74949,
+      "blocks": [],
+      "macros": [],
+      "pins": [
+        "jtag_trst_n",
+        "link_rx_p",
+        "link_rx_n"
+      ],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    },
+    {
+      "id": "p3_1",
+      "row": 3,
+      "column": 1,
+      "xMm": 1.26163,
+      "yMm": 4.78051,
+      "widthMm": 0.68832,
+      "heightMm": 1.74949,
+      "blocks": [],
+      "macros": [],
+      "pins": [],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    },
+    {
+      "id": "p3_2",
+      "row": 3,
+      "column": 2,
+      "xMm": 1.94995,
+      "yMm": 4.78051,
+      "widthMm": 1.54005,
+      "heightMm": 1.74949,
+      "blocks": [],
+      "macros": [
+        "u_npu_tile_sram.u_sram3"
+      ],
+      "pins": [
+        "gpio[1]",
+        "gpio[2]",
+        "gpio[3]",
+        "gpio[4]",
+        "gpio[5]",
+        "gpio[6]"
+      ],
+      "boundaryNets": [],
+      "blockAreaMm2": 0,
+      "subPartitions": []
+    }
+  ]
+}

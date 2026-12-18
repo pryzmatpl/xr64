@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "photonip.bench/v1",
+  "deviceId": "photonip.xr64.lp",
+  "workload": "A 64-bit program stores and loads across the 4 GiB boundary and drives the NPU through its control window.",
+  "run": {
+    "instructions": 187,
+    "cycles": 251,
+    "ipc": 0.7450199203187251,
+    "busTransactions": 243,
+    "busWaitCycles": 243,
+    "npuBusyCycles": 36,
+    "npuUtilization": 0,
+    "elapsedMs": 3
+  },
+  "vectors": [
+    {
+      "id": "vec0",
+      "inputChecksum": 2682265664,
+      "weightChecksum": 1604313088,
+      "expectedChecksum": 543178816,
+      "actualChecksum": 543178816,
+      "passed": true,
+      "maxAbsError": 0
+    },
+    {
+      "id": "vec1",
+      "inputChecksum": 3760217984,
+      "weightChecksum": 543137728,
+      "expectedChecksum": 1075863616,
+      "actualChecksum": 1075863616,
+      "passed": true,
+      "maxAbsError": 0
+    },
+    {
+      "id": "vec2",
+      "inputChecksum": 543137728,
+      "weightChecksum": 3760217984,
+      "expectedChecksum": 1077944416,
+      "actualChecksum": 1077944416,
+      "passed": true,
+      "maxAbsError": 0
+    },
+    {
+      "id": "vec3",
+      "inputChecksum": 1604313088,
+      "weightChecksum": 2682265664,
+      "expectedChecksum": 1614823456,
+      "actualChecksum": 1614823456,
+      "passed": true,
+      "maxAbsError": 0
+    }
+  ],
+  "allPassed": true,
+  "result": {
+    "checksum": 16843008,
+    "expectedChecksum": 16843008,
+    "outputWords": 256
+  },
+  "signature": "156362045050183815",
+  "notes": [
+    "Functional RV64IM + Zicsr interpreter with a behavioural NPU; not an RTL or gate-level simulation.",
+    "CPU halted normally via ECALL.",
+    "The 64-bit arithmetic signature matched: yes (expected 0x22b82739791e087).",
+    "The NPU's output checksum matched the golden model: yes.",
+    "The program stored and loaded at 0x1_0000_0000, above 4 GiB; the bus addresses are bigint, so a truncation would fail rather than alias."
+  ]
+}

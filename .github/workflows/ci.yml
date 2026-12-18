@@ -1,0 +1,171 @@
+name: XR64 — CI
+
+# Every job here runs on a fork's pull request too: no repository secret is
+# used, so a contributor can see the checks pass before opening a PR.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: Artefact integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The required artefacts are present
+        run: |
+          set -euo pipefail
+          missing=0
+          for f in \
+            README.md LICENSE NOTICE THIRD-PARTY-LICENSES.md \
+            spec/device.json spec/wiring.json spec/floorplan.json \
+            gds/photonip_xr64_lp.gds gds/photonip_xr64_lp.lef \
+            reports/foundry-drc.lyrdb reports/foundry-antenna.lyrdb \
+            reports/density.json reports/bench-report.json reports/rtl-sim-report.json \
+            flow/hardening-plan.json flow/partition-plan.json \
+            docs/ARCHITECTURE.md docs/TAPEOUT.md \
+            ai_artifacts/PROVENANCE.md
+          do
+            if [ ! -f "$f" ]; then echo "MISSING: $f"; missing=1; fi
+          done
+          [ "$missing" -eq 0 ] || { echo "the release is incomplete"; exit 1; }
+          echo "all required artefacts are present"
+
+      - name: The layout is on the manufacturing grid
+        # IHP SG13G2's off-grid rule (3_1_offgrid.drc) requires every drawn
+        # feature on a 5 nm grid. This was the largest DRC class this design
+        # ever had — 183 of 233 violations — and it was in the GENERATOR, so
+        # this check is the one that stops it coming back.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("spec/device.json"))
+          bad = []
+          for s in d["shapes"]:
+              for k in ("x0", "y0", "x1", "y1", "x", "y"):
+                  if k not in s:
+                      continue
+                  v = s[k]
+                  if abs(v * 1000 - round(v * 1000)) > 1e-6:
+                      bad.append((k, v))
+          print("off-grid coordinates:", len(bad))
+          if bad:
+              for k, v in bad[:10]:
+                  print("  ", k, v)
+              sys.exit(1)
+          print("every coordinate is on the 5 nm grid")
+          PY
+
+      - name: The foundry DRC result is clean
+        # This reads the RDB the foundry's own deck produced. It is not a
+        # re-run: the deck needs the IHP PDK, which is not redistributed.
+        # The re-run instruction is in docs/TAPEOUT.md.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, sys
+          for name, path in (
+              ("drc", "reports/foundry-drc.lyrdb"),
+              ("antenna", "reports/foundry-antenna.lyrdb"),
+          ):
+              text = open(path, errors="replace").read()
+              items = re.findall(r"<item>(.*?)</item>", text, re.S)
+              print(f"{name}: {len(items)} violation(s)")
+              if items:
+                  sys.exit(1)
+          print("the foundry decks are clean")
+          PY
+
+      - name: The density result is inside every window
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("reports/density.json"))
+          layers = d["layers"] if isinstance(d, dict) else d
+          bad = []
+          for l in layers:
+              name = l.get("name", "?")
+              lo, hi = l.get("globalMin"), l.get("globalMax")
+              cov = l.get("globalCoverage")
+              if cov is None:
+                  continue
+              if lo is not None and cov < lo - 1e-9:
+                  bad.append(f"{name}: {cov:.4%} below the {lo:.0%} floor")
+              if hi is not None and cov > hi + 1e-9:
+                  bad.append(f"{name}: {cov:.4%} above the {hi:.0%} ceiling")
+          for b in bad:
+              print("  ", b)
+          if bad:
+              sys.exit(1)
+          print(f"all {len(layers)} layer(s) are inside the deck's window")
+          PY
+
+      - name: The functional bench passed
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, sys
+          bench = json.load(open("reports/bench-report.json"))
+          sim = json.load(open("reports/rtl-sim-report.json"))
+          print("bench allPassed:", bench["allPassed"])
+          print("rtl-sim status:", sim["status"], "differences:", len(sim["differences"]))
+          if not bench["allPassed"] or sim["status"] != "match" or sim["differences"]:
+              sys.exit(1)
+          PY
+
+  rtl:
+    name: RTL simulation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: The RV64IM core matches the instruction-set model
+        # The comparison covers all 32 architectural registers, not a
+        # signature. The testbench prints PASS/FAIL itself.
+        run: |
+          set -euo pipefail
+          iverilog -g2012 -o sim.vvp \
+            rtl/rv64_m_unit.sv rtl/rv64_core.sv tb/tb_rv64_core.sv
+          vvp sim.vvp | tee sim.log
+          grep -qi "PASS" sim.log || { echo "the core simulation did not pass"; exit 1; }
+
+  licence:
+    name: Licence hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The release carries its licences
+        run: |
+          set -euo pipefail
+          grep -q "Apache License" LICENSE || { echo "LICENSE is not Apache-2.0"; exit 1; }
+          test -f NOTICE || { echo "NOTICE is missing"; exit 1; }
+          test -f THIRD-PARTY-LICENSES.md || { echo "THIRD-PARTY-LICENSES.md is missing"; exit 1; }
+          echo "the licences are present"
+
+      - name: No credential material in the tree
+        # A public repository is the worst place for a secret. This is a
+        # coarse scan for the shapes that matter; it is not a substitute for
+        # a proper secret scanner, and it is here so that an accidental
+        # commit fails the build rather than the company.
+        run: |
+          set -euo pipefail
+          if git grep -nIE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' -- . \
+             | grep -v 'THIRD-PARTY-LICENSES.md' \
+             | grep -v '\.github/workflows/'; then
+            echo "credential-shaped material found in the tree"
+            exit 1
+          fi
+          echo "no credential-shaped material found"

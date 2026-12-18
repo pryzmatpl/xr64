@@ -1,0 +1,65 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN photonip_xr64_lp ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 1400000 1400000 ) ;
+
+COMPONENTS 17 ;
+- cpu photonip_xr64_lp_rv32imc_wrapper + PLACED ( 932569 1063115 ) N ;
+- npu photonip_xr64_lp_npu + PLACED ( 806623 579983 ) N ;
+- sram photonip_xr64_lp_axi_memory + PLACED ( 180000 180000 ) N ;
+- npu_sram photonip_xr64_lp_axi_memory + PLACED ( 532341 180000 ) N ;
+- rom photonip_xr64_lp_axi_memory + PLACED ( 435538 852701 ) N ;
+- camera photonip_xr64_lp_axi_regfile + PLACED ( 180000 579983 ) N ;
+- imu photonip_xr64_lp_axi_regfile + PLACED ( 180000 852701 ) N ;
+- display photonip_xr64_lp_axi_regfile + PLACED ( 799057 180000 ) N ;
+- interconnect photonip_xr64_lp_crossbar + PLACED ( 516533 579983 ) N ;
+- timer photonip_xr64_lp_axi_regfile + PLACED ( 869238 852701 ) N ;
+- watchdog photonip_xr64_lp_axi_regfile + PLACED ( 774800 1063115 ) N ;
+- plic photonip_xr64_lp_axi_regfile + PLACED ( 1067504 852701 ) N ;
+- clock photonip_xr64_lp_axi_regfile + PLACED ( 682051 852701 ) N ;
+- debug photonip_xr64_lp_axi_regfile + PLACED ( 1038829 579983 ) N ;
+- uart photonip_xr64_lp_axi_regfile + PLACED ( 180000 1063115 ) N ;
+- spi photonip_xr64_lp_axi_regfile + PLACED ( 378267 1063115 ) N ;
+- i2c photonip_xr64_lp_axi_regfile + PLACED ( 576533 1063115 ) N ;
+END COMPONENTS
+
+PINS 34 ;
+- vdd_core + NET vdd_core + DIRECTION INOUT + USE POWER + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 157778 1310000 ) N ;
+- vss_core + NET vss_core + DIRECTION INOUT + USE GROUND + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1310000 157778 ) N ;
+- vdd_io + NET vdd_io + DIRECTION INOUT + USE POWER + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 157778 90000 ) N ;
+- vss_io + NET vss_io + DIRECTION INOUT + USE GROUND + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 90000 157778 ) N ;
+- vdd_aon + NET vdd_aon + DIRECTION INOUT + USE POWER + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 293333 1310000 ) N ;
+- vss_aon + NET vss_aon + DIRECTION INOUT + USE GROUND + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1310000 293333 ) N ;
+- clk + NET clk + DIRECTION INPUT + USE CLOCK + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 293333 90000 ) N ;
+- rtc_clk + NET rtc_clk + DIRECTION INPUT + USE CLOCK + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 90000 293333 ) N ;
+- rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 428889 1310000 ) N ;
+- uart_tx + NET uart_tx + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1310000 428889 ) N ;
+- uart_rx + NET uart_rx + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 428889 90000 ) N ;
+- spi_sck + NET spi_sck + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 90000 428889 ) N ;
+- spi_mosi + NET spi_mosi + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 564444 1310000 ) N ;
+- spi_miso + NET spi_miso + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1310000 564444 ) N ;
+- spi_cs_n + NET spi_cs_n + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 564444 90000 ) N ;
+- i2c_scl + NET i2c_scl + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 90000 564444 ) N ;
+- i2c_sda + NET i2c_sda + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 700000 1310000 ) N ;
+- gpio_0 + NET gpio_0 + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1310000 700000 ) N ;
+- gpio_1 + NET gpio_1 + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 700000 90000 ) N ;
+- gpio_2 + NET gpio_2 + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 90000 700000 ) N ;
+- gpio_3 + NET gpio_3 + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 835556 1310000 ) N ;
+- gpio_4 + NET gpio_4 + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1310000 835556 ) N ;
+- gpio_5 + NET gpio_5 + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 835556 90000 ) N ;
+- gpio_6 + NET gpio_6 + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 90000 835556 ) N ;
+- gpio_7 + NET gpio_7 + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 971111 1310000 ) N ;
+- jtag_tck + NET jtag_tck + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1310000 971111 ) N ;
+- jtag_tms + NET jtag_tms + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 971111 90000 ) N ;
+- jtag_tdi + NET jtag_tdi + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 90000 971111 ) N ;
+- jtag_tdo + NET jtag_tdo + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1106667 1310000 ) N ;
+- jtag_trst_n + NET jtag_trst_n + DIRECTION INOUT + USE SIGNAL + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1310000 1106667 ) N ;
+- link_tx_p + NET link_tx_p + DIRECTION INOUT + USE ANALOG + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1106667 90000 ) N ;
+- link_tx_n + NET link_tx_n + DIRECTION INOUT + USE ANALOG + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 90000 1106667 ) N ;
+- link_rx_p + NET link_rx_p + DIRECTION INOUT + USE ANALOG + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1242222 1310000 ) N ;
+- link_rx_n + NET link_rx_n + DIRECTION INOUT + USE ANALOG + LAYER topMetal2 ( 0 0 ) ( 40000 40000 ) + PLACED ( 1310000 1242222 ) N ;
+END PINS
+
+END DESIGN

@@ -1,0 +1,286 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+UNITS
+  DATABASE MICRONS 1000 ;
+END UNITS
+MACRO photonip_xr64_lp
+  CLASS BLOCK ;
+  ORIGIN 0 0 ;
+  FOREIGN photonip_xr64_lp 0 0 ;
+  SIZE 4010.000 BY 7050.000 ;
+  SYMMETRY X Y ;
+  PIN vdd_core
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 117.778 1270.000 197.778 1350.000 ;
+    END
+  END vdd_core
+  PIN vss_core
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1270.000 117.778 1350.000 197.778 ;
+    END
+  END vss_core
+  PIN vdd_io
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 117.778 50.000 197.778 130.000 ;
+    END
+  END vdd_io
+  PIN vss_io
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 50.000 117.778 130.000 197.778 ;
+    END
+  END vss_io
+  PIN vdd_aon
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 253.333 1270.000 333.333 1350.000 ;
+    END
+  END vdd_aon
+  PIN vss_aon
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1270.000 253.333 1350.000 333.333 ;
+    END
+  END vss_aon
+  PIN clk
+    DIRECTION INPUT ;
+    USE CLOCK ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 253.333 50.000 333.333 130.000 ;
+    END
+  END clk
+  PIN rtc_clk
+    DIRECTION INPUT ;
+    USE CLOCK ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 50.000 253.333 130.000 333.333 ;
+    END
+  END rtc_clk
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 388.889 1270.000 468.889 1350.000 ;
+    END
+  END rst_n
+  PIN uart_tx
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1270.000 388.889 1350.000 468.889 ;
+    END
+  END uart_tx
+  PIN uart_rx
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 388.889 50.000 468.889 130.000 ;
+    END
+  END uart_rx
+  PIN spi_sck
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 50.000 388.889 130.000 468.889 ;
+    END
+  END spi_sck
+  PIN spi_mosi
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 524.444 1270.000 604.444 1350.000 ;
+    END
+  END spi_mosi
+  PIN spi_miso
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1270.000 524.444 1350.000 604.444 ;
+    END
+  END spi_miso
+  PIN spi_cs_n
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 524.444 50.000 604.444 130.000 ;
+    END
+  END spi_cs_n
+  PIN i2c_scl
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 50.000 524.444 130.000 604.444 ;
+    END
+  END i2c_scl
+  PIN i2c_sda
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 660.000 1270.000 740.000 1350.000 ;
+    END
+  END i2c_sda
+  PIN gpio_0
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1270.000 660.000 1350.000 740.000 ;
+    END
+  END gpio_0
+  PIN gpio_1
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 660.000 50.000 740.000 130.000 ;
+    END
+  END gpio_1
+  PIN gpio_2
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 50.000 660.000 130.000 740.000 ;
+    END
+  END gpio_2
+  PIN gpio_3
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 795.556 1270.000 875.556 1350.000 ;
+    END
+  END gpio_3
+  PIN gpio_4
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1270.000 795.556 1350.000 875.556 ;
+    END
+  END gpio_4
+  PIN gpio_5
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 795.556 50.000 875.556 130.000 ;
+    END
+  END gpio_5
+  PIN gpio_6
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 50.000 795.556 130.000 875.556 ;
+    END
+  END gpio_6
+  PIN gpio_7
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 931.111 1270.000 1011.111 1350.000 ;
+    END
+  END gpio_7
+  PIN jtag_tck
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1270.000 931.111 1350.000 1011.111 ;
+    END
+  END jtag_tck
+  PIN jtag_tms
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 931.111 50.000 1011.111 130.000 ;
+    END
+  END jtag_tms
+  PIN jtag_tdi
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 50.000 931.111 130.000 1011.111 ;
+    END
+  END jtag_tdi
+  PIN jtag_tdo
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1066.667 1270.000 1146.667 1350.000 ;
+    END
+  END jtag_tdo
+  PIN jtag_trst_n
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1270.000 1066.667 1350.000 1146.667 ;
+    END
+  END jtag_trst_n
+  PIN link_tx_p
+    DIRECTION INOUT ;
+    USE ANALOG ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1066.667 50.000 1146.667 130.000 ;
+    END
+  END link_tx_p
+  PIN link_tx_n
+    DIRECTION INOUT ;
+    USE ANALOG ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 50.000 1066.667 130.000 1146.667 ;
+    END
+  END link_tx_n
+  PIN link_rx_p
+    DIRECTION INOUT ;
+    USE ANALOG ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1202.222 1270.000 1282.222 1350.000 ;
+    END
+  END link_rx_p
+  PIN link_rx_n
+    DIRECTION INOUT ;
+    USE ANALOG ;
+    PORT
+      LAYER topMetal2 ;
+        RECT 1270.000 1202.222 1350.000 1282.222 ;
+    END
+  END link_rx_n
+END photonip_xr64_lp
+END LIBRARY

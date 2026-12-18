@@ -1,0 +1,3955 @@
+{
+  "schemaVersion": "photonip.padframe/v2",
+  "deviceId": "photonip.granit.lmx",
+  "spec": [
+    "docs/ir/JAISIU-4760-IO-PAD-PACKAGE-IR.md",
+    "docs/ir/JAISIU-4762-IO-PAD-FRAME-PACKAGE-IR.md",
+    "docs/ir/JAISIU-4761-IO-PAD-PACKAGE-SPEC.md"
+  ],
+  "die_area_um": [
+    0,
+    0,
+    4554,
+    7471
+  ],
+  "core_area_um": [
+    260,
+    260,
+    4294,
+    7211
+  ],
+  "die_source": "the measurement (harden/reports/area.json)",
+  "tie_high_net": "_055330_",
+  "margin_um": 260,
+  "pad_pitch_um": 80,
+  "site_width_um": 1.0,
+  "master_width_um": 80,
+  "pad_depth_um": 180,
+  "edge_slots": {
+    "west": 88,
+    "east": 88,
+    "north": 52,
+    "south": 52
+  },
+  "counts": {
+    "signal_pads": 36,
+    "core_vdd_pads": 14,
+    "core_vss_pads": 14,
+    "io_vdd_pads": 4,
+    "io_vss_pads": 2,
+    "power_pads_total": 34,
+    "fillers": 210,
+    "corners": 4,
+    "package_pins_total": 70
+  },
+  "power_pad_ratio": {
+    "rule": ">= 1 power-or-ground pad per 4 signal pads per side (P3)",
+    "per_side": {
+      "west": {
+        "signal_pads": 11,
+        "power_pads": 6,
+        "ratio": 0.5454545454545454,
+        "meets_1_in_4": true
+      },
+      "east": {
+        "signal_pads": 25,
+        "power_pads": 14,
+        "ratio": 0.56,
+        "meets_1_in_4": true
+      },
+      "north": {
+        "signal_pads": 0,
+        "power_pads": 7,
+        "ratio": Infinity,
+        "meets_1_in_4": true
+      },
+      "south": {
+        "signal_pads": 0,
+        "power_pads": 7,
+        "ratio": Infinity,
+        "meets_1_in_4": true
+      }
+    }
+  },
+  "signal_map": [
+    {
+      "port": "clk",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_CLK",
+      "edge": "west",
+      "slot": 0,
+      "instance": "pad_clk",
+      "origin_um": [
+        0,
+        180
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        185.0,
+        3.0,
+        255.0
+      ]
+    },
+    {
+      "port": "rst_n",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_RST_N",
+      "edge": "west",
+      "slot": 1,
+      "instance": "pad_rst_n",
+      "origin_um": [
+        0,
+        260
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        265.0,
+        3.0,
+        335.0
+      ]
+    },
+    {
+      "port": "rtc_clk",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_RTC_CLK",
+      "edge": "west",
+      "slot": 2,
+      "instance": "pad_rtc_clk",
+      "origin_um": [
+        0,
+        340
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        345.0,
+        3.0,
+        415.0
+      ]
+    },
+    {
+      "port": "uart_rx",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_UART_RX",
+      "edge": "west",
+      "slot": 3,
+      "instance": "pad_uart_rx",
+      "origin_um": [
+        0,
+        420
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        425.0,
+        3.0,
+        495.0
+      ]
+    },
+    {
+      "port": "spi_miso",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_SPI_MISO",
+      "edge": "west",
+      "slot": 4,
+      "instance": "pad_spi_miso",
+      "origin_um": [
+        0,
+        500
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        505.0,
+        3.0,
+        575.0
+      ]
+    },
+    {
+      "port": "jtag_tck",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_JTAG_TCK",
+      "edge": "west",
+      "slot": 5,
+      "instance": "pad_jtag_tck",
+      "origin_um": [
+        0,
+        580
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        585.0,
+        3.0,
+        655.0
+      ]
+    },
+    {
+      "port": "jtag_tms",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_JTAG_TMS",
+      "edge": "west",
+      "slot": 6,
+      "instance": "pad_jtag_tms",
+      "origin_um": [
+        0,
+        660
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        665.0,
+        3.0,
+        735.0
+      ]
+    },
+    {
+      "port": "jtag_tdi",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_JTAG_TDI",
+      "edge": "west",
+      "slot": 7,
+      "instance": "pad_jtag_tdi",
+      "origin_um": [
+        0,
+        740
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        745.0,
+        3.0,
+        815.0
+      ]
+    },
+    {
+      "port": "jtag_trst_n",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_JTAG_TRST_N",
+      "edge": "west",
+      "slot": 8,
+      "instance": "pad_jtag_trst_n",
+      "origin_um": [
+        0,
+        820
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        825.0,
+        3.0,
+        895.0
+      ]
+    },
+    {
+      "port": "link_rx_p",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_LINK_RX_P",
+      "edge": "west",
+      "slot": 9,
+      "instance": "pad_link_rx_p",
+      "origin_um": [
+        0,
+        900
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        905.0,
+        3.0,
+        975.0
+      ]
+    },
+    {
+      "port": "link_rx_n",
+      "core_dir": "input",
+      "master": "sg13g2_IOPadIn",
+      "package_pin": "PKG_LINK_RX_N",
+      "edge": "west",
+      "slot": 10,
+      "instance": "pad_link_rx_n",
+      "origin_um": [
+        0,
+        980
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        985.0,
+        3.0,
+        1055.0
+      ]
+    },
+    {
+      "port": "uart_tx",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_UART_TX",
+      "edge": "east",
+      "slot": 0,
+      "instance": "pad_uart_tx",
+      "origin_um": [
+        4374,
+        180
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        185.0,
+        4554.0,
+        255.0
+      ]
+    },
+    {
+      "port": "spi_sck",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_SPI_SCK",
+      "edge": "east",
+      "slot": 1,
+      "instance": "pad_spi_sck",
+      "origin_um": [
+        4374,
+        260
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        265.0,
+        4554.0,
+        335.0
+      ]
+    },
+    {
+      "port": "spi_mosi",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_SPI_MOSI",
+      "edge": "east",
+      "slot": 2,
+      "instance": "pad_spi_mosi",
+      "origin_um": [
+        4374,
+        340
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        345.0,
+        4554.0,
+        415.0
+      ]
+    },
+    {
+      "port": "spi_cs_n",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_SPI_CS_N",
+      "edge": "east",
+      "slot": 3,
+      "instance": "pad_spi_cs_n",
+      "origin_um": [
+        4374,
+        420
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        425.0,
+        4554.0,
+        495.0
+      ]
+    },
+    {
+      "port": "i2c_scl",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_I2C_SCL",
+      "edge": "east",
+      "slot": 4,
+      "instance": "pad_i2c_scl",
+      "origin_um": [
+        4374,
+        500
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        505.0,
+        4554.0,
+        575.0
+      ]
+    },
+    {
+      "port": "jtag_tdo",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_JTAG_TDO",
+      "edge": "east",
+      "slot": 5,
+      "instance": "pad_jtag_tdo",
+      "origin_um": [
+        4374,
+        580
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        585.0,
+        4554.0,
+        655.0
+      ]
+    },
+    {
+      "port": "link_tx_p",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_LINK_TX_P",
+      "edge": "east",
+      "slot": 6,
+      "instance": "pad_link_tx_p",
+      "origin_um": [
+        4374,
+        660
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        665.0,
+        4554.0,
+        735.0
+      ]
+    },
+    {
+      "port": "link_tx_n",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_LINK_TX_N",
+      "edge": "east",
+      "slot": 7,
+      "instance": "pad_link_tx_n",
+      "origin_um": [
+        4374,
+        740
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        745.0,
+        4554.0,
+        815.0
+      ]
+    },
+    {
+      "port": "status[0]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_STATUS_0",
+      "edge": "east",
+      "slot": 8,
+      "instance": "pad_status_0",
+      "origin_um": [
+        4374,
+        820
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        825.0,
+        4554.0,
+        895.0
+      ]
+    },
+    {
+      "port": "status[1]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_STATUS_1",
+      "edge": "east",
+      "slot": 9,
+      "instance": "pad_status_1",
+      "origin_um": [
+        4374,
+        900
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        905.0,
+        4554.0,
+        975.0
+      ]
+    },
+    {
+      "port": "status[2]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_STATUS_2",
+      "edge": "east",
+      "slot": 10,
+      "instance": "pad_status_2",
+      "origin_um": [
+        4374,
+        980
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        985.0,
+        4554.0,
+        1055.0
+      ]
+    },
+    {
+      "port": "status[3]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_STATUS_3",
+      "edge": "east",
+      "slot": 11,
+      "instance": "pad_status_3",
+      "origin_um": [
+        4374,
+        1060
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1065.0,
+        4554.0,
+        1135.0
+      ]
+    },
+    {
+      "port": "status[4]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_STATUS_4",
+      "edge": "east",
+      "slot": 12,
+      "instance": "pad_status_4",
+      "origin_um": [
+        4374,
+        1140
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1145.0,
+        4554.0,
+        1215.0
+      ]
+    },
+    {
+      "port": "status[5]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_STATUS_5",
+      "edge": "east",
+      "slot": 13,
+      "instance": "pad_status_5",
+      "origin_um": [
+        4374,
+        1220
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1225.0,
+        4554.0,
+        1295.0
+      ]
+    },
+    {
+      "port": "status[6]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_STATUS_6",
+      "edge": "east",
+      "slot": 14,
+      "instance": "pad_status_6",
+      "origin_um": [
+        4374,
+        1300
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1305.0,
+        4554.0,
+        1375.0
+      ]
+    },
+    {
+      "port": "status[7]",
+      "core_dir": "output",
+      "master": "sg13g2_IOPadOut4mA",
+      "package_pin": "PKG_STATUS_7",
+      "edge": "east",
+      "slot": 15,
+      "instance": "pad_status_7",
+      "origin_um": [
+        4374,
+        1380
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1385.0,
+        4554.0,
+        1455.0
+      ]
+    },
+    {
+      "port": "i2c_sda",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "package_pin": "PKG_I2C_SDA",
+      "edge": "east",
+      "slot": 16,
+      "instance": "pad_i2c_sda",
+      "origin_um": [
+        4374,
+        1460
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1465.0,
+        4554.0,
+        1535.0
+      ]
+    },
+    {
+      "port": "gpio[0]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "package_pin": "PKG_GPIO_0",
+      "edge": "east",
+      "slot": 17,
+      "instance": "pad_gpio_0",
+      "origin_um": [
+        4374,
+        1540
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1545.0,
+        4554.0,
+        1615.0
+      ]
+    },
+    {
+      "port": "gpio[1]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "package_pin": "PKG_GPIO_1",
+      "edge": "east",
+      "slot": 18,
+      "instance": "pad_gpio_1",
+      "origin_um": [
+        4374,
+        1620
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1625.0,
+        4554.0,
+        1695.0
+      ]
+    },
+    {
+      "port": "gpio[2]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "package_pin": "PKG_GPIO_2",
+      "edge": "east",
+      "slot": 19,
+      "instance": "pad_gpio_2",
+      "origin_um": [
+        4374,
+        1700
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1705.0,
+        4554.0,
+        1775.0
+      ]
+    },
+    {
+      "port": "gpio[3]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "package_pin": "PKG_GPIO_3",
+      "edge": "east",
+      "slot": 20,
+      "instance": "pad_gpio_3",
+      "origin_um": [
+        4374,
+        1780
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1785.0,
+        4554.0,
+        1855.0
+      ]
+    },
+    {
+      "port": "gpio[4]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "package_pin": "PKG_GPIO_4",
+      "edge": "east",
+      "slot": 21,
+      "instance": "pad_gpio_4",
+      "origin_um": [
+        4374,
+        1860
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1865.0,
+        4554.0,
+        1935.0
+      ]
+    },
+    {
+      "port": "gpio[5]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "package_pin": "PKG_GPIO_5",
+      "edge": "east",
+      "slot": 22,
+      "instance": "pad_gpio_5",
+      "origin_um": [
+        4374,
+        1940
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        1945.0,
+        4554.0,
+        2015.0
+      ]
+    },
+    {
+      "port": "gpio[6]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "package_pin": "PKG_GPIO_6",
+      "edge": "east",
+      "slot": 23,
+      "instance": "pad_gpio_6",
+      "origin_um": [
+        4374,
+        2020
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2025.0,
+        4554.0,
+        2095.0
+      ]
+    },
+    {
+      "port": "gpio[7]",
+      "core_dir": "inout",
+      "master": "sg13g2_IOPadInOut4mA",
+      "package_pin": "PKG_GPIO_7",
+      "edge": "east",
+      "slot": 24,
+      "instance": "pad_gpio_7",
+      "origin_um": [
+        4374,
+        2100
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2105.0,
+        4554.0,
+        2175.0
+      ]
+    }
+  ],
+  "power_map": [
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_1",
+      "edge": "west",
+      "slot": 11,
+      "instance": "pad_core_vdd_1",
+      "origin_um": [
+        0,
+        1060
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        1065.0,
+        3.0,
+        1135.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_1",
+      "edge": "west",
+      "slot": 12,
+      "instance": "pad_core_vss_1",
+      "origin_um": [
+        0,
+        1140
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        1145.0,
+        3.0,
+        1215.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_2",
+      "edge": "west",
+      "slot": 13,
+      "instance": "pad_core_vdd_2",
+      "origin_um": [
+        0,
+        1220
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        1225.0,
+        3.0,
+        1295.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_2",
+      "edge": "west",
+      "slot": 14,
+      "instance": "pad_core_vss_2",
+      "origin_um": [
+        0,
+        1300
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        1305.0,
+        3.0,
+        1375.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_3",
+      "edge": "west",
+      "slot": 15,
+      "instance": "pad_core_vdd_3",
+      "origin_um": [
+        0,
+        1380
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        1385.0,
+        3.0,
+        1455.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_3",
+      "edge": "west",
+      "slot": 16,
+      "instance": "pad_core_vss_3",
+      "origin_um": [
+        0,
+        1460
+      ],
+      "orient": "R270",
+      "land_rect_um": [
+        0.0,
+        1465.0,
+        3.0,
+        1535.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_4",
+      "edge": "east",
+      "slot": 25,
+      "instance": "pad_core_vdd_4",
+      "origin_um": [
+        4374,
+        2180
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2185.0,
+        4554.0,
+        2255.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_4",
+      "edge": "east",
+      "slot": 26,
+      "instance": "pad_core_vss_4",
+      "origin_um": [
+        4374,
+        2260
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2265.0,
+        4554.0,
+        2335.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_5",
+      "edge": "east",
+      "slot": 27,
+      "instance": "pad_core_vdd_5",
+      "origin_um": [
+        4374,
+        2340
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2345.0,
+        4554.0,
+        2415.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_5",
+      "edge": "east",
+      "slot": 28,
+      "instance": "pad_core_vss_5",
+      "origin_um": [
+        4374,
+        2420
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2425.0,
+        4554.0,
+        2495.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_6",
+      "edge": "east",
+      "slot": 29,
+      "instance": "pad_core_vdd_6",
+      "origin_um": [
+        4374,
+        2500
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2505.0,
+        4554.0,
+        2575.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_6",
+      "edge": "east",
+      "slot": 30,
+      "instance": "pad_core_vss_6",
+      "origin_um": [
+        4374,
+        2580
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2585.0,
+        4554.0,
+        2655.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_7",
+      "edge": "east",
+      "slot": 31,
+      "instance": "pad_core_vdd_7",
+      "origin_um": [
+        4374,
+        2660
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2665.0,
+        4554.0,
+        2735.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_7",
+      "edge": "east",
+      "slot": 32,
+      "instance": "pad_core_vss_7",
+      "origin_um": [
+        4374,
+        2740
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2745.0,
+        4554.0,
+        2815.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_8",
+      "edge": "east",
+      "slot": 33,
+      "instance": "pad_core_vdd_8",
+      "origin_um": [
+        4374,
+        2820
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2825.0,
+        4554.0,
+        2895.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_8",
+      "edge": "east",
+      "slot": 34,
+      "instance": "pad_core_vss_8",
+      "origin_um": [
+        4374,
+        2900
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2905.0,
+        4554.0,
+        2975.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_9",
+      "edge": "east",
+      "slot": 35,
+      "instance": "pad_core_vdd_9",
+      "origin_um": [
+        4374,
+        2980
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        2985.0,
+        4554.0,
+        3055.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_9",
+      "edge": "east",
+      "slot": 36,
+      "instance": "pad_core_vss_9",
+      "origin_um": [
+        4374,
+        3060
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        3065.0,
+        4554.0,
+        3135.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_10",
+      "edge": "east",
+      "slot": 37,
+      "instance": "pad_core_vdd_10",
+      "origin_um": [
+        4374,
+        3140
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        3145.0,
+        4554.0,
+        3215.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_10",
+      "edge": "east",
+      "slot": 38,
+      "instance": "pad_core_vss_10",
+      "origin_um": [
+        4374,
+        3220
+      ],
+      "orient": "R90",
+      "land_rect_um": [
+        4551.0,
+        3225.0,
+        4554.0,
+        3295.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_11",
+      "edge": "north",
+      "slot": 0,
+      "instance": "pad_core_vdd_11",
+      "origin_um": [
+        180,
+        7291
+      ],
+      "orient": "FS",
+      "land_rect_um": [
+        185.0,
+        7468.0,
+        255.0,
+        7471.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_11",
+      "edge": "north",
+      "slot": 8,
+      "instance": "pad_core_vss_11",
+      "origin_um": [
+        820,
+        7291
+      ],
+      "orient": "FS",
+      "land_rect_um": [
+        825.0,
+        7468.0,
+        895.0,
+        7471.0
+      ]
+    },
+    {
+      "kind": "io_vdd",
+      "master": "sg13g2_IOPadIOVdd",
+      "net": "IOVDD",
+      "package_pin": "IOVDD_1",
+      "edge": "north",
+      "slot": 16,
+      "instance": "pad_io_vdd_1",
+      "origin_um": [
+        1460,
+        7291
+      ],
+      "orient": "FS",
+      "land_rect_um": [
+        1465.0,
+        7468.0,
+        1535.0,
+        7471.0
+      ]
+    },
+    {
+      "kind": "io_vss",
+      "master": "sg13g2_IOPadIOVss",
+      "net": "IOVSS",
+      "package_pin": "IOVSS_1",
+      "edge": "north",
+      "slot": 24,
+      "instance": "pad_io_vss_1",
+      "origin_um": [
+        2100,
+        7291
+      ],
+      "orient": "FS",
+      "land_rect_um": [
+        2105.0,
+        7468.0,
+        2175.0,
+        7471.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_12",
+      "edge": "north",
+      "slot": 32,
+      "instance": "pad_core_vdd_12",
+      "origin_um": [
+        2740,
+        7291
+      ],
+      "orient": "FS",
+      "land_rect_um": [
+        2745.0,
+        7468.0,
+        2815.0,
+        7471.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_12",
+      "edge": "north",
+      "slot": 40,
+      "instance": "pad_core_vss_12",
+      "origin_um": [
+        3380,
+        7291
+      ],
+      "orient": "FS",
+      "land_rect_um": [
+        3385.0,
+        7468.0,
+        3455.0,
+        7471.0
+      ]
+    },
+    {
+      "kind": "io_vdd",
+      "master": "sg13g2_IOPadIOVdd",
+      "net": "IOVDD",
+      "package_pin": "IOVDD_2",
+      "edge": "north",
+      "slot": 48,
+      "instance": "pad_io_vdd_2",
+      "origin_um": [
+        4020,
+        7291
+      ],
+      "orient": "FS",
+      "land_rect_um": [
+        4025.0,
+        7468.0,
+        4095.0,
+        7471.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_13",
+      "edge": "south",
+      "slot": 0,
+      "instance": "pad_core_vdd_13",
+      "origin_um": [
+        180,
+        0
+      ],
+      "orient": "N",
+      "land_rect_um": [
+        185.0,
+        0.0,
+        255.0,
+        3.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_13",
+      "edge": "south",
+      "slot": 8,
+      "instance": "pad_core_vss_13",
+      "origin_um": [
+        820,
+        0
+      ],
+      "orient": "N",
+      "land_rect_um": [
+        825.0,
+        0.0,
+        895.0,
+        3.0
+      ]
+    },
+    {
+      "kind": "io_vdd",
+      "master": "sg13g2_IOPadIOVdd",
+      "net": "IOVDD",
+      "package_pin": "IOVDD_3",
+      "edge": "south",
+      "slot": 16,
+      "instance": "pad_io_vdd_3",
+      "origin_um": [
+        1460,
+        0
+      ],
+      "orient": "N",
+      "land_rect_um": [
+        1465.0,
+        0.0,
+        1535.0,
+        3.0
+      ]
+    },
+    {
+      "kind": "io_vss",
+      "master": "sg13g2_IOPadIOVss",
+      "net": "IOVSS",
+      "package_pin": "IOVSS_2",
+      "edge": "south",
+      "slot": 24,
+      "instance": "pad_io_vss_2",
+      "origin_um": [
+        2100,
+        0
+      ],
+      "orient": "N",
+      "land_rect_um": [
+        2105.0,
+        0.0,
+        2175.0,
+        3.0
+      ]
+    },
+    {
+      "kind": "core_vdd",
+      "master": "sg13g2_IOPadVdd",
+      "net": "VDD",
+      "package_pin": "VDD_14",
+      "edge": "south",
+      "slot": 32,
+      "instance": "pad_core_vdd_14",
+      "origin_um": [
+        2740,
+        0
+      ],
+      "orient": "N",
+      "land_rect_um": [
+        2745.0,
+        0.0,
+        2815.0,
+        3.0
+      ]
+    },
+    {
+      "kind": "core_vss",
+      "master": "sg13g2_IOPadVss",
+      "net": "VSS",
+      "package_pin": "VSS_14",
+      "edge": "south",
+      "slot": 40,
+      "instance": "pad_core_vss_14",
+      "origin_um": [
+        3380,
+        0
+      ],
+      "orient": "N",
+      "land_rect_um": [
+        3385.0,
+        0.0,
+        3455.0,
+        3.0
+      ]
+    },
+    {
+      "kind": "io_vdd",
+      "master": "sg13g2_IOPadIOVdd",
+      "net": "IOVDD",
+      "package_pin": "IOVDD_4",
+      "edge": "south",
+      "slot": 48,
+      "instance": "pad_io_vdd_4",
+      "origin_um": [
+        4020,
+        0
+      ],
+      "orient": "N",
+      "land_rect_um": [
+        4025.0,
+        0.0,
+        4095.0,
+        3.0
+      ]
+    }
+  ],
+  "corner_map": [
+    {
+      "instance": "pad_corner_sw",
+      "master": "sg13g2_Corner",
+      "origin_um": [
+        0,
+        0
+      ],
+      "orient": "N"
+    },
+    {
+      "instance": "pad_corner_se",
+      "master": "sg13g2_Corner",
+      "origin_um": [
+        4374,
+        0
+      ],
+      "orient": "N"
+    },
+    {
+      "instance": "pad_corner_nw",
+      "master": "sg13g2_Corner",
+      "origin_um": [
+        0,
+        7291
+      ],
+      "orient": "N"
+    },
+    {
+      "instance": "pad_corner_ne",
+      "master": "sg13g2_Corner",
+      "origin_um": [
+        4374,
+        7291
+      ],
+      "orient": "N"
+    }
+  ],
+  "filler_map": [
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_17",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        1540
+      ],
+      "slot": 17
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_18",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        1620
+      ],
+      "slot": 18
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_19",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        1700
+      ],
+      "slot": 19
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_20",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        1780
+      ],
+      "slot": 20
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_21",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        1860
+      ],
+      "slot": 21
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_22",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        1940
+      ],
+      "slot": 22
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_23",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2020
+      ],
+      "slot": 23
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_24",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2100
+      ],
+      "slot": 24
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_25",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2180
+      ],
+      "slot": 25
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_26",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2260
+      ],
+      "slot": 26
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_27",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2340
+      ],
+      "slot": 27
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_28",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2420
+      ],
+      "slot": 28
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_29",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2500
+      ],
+      "slot": 29
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_30",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2580
+      ],
+      "slot": 30
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_31",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2660
+      ],
+      "slot": 31
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_32",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2740
+      ],
+      "slot": 32
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_33",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2820
+      ],
+      "slot": 33
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_34",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2900
+      ],
+      "slot": 34
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_35",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        2980
+      ],
+      "slot": 35
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_36",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3060
+      ],
+      "slot": 36
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_37",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3140
+      ],
+      "slot": 37
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_38",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3220
+      ],
+      "slot": 38
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_39",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3300
+      ],
+      "slot": 39
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_40",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3380
+      ],
+      "slot": 40
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_41",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3460
+      ],
+      "slot": 41
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_42",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3540
+      ],
+      "slot": 42
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_43",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3620
+      ],
+      "slot": 43
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_44",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3700
+      ],
+      "slot": 44
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_45",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3780
+      ],
+      "slot": 45
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_46",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3860
+      ],
+      "slot": 46
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_47",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        3940
+      ],
+      "slot": 47
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_48",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4020
+      ],
+      "slot": 48
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_49",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4100
+      ],
+      "slot": 49
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_50",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4180
+      ],
+      "slot": 50
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_51",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4260
+      ],
+      "slot": 51
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_52",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4340
+      ],
+      "slot": 52
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_53",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4420
+      ],
+      "slot": 53
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_54",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4500
+      ],
+      "slot": 54
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_55",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4580
+      ],
+      "slot": 55
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_56",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4660
+      ],
+      "slot": 56
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_57",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4740
+      ],
+      "slot": 57
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_58",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4820
+      ],
+      "slot": 58
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_59",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4900
+      ],
+      "slot": 59
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_60",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        4980
+      ],
+      "slot": 60
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_61",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5060
+      ],
+      "slot": 61
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_62",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5140
+      ],
+      "slot": 62
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_63",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5220
+      ],
+      "slot": 63
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_64",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5300
+      ],
+      "slot": 64
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_65",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5380
+      ],
+      "slot": 65
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_66",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5460
+      ],
+      "slot": 66
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_67",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5540
+      ],
+      "slot": 67
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_68",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5620
+      ],
+      "slot": 68
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_69",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5700
+      ],
+      "slot": 69
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_70",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5780
+      ],
+      "slot": 70
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_71",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5860
+      ],
+      "slot": 71
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_72",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        5940
+      ],
+      "slot": 72
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_73",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6020
+      ],
+      "slot": 73
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_74",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6100
+      ],
+      "slot": 74
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_75",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6180
+      ],
+      "slot": 75
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_76",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6260
+      ],
+      "slot": 76
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_77",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6340
+      ],
+      "slot": 77
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_78",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6420
+      ],
+      "slot": 78
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_79",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6500
+      ],
+      "slot": 79
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_80",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6580
+      ],
+      "slot": 80
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_81",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6660
+      ],
+      "slot": 81
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_82",
+      "master": "sg13g2_Filler10000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6740
+      ],
+      "slot": 82
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_83",
+      "master": "sg13g2_Filler200",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6820
+      ],
+      "slot": 83
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_84",
+      "master": "sg13g2_Filler400",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6900
+      ],
+      "slot": 84
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_85",
+      "master": "sg13g2_Filler1000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        6980
+      ],
+      "slot": 85
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_86",
+      "master": "sg13g2_Filler2000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        7060
+      ],
+      "slot": 86
+    },
+    {
+      "edge": "west",
+      "instance": "pad_fill_west_87",
+      "master": "sg13g2_Filler4000",
+      "orient": "R270",
+      "origin_um": [
+        0,
+        7140
+      ],
+      "slot": 87
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_39",
+      "master": "sg13g2_Filler10000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        3300
+      ],
+      "slot": 39
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_40",
+      "master": "sg13g2_Filler200",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        3380
+      ],
+      "slot": 40
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_41",
+      "master": "sg13g2_Filler400",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        3460
+      ],
+      "slot": 41
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_42",
+      "master": "sg13g2_Filler1000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        3540
+      ],
+      "slot": 42
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_43",
+      "master": "sg13g2_Filler2000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        3620
+      ],
+      "slot": 43
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_44",
+      "master": "sg13g2_Filler4000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        3700
+      ],
+      "slot": 44
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_45",
+      "master": "sg13g2_Filler10000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        3780
+      ],
+      "slot": 45
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_46",
+      "master": "sg13g2_Filler200",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        3860
+      ],
+      "slot": 46
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_47",
+      "master": "sg13g2_Filler400",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        3940
+      ],
+      "slot": 47
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_48",
+      "master": "sg13g2_Filler1000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4020
+      ],
+      "slot": 48
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_49",
+      "master": "sg13g2_Filler2000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4100
+      ],
+      "slot": 49
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_50",
+      "master": "sg13g2_Filler4000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4180
+      ],
+      "slot": 50
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_51",
+      "master": "sg13g2_Filler10000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4260
+      ],
+      "slot": 51
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_52",
+      "master": "sg13g2_Filler200",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4340
+      ],
+      "slot": 52
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_53",
+      "master": "sg13g2_Filler400",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4420
+      ],
+      "slot": 53
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_54",
+      "master": "sg13g2_Filler1000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4500
+      ],
+      "slot": 54
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_55",
+      "master": "sg13g2_Filler2000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4580
+      ],
+      "slot": 55
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_56",
+      "master": "sg13g2_Filler4000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4660
+      ],
+      "slot": 56
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_57",
+      "master": "sg13g2_Filler10000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4740
+      ],
+      "slot": 57
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_58",
+      "master": "sg13g2_Filler200",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4820
+      ],
+      "slot": 58
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_59",
+      "master": "sg13g2_Filler400",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4900
+      ],
+      "slot": 59
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_60",
+      "master": "sg13g2_Filler1000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        4980
+      ],
+      "slot": 60
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_61",
+      "master": "sg13g2_Filler2000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5060
+      ],
+      "slot": 61
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_62",
+      "master": "sg13g2_Filler4000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5140
+      ],
+      "slot": 62
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_63",
+      "master": "sg13g2_Filler10000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5220
+      ],
+      "slot": 63
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_64",
+      "master": "sg13g2_Filler200",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5300
+      ],
+      "slot": 64
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_65",
+      "master": "sg13g2_Filler400",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5380
+      ],
+      "slot": 65
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_66",
+      "master": "sg13g2_Filler1000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5460
+      ],
+      "slot": 66
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_67",
+      "master": "sg13g2_Filler2000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5540
+      ],
+      "slot": 67
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_68",
+      "master": "sg13g2_Filler4000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5620
+      ],
+      "slot": 68
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_69",
+      "master": "sg13g2_Filler10000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5700
+      ],
+      "slot": 69
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_70",
+      "master": "sg13g2_Filler200",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5780
+      ],
+      "slot": 70
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_71",
+      "master": "sg13g2_Filler400",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5860
+      ],
+      "slot": 71
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_72",
+      "master": "sg13g2_Filler1000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        5940
+      ],
+      "slot": 72
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_73",
+      "master": "sg13g2_Filler2000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6020
+      ],
+      "slot": 73
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_74",
+      "master": "sg13g2_Filler4000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6100
+      ],
+      "slot": 74
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_75",
+      "master": "sg13g2_Filler10000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6180
+      ],
+      "slot": 75
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_76",
+      "master": "sg13g2_Filler200",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6260
+      ],
+      "slot": 76
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_77",
+      "master": "sg13g2_Filler400",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6340
+      ],
+      "slot": 77
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_78",
+      "master": "sg13g2_Filler1000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6420
+      ],
+      "slot": 78
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_79",
+      "master": "sg13g2_Filler2000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6500
+      ],
+      "slot": 79
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_80",
+      "master": "sg13g2_Filler4000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6580
+      ],
+      "slot": 80
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_81",
+      "master": "sg13g2_Filler10000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6660
+      ],
+      "slot": 81
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_82",
+      "master": "sg13g2_Filler200",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6740
+      ],
+      "slot": 82
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_83",
+      "master": "sg13g2_Filler400",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6820
+      ],
+      "slot": 83
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_84",
+      "master": "sg13g2_Filler1000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6900
+      ],
+      "slot": 84
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_85",
+      "master": "sg13g2_Filler2000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        6980
+      ],
+      "slot": 85
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_86",
+      "master": "sg13g2_Filler4000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        7060
+      ],
+      "slot": 86
+    },
+    {
+      "edge": "east",
+      "instance": "pad_fill_east_87",
+      "master": "sg13g2_Filler10000",
+      "orient": "R90",
+      "origin_um": [
+        4374,
+        7140
+      ],
+      "slot": 87
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_1",
+      "master": "sg13g2_Filler200",
+      "orient": "FS",
+      "origin_um": [
+        260,
+        7291
+      ],
+      "slot": 1
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_2",
+      "master": "sg13g2_Filler400",
+      "orient": "FS",
+      "origin_um": [
+        340,
+        7291
+      ],
+      "slot": 2
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_3",
+      "master": "sg13g2_Filler1000",
+      "orient": "FS",
+      "origin_um": [
+        420,
+        7291
+      ],
+      "slot": 3
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_4",
+      "master": "sg13g2_Filler2000",
+      "orient": "FS",
+      "origin_um": [
+        500,
+        7291
+      ],
+      "slot": 4
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_5",
+      "master": "sg13g2_Filler4000",
+      "orient": "FS",
+      "origin_um": [
+        580,
+        7291
+      ],
+      "slot": 5
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_6",
+      "master": "sg13g2_Filler10000",
+      "orient": "FS",
+      "origin_um": [
+        660,
+        7291
+      ],
+      "slot": 6
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_7",
+      "master": "sg13g2_Filler200",
+      "orient": "FS",
+      "origin_um": [
+        740,
+        7291
+      ],
+      "slot": 7
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_9",
+      "master": "sg13g2_Filler400",
+      "orient": "FS",
+      "origin_um": [
+        900,
+        7291
+      ],
+      "slot": 9
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_10",
+      "master": "sg13g2_Filler1000",
+      "orient": "FS",
+      "origin_um": [
+        980,
+        7291
+      ],
+      "slot": 10
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_11",
+      "master": "sg13g2_Filler2000",
+      "orient": "FS",
+      "origin_um": [
+        1060,
+        7291
+      ],
+      "slot": 11
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_12",
+      "master": "sg13g2_Filler4000",
+      "orient": "FS",
+      "origin_um": [
+        1140,
+        7291
+      ],
+      "slot": 12
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_13",
+      "master": "sg13g2_Filler10000",
+      "orient": "FS",
+      "origin_um": [
+        1220,
+        7291
+      ],
+      "slot": 13
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_14",
+      "master": "sg13g2_Filler200",
+      "orient": "FS",
+      "origin_um": [
+        1300,
+        7291
+      ],
+      "slot": 14
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_15",
+      "master": "sg13g2_Filler400",
+      "orient": "FS",
+      "origin_um": [
+        1380,
+        7291
+      ],
+      "slot": 15
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_17",
+      "master": "sg13g2_Filler1000",
+      "orient": "FS",
+      "origin_um": [
+        1540,
+        7291
+      ],
+      "slot": 17
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_18",
+      "master": "sg13g2_Filler2000",
+      "orient": "FS",
+      "origin_um": [
+        1620,
+        7291
+      ],
+      "slot": 18
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_19",
+      "master": "sg13g2_Filler4000",
+      "orient": "FS",
+      "origin_um": [
+        1700,
+        7291
+      ],
+      "slot": 19
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_20",
+      "master": "sg13g2_Filler10000",
+      "orient": "FS",
+      "origin_um": [
+        1780,
+        7291
+      ],
+      "slot": 20
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_21",
+      "master": "sg13g2_Filler200",
+      "orient": "FS",
+      "origin_um": [
+        1860,
+        7291
+      ],
+      "slot": 21
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_22",
+      "master": "sg13g2_Filler400",
+      "orient": "FS",
+      "origin_um": [
+        1940,
+        7291
+      ],
+      "slot": 22
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_23",
+      "master": "sg13g2_Filler1000",
+      "orient": "FS",
+      "origin_um": [
+        2020,
+        7291
+      ],
+      "slot": 23
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_25",
+      "master": "sg13g2_Filler2000",
+      "orient": "FS",
+      "origin_um": [
+        2180,
+        7291
+      ],
+      "slot": 25
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_26",
+      "master": "sg13g2_Filler4000",
+      "orient": "FS",
+      "origin_um": [
+        2260,
+        7291
+      ],
+      "slot": 26
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_27",
+      "master": "sg13g2_Filler10000",
+      "orient": "FS",
+      "origin_um": [
+        2340,
+        7291
+      ],
+      "slot": 27
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_28",
+      "master": "sg13g2_Filler200",
+      "orient": "FS",
+      "origin_um": [
+        2420,
+        7291
+      ],
+      "slot": 28
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_29",
+      "master": "sg13g2_Filler400",
+      "orient": "FS",
+      "origin_um": [
+        2500,
+        7291
+      ],
+      "slot": 29
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_30",
+      "master": "sg13g2_Filler1000",
+      "orient": "FS",
+      "origin_um": [
+        2580,
+        7291
+      ],
+      "slot": 30
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_31",
+      "master": "sg13g2_Filler2000",
+      "orient": "FS",
+      "origin_um": [
+        2660,
+        7291
+      ],
+      "slot": 31
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_33",
+      "master": "sg13g2_Filler4000",
+      "orient": "FS",
+      "origin_um": [
+        2820,
+        7291
+      ],
+      "slot": 33
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_34",
+      "master": "sg13g2_Filler10000",
+      "orient": "FS",
+      "origin_um": [
+        2900,
+        7291
+      ],
+      "slot": 34
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_35",
+      "master": "sg13g2_Filler200",
+      "orient": "FS",
+      "origin_um": [
+        2980,
+        7291
+      ],
+      "slot": 35
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_36",
+      "master": "sg13g2_Filler400",
+      "orient": "FS",
+      "origin_um": [
+        3060,
+        7291
+      ],
+      "slot": 36
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_37",
+      "master": "sg13g2_Filler1000",
+      "orient": "FS",
+      "origin_um": [
+        3140,
+        7291
+      ],
+      "slot": 37
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_38",
+      "master": "sg13g2_Filler2000",
+      "orient": "FS",
+      "origin_um": [
+        3220,
+        7291
+      ],
+      "slot": 38
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_39",
+      "master": "sg13g2_Filler4000",
+      "orient": "FS",
+      "origin_um": [
+        3300,
+        7291
+      ],
+      "slot": 39
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_41",
+      "master": "sg13g2_Filler10000",
+      "orient": "FS",
+      "origin_um": [
+        3460,
+        7291
+      ],
+      "slot": 41
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_42",
+      "master": "sg13g2_Filler200",
+      "orient": "FS",
+      "origin_um": [
+        3540,
+        7291
+      ],
+      "slot": 42
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_43",
+      "master": "sg13g2_Filler400",
+      "orient": "FS",
+      "origin_um": [
+        3620,
+        7291
+      ],
+      "slot": 43
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_44",
+      "master": "sg13g2_Filler1000",
+      "orient": "FS",
+      "origin_um": [
+        3700,
+        7291
+      ],
+      "slot": 44
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_45",
+      "master": "sg13g2_Filler2000",
+      "orient": "FS",
+      "origin_um": [
+        3780,
+        7291
+      ],
+      "slot": 45
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_46",
+      "master": "sg13g2_Filler4000",
+      "orient": "FS",
+      "origin_um": [
+        3860,
+        7291
+      ],
+      "slot": 46
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_47",
+      "master": "sg13g2_Filler10000",
+      "orient": "FS",
+      "origin_um": [
+        3940,
+        7291
+      ],
+      "slot": 47
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_49",
+      "master": "sg13g2_Filler200",
+      "orient": "FS",
+      "origin_um": [
+        4100,
+        7291
+      ],
+      "slot": 49
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_50",
+      "master": "sg13g2_Filler400",
+      "orient": "FS",
+      "origin_um": [
+        4180,
+        7291
+      ],
+      "slot": 50
+    },
+    {
+      "edge": "north",
+      "instance": "pad_fill_north_51",
+      "master": "sg13g2_Filler1000",
+      "orient": "FS",
+      "origin_um": [
+        4260,
+        7291
+      ],
+      "slot": 51
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_1",
+      "master": "sg13g2_Filler2000",
+      "orient": "N",
+      "origin_um": [
+        260,
+        0
+      ],
+      "slot": 1
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_2",
+      "master": "sg13g2_Filler4000",
+      "orient": "N",
+      "origin_um": [
+        340,
+        0
+      ],
+      "slot": 2
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_3",
+      "master": "sg13g2_Filler10000",
+      "orient": "N",
+      "origin_um": [
+        420,
+        0
+      ],
+      "slot": 3
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_4",
+      "master": "sg13g2_Filler200",
+      "orient": "N",
+      "origin_um": [
+        500,
+        0
+      ],
+      "slot": 4
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_5",
+      "master": "sg13g2_Filler400",
+      "orient": "N",
+      "origin_um": [
+        580,
+        0
+      ],
+      "slot": 5
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_6",
+      "master": "sg13g2_Filler1000",
+      "orient": "N",
+      "origin_um": [
+        660,
+        0
+      ],
+      "slot": 6
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_7",
+      "master": "sg13g2_Filler2000",
+      "orient": "N",
+      "origin_um": [
+        740,
+        0
+      ],
+      "slot": 7
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_9",
+      "master": "sg13g2_Filler4000",
+      "orient": "N",
+      "origin_um": [
+        900,
+        0
+      ],
+      "slot": 9
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_10",
+      "master": "sg13g2_Filler10000",
+      "orient": "N",
+      "origin_um": [
+        980,
+        0
+      ],
+      "slot": 10
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_11",
+      "master": "sg13g2_Filler200",
+      "orient": "N",
+      "origin_um": [
+        1060,
+        0
+      ],
+      "slot": 11
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_12",
+      "master": "sg13g2_Filler400",
+      "orient": "N",
+      "origin_um": [
+        1140,
+        0
+      ],
+      "slot": 12
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_13",
+      "master": "sg13g2_Filler1000",
+      "orient": "N",
+      "origin_um": [
+        1220,
+        0
+      ],
+      "slot": 13
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_14",
+      "master": "sg13g2_Filler2000",
+      "orient": "N",
+      "origin_um": [
+        1300,
+        0
+      ],
+      "slot": 14
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_15",
+      "master": "sg13g2_Filler4000",
+      "orient": "N",
+      "origin_um": [
+        1380,
+        0
+      ],
+      "slot": 15
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_17",
+      "master": "sg13g2_Filler10000",
+      "orient": "N",
+      "origin_um": [
+        1540,
+        0
+      ],
+      "slot": 17
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_18",
+      "master": "sg13g2_Filler200",
+      "orient": "N",
+      "origin_um": [
+        1620,
+        0
+      ],
+      "slot": 18
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_19",
+      "master": "sg13g2_Filler400",
+      "orient": "N",
+      "origin_um": [
+        1700,
+        0
+      ],
+      "slot": 19
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_20",
+      "master": "sg13g2_Filler1000",
+      "orient": "N",
+      "origin_um": [
+        1780,
+        0
+      ],
+      "slot": 20
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_21",
+      "master": "sg13g2_Filler2000",
+      "orient": "N",
+      "origin_um": [
+        1860,
+        0
+      ],
+      "slot": 21
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_22",
+      "master": "sg13g2_Filler4000",
+      "orient": "N",
+      "origin_um": [
+        1940,
+        0
+      ],
+      "slot": 22
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_23",
+      "master": "sg13g2_Filler10000",
+      "orient": "N",
+      "origin_um": [
+        2020,
+        0
+      ],
+      "slot": 23
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_25",
+      "master": "sg13g2_Filler200",
+      "orient": "N",
+      "origin_um": [
+        2180,
+        0
+      ],
+      "slot": 25
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_26",
+      "master": "sg13g2_Filler400",
+      "orient": "N",
+      "origin_um": [
+        2260,
+        0
+      ],
+      "slot": 26
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_27",
+      "master": "sg13g2_Filler1000",
+      "orient": "N",
+      "origin_um": [
+        2340,
+        0
+      ],
+      "slot": 27
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_28",
+      "master": "sg13g2_Filler2000",
+      "orient": "N",
+      "origin_um": [
+        2420,
+        0
+      ],
+      "slot": 28
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_29",
+      "master": "sg13g2_Filler4000",
+      "orient": "N",
+      "origin_um": [
+        2500,
+        0
+      ],
+      "slot": 29
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_30",
+      "master": "sg13g2_Filler10000",
+      "orient": "N",
+      "origin_um": [
+        2580,
+        0
+      ],
+      "slot": 30
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_31",
+      "master": "sg13g2_Filler200",
+      "orient": "N",
+      "origin_um": [
+        2660,
+        0
+      ],
+      "slot": 31
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_33",
+      "master": "sg13g2_Filler400",
+      "orient": "N",
+      "origin_um": [
+        2820,
+        0
+      ],
+      "slot": 33
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_34",
+      "master": "sg13g2_Filler1000",
+      "orient": "N",
+      "origin_um": [
+        2900,
+        0
+      ],
+      "slot": 34
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_35",
+      "master": "sg13g2_Filler2000",
+      "orient": "N",
+      "origin_um": [
+        2980,
+        0
+      ],
+      "slot": 35
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_36",
+      "master": "sg13g2_Filler4000",
+      "orient": "N",
+      "origin_um": [
+        3060,
+        0
+      ],
+      "slot": 36
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_37",
+      "master": "sg13g2_Filler10000",
+      "orient": "N",
+      "origin_um": [
+        3140,
+        0
+      ],
+      "slot": 37
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_38",
+      "master": "sg13g2_Filler200",
+      "orient": "N",
+      "origin_um": [
+        3220,
+        0
+      ],
+      "slot": 38
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_39",
+      "master": "sg13g2_Filler400",
+      "orient": "N",
+      "origin_um": [
+        3300,
+        0
+      ],
+      "slot": 39
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_41",
+      "master": "sg13g2_Filler1000",
+      "orient": "N",
+      "origin_um": [
+        3460,
+        0
+      ],
+      "slot": 41
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_42",
+      "master": "sg13g2_Filler2000",
+      "orient": "N",
+      "origin_um": [
+        3540,
+        0
+      ],
+      "slot": 42
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_43",
+      "master": "sg13g2_Filler4000",
+      "orient": "N",
+      "origin_um": [
+        3620,
+        0
+      ],
+      "slot": 43
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_44",
+      "master": "sg13g2_Filler10000",
+      "orient": "N",
+      "origin_um": [
+        3700,
+        0
+      ],
+      "slot": 44
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_45",
+      "master": "sg13g2_Filler200",
+      "orient": "N",
+      "origin_um": [
+        3780,
+        0
+      ],
+      "slot": 45
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_46",
+      "master": "sg13g2_Filler400",
+      "orient": "N",
+      "origin_um": [
+        3860,
+        0
+      ],
+      "slot": 46
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_47",
+      "master": "sg13g2_Filler1000",
+      "orient": "N",
+      "origin_um": [
+        3940,
+        0
+      ],
+      "slot": 47
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_49",
+      "master": "sg13g2_Filler2000",
+      "orient": "N",
+      "origin_um": [
+        4100,
+        0
+      ],
+      "slot": 49
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_50",
+      "master": "sg13g2_Filler4000",
+      "orient": "N",
+      "origin_um": [
+        4180,
+        0
+      ],
+      "slot": 50
+    },
+    {
+      "edge": "south",
+      "instance": "pad_fill_south_51",
+      "master": "sg13g2_Filler10000",
+      "orient": "N",
+      "origin_um": [
+        4260,
+        0
+      ],
+      "slot": 51
+    }
+  ],
+  "tie_off_pads": [
+    {
+      "port": "uart_tx",
+      "constant": "1'b1",
+      "note": "constant driver, no logic"
+    },
+    {
+      "port": "spi_sck",
+      "constant": "1'b0",
+      "note": "constant driver, no logic"
+    },
+    {
+      "port": "spi_mosi",
+      "constant": "1'b0",
+      "note": "constant driver, no logic"
+    },
+    {
+      "port": "spi_cs_n",
+      "constant": "1'b1",
+      "note": "constant driver, no logic"
+    },
+    {
+      "port": "i2c_scl",
+      "constant": "1'b1",
+      "note": "constant driver, no logic"
+    },
+    {
+      "port": "i2c_sda",
+      "constant": "1'bz",
+      "note": "tri-stated, never driven"
+    },
+    {
+      "port": "gpio[0]",
+      "constant": "8'hzz",
+      "note": "tri-stated, never driven"
+    },
+    {
+      "port": "gpio[1]",
+      "constant": "8'hzz",
+      "note": "tri-stated, never driven"
+    },
+    {
+      "port": "gpio[2]",
+      "constant": "8'hzz",
+      "note": "tri-stated, never driven"
+    },
+    {
+      "port": "gpio[3]",
+      "constant": "8'hzz",
+      "note": "tri-stated, never driven"
+    },
+    {
+      "port": "gpio[4]",
+      "constant": "8'hzz",
+      "note": "tri-stated, never driven"
+    },
+    {
+      "port": "gpio[5]",
+      "constant": "8'hzz",
+      "note": "tri-stated, never driven"
+    },
+    {
+      "port": "gpio[6]",
+      "constant": "8'hzz",
+      "note": "tri-stated, never driven"
+    },
+    {
+      "port": "gpio[7]",
+      "constant": "8'hzz",
+      "note": "tri-stated, never driven"
+    },
+    {
+      "port": "jtag_tdo",
+      "constant": "1'b0",
+      "note": "constant driver, no logic"
+    },
+    {
+      "port": "link_tx_p",
+      "constant": "1'b0",
+      "note": "constant driver, no logic"
+    },
+    {
+      "port": "link_tx_n",
+      "constant": "1'b0",
+      "note": "constant driver, no logic"
+    }
+  ],
+  "pdn_contract": {
+    "global_connections": [
+      "add_global_connection -net VDD   -pin_pattern vdd   -type net",
+      "add_global_connection -net VDD   -pin_pattern VDD!  -type net",
+      "add_global_connection -net VSS   -pin_pattern vss   -type net",
+      "add_global_connection -net VSS   -pin_pattern VSS!  -type net",
+      "add_global_connection -net IOVDD -pin_pattern iovdd -type net",
+      "add_global_connection -net IOVSS -pin_pattern iovss -type net"
+    ],
+    "note": "IOVDD/IOVSS are a separate 3.3 V domain and must never be merged with the 1.2 V core VDD/VSS grid.  The four nets each need their own check_power_grid run (acceptance A5)."
+  },
+  "seal_ring": {
+    "status": "absent-from-pdk",
+    "reason": "No seal-ring master exists in libs.ref (grep for 'seal' across every LEF returns nothing).  The seal ring must be hand-drawn on TopMetal1/TopMetal2, or waived with a reason.",
+    "remedy": "Hand-draw a continuous VDD/VSS TopMetal ring between the pad row and the core, or record a written waiver.  This unit does NOT claim the seal ring is done."
+  },
+  "attach_technology": {
+    "status": "blocked",
+    "reason": "The sg13g2_io library GDS contains no passivation opening (GDS layer 9/0, Passiv) and no solder-bump/dfpad structure (GDS layer 41/0).  Its layer set is metal+via only.  The 'pad' pin is a 70 x 3 um strip stacked Metal2..TopMetal2 with no passivation window over it.  A wire bond would therefore land on passivated silicon, and no bump-pad library is shipped in this PDK.",
+    "remedy": "Select an attach technology with the IHP/assembly house: (a) a wafer-level passivation opening over the 70 x 3 um strip plus a wire-bond attach, or (b) an IHP bump-pad library / dfpad process option that this PDK revision does not ship.  Until then the land grid below is a die-side definition only and the package is NOT specified.",
+    "land_grid_pitch_um": 80,
+    "note": "The land grid is derived from the placed pad cells, as required by JAISIU-4762 section 4.2; it is independent of the attach technology."
+  },
+  "notes": [
+    "Pad-row pitch resolved empirically: the LEF site is 1.00 um wide but every pad master is 80.00 um wide, so pads abut at an 80 um pitch (JAISIU-4762 constraint P1).",
+    "place_inst normalises PAD-class orientation to R0; the true orientation is applied through the ODB API.",
+    "Pad master polarity follows JAISIU-4762 rule R1, adjudicated against the LEF pin directions (IOPadIn.p2c=OUTPUT, IOPadOut*.c2p=INPUT).  JAISIU-4760 section 5.1 has the polarity inverted and is NOT followed.",
+    "Drive strength is 4 mA everywhere (JAISIU-4762 rule R9).",
+    "This artifact is a plan plus a generated ring.  Placement and routing status are recorded in the status block below and are updated from the actual flow run."
+  ],
+  "status": {
+    "pad_ring_placed": false,
+    "pad_ring_routed": false,
+    "check_power_grid_vdd": "not-run",
+    "check_power_grid_vss": "not-run",
+    "check_power_grid_iovdd": "not-run",
+    "check_power_grid_iovss": "not-run",
+    "seal_ring": "not-implemented",
+    "tapeout_ready": false
+  }
+}

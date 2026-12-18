@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2.670 1.800" width="1400" height="944" role="img" aria-label="PRIZM XR64 — low-power 64-bit XR compute subsystem blueprint">
+<style>
+    .paper { fill: #faf9f7; }
+    .die { fill: #f1ede6; stroke: #14120f; stroke-width: 0.008; }
+    .core { fill: none; stroke: #6b6560; stroke-width: 0.004; stroke-dasharray: 0.02 0.012; }
+    .block { stroke: #14120f; stroke-width: 0.004; }
+    .block-label { font-family: ui-monospace, monospace; fill: #fffcf8; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: #14120f; stroke-width: 0.006; }
+    .pad { fill: #d4b24a; stroke: #14120f; stroke-width: 0.003; }
+    .wire { fill: none; stroke-width: 0.005; opacity: 0.82; pointer-events: none; }
+    .grid { stroke: #d4b24a; stroke-width: 0.003; opacity: 0.45; }
+    .title { font-family: Georgia, serif; fill: #14120f; }
+    .subtitle { font-family: ui-monospace, monospace; fill: #6b6560; }
+    .legend { font-family: ui-monospace, monospace; fill: #14120f; }
+    .legend-small { font-family: ui-monospace, monospace; fill: #6b6560; }
+    .scale { stroke: #14120f; stroke-width: 0.006; }
+    .scale-label { font-family: ui-monospace, monospace; fill: #6b6560; }
+  </style>
+<rect class="paper" x="0" y="0" width="2.67" height="1.7999999999999998"/>
+<text class="title" font-size="0.085" x="0.06" y="0.135">PRIZM XR64 — low-power 64-bit XR compute subsystem</text>
+<text class="subtitle" font-size="0.034" x="0.06" y="0.21">photonip.xr64.lp · RV64IM · 800 MHz · 1.4 × 1.4 mm · 18 blocks · 63 wires</text>
+<g transform="translate(0 0.34)">
+<rect class="die" x="0" y="0" width="1.4" height="1.4" rx="0.02"/>
+<rect class="core" x="0.18" y="0.17999999999999994" width="1.04" height="1.04"/>
+<line class="grid" x1="0.18" y1="1.070" x2="1.22" y2="1.070"/>
+<line class="grid" x1="0.18" y1="0.770" x2="1.22" y2="0.770"/>
+<line class="grid" x1="0.18" y1="0.470" x2="1.22" y2="0.470"/>
+<line class="grid" x1="0.330" y1="1.22" x2="0.330" y2="0.17999999999999994"/>
+<line class="grid" x1="0.630" y1="1.22" x2="0.630" y2="0.17999999999999994"/>
+<line class="grid" x1="0.930" y1="1.22" x2="0.930" y2="0.17999999999999994"/>
+<g class="block" data-block="cpu"><rect class="block" x="0.933" y="0.309" width="0.028" height="0.028" fill="#3d5a80" fill-opacity="0.78"><title>RV64IM core — Single-issue in-order RV64IM + Zicsr machine-mode core with a 64-bit AXI4-Lite master and a Debug 0.13 port. The device wraps a core; it does not claim a core microarchitecture.</title></rect>
+</g>
+<g class="block" data-block="npu"><rect class="block" x="0.807" y="0.648" width="0.172" height="0.172" fill="#3d5a80" fill-opacity="0.78"><title>INT8 systolic NPU 64×64 — Dense INT8 GEMM array with 4096 MACs, AXI4-Lite control and a dedicated 64-bit SRAM tile port.</title></rect>
+</g>
+<g class="block" data-block="sram"><rect class="block" x="0.180" y="0.880" width="0.292" height="0.340" fill="#2f5d3a" fill-opacity="0.78"><title>System SRAM 256 KiB — Single-port SRAM macro for activations, weights, frame buffers and the runtime heap. Mapped above 4 GiB.</title></rect>
+<text class="block-label" x="0.326" y="1.050" font-size="0.022">sram</text>
+</g>
+<g class="block" data-block="npu_sram"><rect class="block" x="0.532" y="0.980" width="0.207" height="0.240" fill="#2f5d3a" fill-opacity="0.78"><title>NPU tile SRAM 128 KiB — Weight and output staging for the systolic array. The CPU reaches it over AXI; the array itself DMAs through the system SRAM's tile port.</title></rect>
+</g>
+<g class="block" data-block="rom"><rect class="block" x="0.436" y="0.414" width="0.187" height="0.133" fill="#2f5d3a" fill-opacity="0.78"><title>Boot ROM 64 KiB — Reset vector, the bring-up runtime and the debug loader.</title></rect>
+</g>
+<g class="block" data-block="camera"><rect class="block" x="0.180" y="0.607" width="0.277" height="0.213" fill="#a8451c" fill-opacity="0.78"><title>Camera and ISP input — Camera input and image signal processing: frame buffer write pointer, crop/scale control and the pixel-pipeline handshake that feeds the vision models.</title></rect>
+</g>
+<g class="block" data-block="imu"><rect class="block" x="0.180" y="0.397" width="0.196" height="0.150" fill="#a8451c" fill-opacity="0.78"><title>IMU and VIO input — Inertial sensor input and the visual-inertial odometry front end: a timestamped sample FIFO and the gyro/accelerometer control registers.</title></rect>
+</g>
+<g class="block" data-block="display"><rect class="block" x="0.799" y="0.982" width="0.309" height="0.238" fill="#a8451c" fill-opacity="0.78"><title>Display output — Display output: the scan-out buffer descriptor and the compositor handshake that hands rendered frames to the display controller.</title></rect>
+<text class="block-label" x="0.954" y="1.101" font-size="0.022">display</text>
+</g>
+<g class="block" data-block="interconnect"><rect class="block" x="0.517" y="0.628" width="0.230" height="0.192" fill="#6b6560" fill-opacity="0.78"><title>AXI4-Lite crossbar — Single-outstanding 64-bit AXI4-Lite crossbar with one master and sixteen slaves.</title></rect>
+</g>
+<g class="block" data-block="timer"><rect class="block" x="0.869" y="0.441" width="0.138" height="0.106" fill="#6b6560" fill-opacity="0.78"><title>Machine timer — 64-bit machine timer with a compare interrupt and a 32.768 kHz always-on domain.</title></rect>
+</g>
+<g class="block" data-block="watchdog"><rect class="block" x="0.775" y="0.262" width="0.098" height="0.075" fill="#6b6560" fill-opacity="0.78"><title>Watchdog — Watchdog timer.</title></rect>
+</g>
+<g class="block" data-block="plic"><rect class="block" x="1.068" y="0.441" width="0.138" height="0.106" fill="#6b6560" fill-opacity="0.78"><title>PLIC — Platform-level interrupt controller.</title></rect>
+</g>
+<g class="block" data-block="clock"><rect class="block" x="0.682" y="0.432" width="0.127" height="0.116" fill="#6b6560" fill-opacity="0.78"><title>Clock and reset — Clock gating, reset synchronisation and the always-on 32.768 kHz domain.</title></rect>
+</g>
+<g class="block" data-block="debug"><rect class="block" x="1.039" y="0.656" width="0.180" height="0.164" fill="#6b6560" fill-opacity="0.78"><title>Debug module — RISC-V Debug 0.13 abstract-command access to the core.</title></rect>
+</g>
+<g class="block" data-block="uart"><rect class="block" x="0.180" y="0.231" width="0.138" height="0.106" fill="#a8451c" fill-opacity="0.78"><title>UART — UART for logs and the debug console.</title></rect>
+</g>
+<g class="block" data-block="spi"><rect class="block" x="0.378" y="0.231" width="0.138" height="0.106" fill="#a8451c" fill-opacity="0.78"><title>SPI master — SPI master for the IMU and the display bridge.</title></rect>
+</g>
+<g class="block" data-block="i2c"><rect class="block" x="0.577" y="0.231" width="0.138" height="0.106" fill="#a8451c" fill-opacity="0.78"><title>I2C master — I2C master.</title></rect>
+</g>
+<polyline class="wire" stroke="#3d5a80" points="0.947,0.323 0.789,0.323 0.789,0.724 0.632,0.724"><title>CPU instruction/data master (metal4)</title></polyline>
+<polyline class="wire" stroke="#8f6fbf" points="0.893,0.734 0.609,0.734 0.609,1.050 0.326,1.050"><title>NPU tile port to the system SRAM (metal3)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.789,0.724 0.789,0.323 0.947,0.323"><title>AXI4-Lite to cpu (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.762,0.724 0.762,0.734 0.893,0.734"><title>AXI4-Lite to npu (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.479,0.724 0.479,1.050 0.326,1.050"><title>AXI4-Lite to sram (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.634,0.724 0.634,1.100 0.636,1.100"><title>AXI4-Lite to npu_sram (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.580,0.724 0.580,0.481 0.529,0.481"><title>AXI4-Lite to rom (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.475,0.724 0.475,0.714 0.318,0.714"><title>AXI4-Lite to camera (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.455,0.724 0.455,0.472 0.278,0.472"><title>AXI4-Lite to imu (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.793,0.724 0.793,1.101 0.954,1.101"><title>AXI4-Lite to display (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.785,0.724 0.785,0.494 0.938,0.494"><title>AXI4-Lite to timer (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.728,0.724 0.728,0.299 0.824,0.299"><title>AXI4-Lite to watchdog (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.884,0.724 0.884,0.494 1.137,0.494"><title>AXI4-Lite to plic (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.689,0.724 0.689,0.489 0.746,0.489"><title>AXI4-Lite to clock (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.880,0.724 0.880,0.738 1.129,0.738"><title>AXI4-Lite to debug (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.666,0.724 0.666,0.700 0.700,0.700"><title>AXI4-Lite to gpio (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.440,0.724 0.440,0.284 0.249,0.284"><title>AXI4-Lite to uart (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.539,0.724 0.539,0.284 0.447,0.284"><title>AXI4-Lite to spi (metal4)</title></polyline>
+<polyline class="wire" stroke="#3d5a80" points="0.632,0.724 0.639,0.724 0.639,0.284 0.646,0.284"><title>AXI4-Lite to i2c (metal4)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="0.893,0.734 1.015,0.734 1.015,0.494 1.137,0.494"><title>npu interrupt (metal5)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="0.318,0.714 0.727,0.714 0.727,0.494 1.137,0.494"><title>camera interrupt (metal5)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="0.278,0.472 0.707,0.472 0.707,0.494 1.137,0.494"><title>imu interrupt (metal5)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="0.954,1.101 1.045,1.101 1.045,0.494 1.137,0.494"><title>display interrupt (metal5)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="0.938,0.494 1.038,0.494 1.038,0.494 1.137,0.494"><title>timer interrupt (metal5)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="0.824,0.299 0.980,0.299 0.980,0.494 1.137,0.494"><title>watchdog interrupt (metal5)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="0.447,0.284 0.792,0.284 0.792,0.494 1.137,0.494"><title>spi interrupt (metal5)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="0.646,0.284 0.891,0.284 0.891,0.494 1.137,0.494"><title>i2c interrupt (metal5)</title></polyline>
+<polyline class="wire" stroke="#a8451c" points="1.137,0.494 1.042,0.494 1.042,0.323 0.947,0.323"><title>PLIC interrupt to the core (metal5)</title></polyline>
+<polyline class="wire" stroke="#8f6fbf" points="1.129,0.738 1.038,0.738 1.038,0.323 0.947,0.323"><title>Debug abstract-command bridge (metal3)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.846,0.489 0.846,0.323 0.947,0.323"><title>sys clock to cpu (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.819,0.489 0.819,0.734 0.893,0.734"><title>sys clock to npu (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.536,0.489 0.536,1.050 0.326,1.050"><title>sys clock to sram (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.691,0.489 0.691,1.100 0.636,1.100"><title>sys clock to npu_sram (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.637,0.489 0.637,0.481 0.529,0.481"><title>sys clock to rom (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.532,0.489 0.532,0.714 0.318,0.714"><title>sys clock to camera (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.512,0.489 0.512,0.472 0.278,0.472"><title>sys clock to imu (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.850,0.489 0.850,1.101 0.954,1.101"><title>sys clock to display (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.689,0.489 0.689,0.724 0.632,0.724"><title>sys clock to interconnect (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.842,0.489 0.842,0.494 0.938,0.494"><title>rtc clock to timer (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.785,0.489 0.785,0.299 0.824,0.299"><title>sys clock to watchdog (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.941,0.489 0.941,0.494 1.137,0.494"><title>sys clock to plic (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.937,0.489 0.937,0.738 1.129,0.738"><title>sys clock to debug (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.723,0.489 0.723,0.700 0.700,0.700"><title>sys clock to gpio (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.497,0.489 0.497,0.284 0.249,0.284"><title>sys clock to uart (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.597,0.489 0.597,0.284 0.447,0.284"><title>sys clock to spi (metal5)</title></polyline>
+<polyline class="wire" stroke="#2f5d3a" points="0.746,0.489 0.696,0.489 0.696,0.284 0.646,0.284"><title>sys clock to i2c (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.846,0.489 0.846,0.323 0.947,0.323"><title>reset to cpu (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.819,0.489 0.819,0.734 0.893,0.734"><title>reset to npu (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.536,0.489 0.536,1.050 0.326,1.050"><title>reset to sram (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.691,0.489 0.691,1.100 0.636,1.100"><title>reset to npu_sram (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.637,0.489 0.637,0.481 0.529,0.481"><title>reset to rom (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.532,0.489 0.532,0.714 0.318,0.714"><title>reset to camera (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.512,0.489 0.512,0.472 0.278,0.472"><title>reset to imu (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.850,0.489 0.850,1.101 0.954,1.101"><title>reset to display (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.689,0.489 0.689,0.724 0.632,0.724"><title>reset to interconnect (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.842,0.489 0.842,0.494 0.938,0.494"><title>reset to timer (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.785,0.489 0.785,0.299 0.824,0.299"><title>reset to watchdog (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.941,0.489 0.941,0.494 1.137,0.494"><title>reset to plic (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.937,0.489 0.937,0.738 1.129,0.738"><title>reset to debug (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.723,0.489 0.723,0.700 0.700,0.700"><title>reset to gpio (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.497,0.489 0.497,0.284 0.249,0.284"><title>reset to uart (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.597,0.489 0.597,0.284 0.447,0.284"><title>reset to spi (metal5)</title></polyline>
+<polyline class="wire" stroke="#6b6560" points="0.746,0.489 0.696,0.489 0.696,0.284 0.646,0.284"><title>reset to i2c (metal5)</title></polyline>
+<rect class="pad" x="0.118" y="0.050" width="0.08" height="0.08"><title>vdd_core (power, north)</title></rect>
+<rect class="pad" x="1.270" y="1.202" width="0.08" height="0.08"><title>vss_core (ground, east)</title></rect>
+<rect class="pad" x="0.118" y="1.270" width="0.08" height="0.08"><title>vdd_io (power, south)</title></rect>
+<rect class="pad" x="0.050" y="1.202" width="0.08" height="0.08"><title>vss_io (ground, west)</title></rect>
+<rect class="pad" x="0.253" y="0.050" width="0.08" height="0.08"><title>vdd_aon (power, north)</title></rect>
+<rect class="pad" x="1.270" y="1.067" width="0.08" height="0.08"><title>vss_aon (ground, east)</title></rect>
+<rect class="pad" x="0.253" y="1.270" width="0.08" height="0.08"><title>clk (clock, south)</title></rect>
+<rect class="pad" x="0.050" y="1.067" width="0.08" height="0.08"><title>rtc_clk (clock, west)</title></rect>
+<rect class="pad" x="0.389" y="0.050" width="0.08" height="0.08"><title>rst_n (reset, north)</title></rect>
+<rect class="pad" x="1.270" y="0.931" width="0.08" height="0.08"><title>uart_tx (signal, east)</title></rect>
+<rect class="pad" x="0.389" y="1.270" width="0.08" height="0.08"><title>uart_rx (signal, south)</title></rect>
+<rect class="pad" x="0.050" y="0.931" width="0.08" height="0.08"><title>spi_sck (signal, west)</title></rect>
+<rect class="pad" x="0.524" y="0.050" width="0.08" height="0.08"><title>spi_mosi (signal, north)</title></rect>
+<rect class="pad" x="1.270" y="0.796" width="0.08" height="0.08"><title>spi_miso (signal, east)</title></rect>
+<rect class="pad" x="0.524" y="1.270" width="0.08" height="0.08"><title>spi_cs_n (signal, south)</title></rect>
+<rect class="pad" x="0.050" y="0.796" width="0.08" height="0.08"><title>i2c_scl (signal, west)</title></rect>
+<rect class="pad" x="0.660" y="0.050" width="0.08" height="0.08"><title>i2c_sda (signal, north)</title></rect>
+<rect class="pad" x="1.270" y="0.660" width="0.08" height="0.08"><title>gpio_0 (signal, east)</title></rect>
+<rect class="pad" x="0.660" y="1.270" width="0.08" height="0.08"><title>gpio_1 (signal, south)</title></rect>
+<rect class="pad" x="0.050" y="0.660" width="0.08" height="0.08"><title>gpio_2 (signal, west)</title></rect>
+<rect class="pad" x="0.796" y="0.050" width="0.08" height="0.08"><title>gpio_3 (signal, north)</title></rect>
+<rect class="pad" x="1.270" y="0.524" width="0.08" height="0.08"><title>gpio_4 (signal, east)</title></rect>
+<rect class="pad" x="0.796" y="1.270" width="0.08" height="0.08"><title>gpio_5 (signal, south)</title></rect>
+<rect class="pad" x="0.050" y="0.524" width="0.08" height="0.08"><title>gpio_6 (signal, west)</title></rect>
+<rect class="pad" x="0.931" y="0.050" width="0.08" height="0.08"><title>gpio_7 (signal, north)</title></rect>
+<rect class="pad" x="1.270" y="0.389" width="0.08" height="0.08"><title>jtag_tck (signal, east)</title></rect>
+<rect class="pad" x="0.931" y="1.270" width="0.08" height="0.08"><title>jtag_tms (signal, south)</title></rect>
+<rect class="pad" x="0.050" y="0.389" width="0.08" height="0.08"><title>jtag_tdi (signal, west)</title></rect>
+<rect class="pad" x="1.067" y="0.050" width="0.08" height="0.08"><title>jtag_tdo (signal, north)</title></rect>
+<rect class="pad" x="1.270" y="0.253" width="0.08" height="0.08"><title>jtag_trst_n (signal, east)</title></rect>
+<rect class="pad" x="1.067" y="1.270" width="0.08" height="0.08"><title>link_tx_p (analog, south)</title></rect>
+<rect class="pad" x="0.050" y="0.253" width="0.08" height="0.08"><title>link_tx_n (analog, west)</title></rect>
+<rect class="pad" x="1.202" y="0.050" width="0.08" height="0.08"><title>link_rx_p (analog, north)</title></rect>
+<rect class="pad" x="1.270" y="0.118" width="0.08" height="0.08"><title>link_rx_n (analog, east)</title></rect>
+</g>
+<text class="legend" font-size="0.028" x="1.52" y="0.36000000000000004">DOMAINS</text>
+<rect x="1.52" y="0.392" width="0.04" height="0.04" fill="#3d5a80"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.410">compute</text>
+<rect x="1.52" y="0.437" width="0.04" height="0.04" fill="#2f5d3a"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.455">memory</text>
+<rect x="1.52" y="0.482" width="0.04" height="0.04" fill="#8f3d5a"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.500">security</text>
+<rect x="1.52" y="0.527" width="0.04" height="0.04" fill="#a8451c"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.545">io</text>
+<rect x="1.52" y="0.572" width="0.04" height="0.04" fill="#6b6560"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.590">infra</text>
+<text class="legend" font-size="0.028" x="1.52" y="0.6550000000000001">WIRES</text>
+<line x1="1.52" y1="0.7050000000000002" x2="1.570" y2="0.7050000000000002" stroke="#3d5a80" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.705">axi4-lite</text>
+<line x1="1.52" y1="0.7450000000000002" x2="1.570" y2="0.7450000000000002" stroke="#a8451c" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.745">irq</text>
+<line x1="1.52" y1="0.7850000000000003" x2="1.570" y2="0.7850000000000003" stroke="#2f5d3a" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.785">clock</text>
+<line x1="1.52" y1="0.8250000000000003" x2="1.570" y2="0.8250000000000003" stroke="#6b6560" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.825">reset</text>
+<line x1="1.52" y1="0.8650000000000003" x2="1.570" y2="0.8650000000000003" stroke="#8f6fbf" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.865">native</text>
+<line x1="1.52" y1="0.9050000000000004" x2="1.570" y2="0.9050000000000004" stroke="#d4844a" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.905">serial</text>
+<line x1="1.52" y1="0.9450000000000004" x2="1.570" y2="0.9450000000000004" stroke="#d4844a" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.945">gpio</text>
+<line x1="1.52" y1="0.9850000000000004" x2="1.570" y2="0.9850000000000004" stroke="#6b6560" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="0.985">jtag</text>
+<line x1="1.52" y1="1.0250000000000004" x2="1.570" y2="1.0250000000000004" stroke="#8f3d5a" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="1.025">analog</text>
+<line x1="1.52" y1="1.0650000000000004" x2="1.570" y2="1.0650000000000004" stroke="#3d5a80" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="1.065">apb</text>
+<line x1="1.52" y1="1.1050000000000004" x2="1.570" y2="1.1050000000000004" stroke="#d4b24a" stroke-width="0.008"/>
+<text class="legend-small" font-size="0.022" x="1.580" y="1.105">power</text>
+<text class="legend" font-size="0.028" x="1.52" y="1.1650000000000005">READINESS</text>
+<text class="legend-small" font-size="0.022" x="1.52" y="1.210">· 16 memory-mapped regions</text>
+<text class="legend-small" font-size="0.022" x="1.52" y="1.245">· 34 pads</text>
+<text class="legend-small" font-size="0.022" x="1.52" y="1.280">· 39.7% core utilisation</text>
+<text class="legend-small" font-size="0.022" x="1.52" y="1.315">· 6553.6 GOPS peak</text>
+<text class="legend-small" font-size="0.022" x="1.52" y="1.350">· 1379.4 mW est.</text>
+<text class="legend-small" font-size="0.022" x="1.52" y="1.385">· floorplan, not P&amp;R</text>
+<line class="scale" x1="0.06" y1="1.7099999999999997" x2="1.06" y2="1.7099999999999997"/>
+<line class="scale" x1="0.06" y1="1.6999999999999997" x2="0.06" y2="1.7199999999999998"/>
+<line class="scale" x1="1.06" y1="1.6999999999999997" x2="1.06" y2="1.7199999999999998"/>
+<text class="scale-label" font-size="0.022" x="0.06" y="1.6899999999999997">1 mm</text>
+<text class="scale-label" font-size="0.022" x="1.52" y="1.7099999999999997">Generated by PhotonIP · not a tape-out sign-off</text>
+</svg>

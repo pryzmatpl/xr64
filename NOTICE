@@ -1,0 +1,48 @@
+PRIZM XR64 — a low-power 64-bit XR compute subsystem
+Copyright 2026 PRIZM Piotr Slupski
+
+This product includes software developed at PRIZM
+(https://pryzm.at).
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use these files except in compliance with the License. You may obtain a copy
+of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+
+--------------------------------------------------------------------------
+AI-generated content
+--------------------------------------------------------------------------
+
+This design was produced by an AI-assisted engineering flow. The AI wrote
+the generators that emitted the RTL, the flow scripts and the reports; a
+human operator set the scope, reviewed the evidence and made the release
+decision.
+
+That is stated here because it is a material fact about the artefact, not a
+disclaimer. It does not weaken the engineering standard applied to it: every
+claim in the README maps to a deterministic report produced by a
+deterministic checker, and a gate that reports `not_run` is reported as
+`not_run`, never as a pass. The design is subject to exactly the same gates
+as human-authored work.
+
+Contributors must review AI-generated content like any other contribution.
+The project does not warrant that model output is free of third-party
+rights; see THIRD-PARTY-LICENSES.md for the inventory that was checked.
+
+--------------------------------------------------------------------------
+Components under their own licences
+--------------------------------------------------------------------------
+
+The design in this repository is Apache-2.0 throughout, with one exception
+that is declared rather than assumed: see `rtl/harden/rv64_core.sv` and
+`rtl/harden/rv64_m_unit.sv`, which carry their own provenance headers, and
+THIRD-PARTY-LICENSES.md for the full inventory.
+
+The IHP-Open-PDK (SG13G2) is **not** redistributed here. It is downloaded
+and indexed by commit. See `docs/TAPEOUT.md`.

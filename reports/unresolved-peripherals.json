@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "photonip.unresolved-peripherals/v1",
+  "designId": "photonip.xr64.lp",
+  "count": 3,
+  "blocks": [
+    {
+      "blockId": "camera",
+      "expected": "photonip_axi_regfile",
+      "reason": "no generator serves the block \"camera\": the group-A, group-B, APB-cluster and AXI-master tables have no entry for it, so the module \"photonip_axi_regfile\" the spec expects does not exist"
+    },
+    {
+      "blockId": "imu",
+      "expected": "photonip_axi_regfile",
+      "reason": "no generator serves the block \"imu\": the group-A, group-B, APB-cluster and AXI-master tables have no entry for it, so the module \"photonip_axi_regfile\" the spec expects does not exist"
+    },
+    {
+      "blockId": "display",
+      "expected": "photonip_axi_regfile",
+      "reason": "no generator serves the block \"display\": the group-A, group-B, APB-cluster and AXI-master tables have no entry for it, so the module \"photonip_axi_regfile\" the spec expects does not exist"
+    }
+  ]
+}

@@ -1,0 +1,734 @@
+{
+  "schemaVersion": "photonip.hardening-plan/v1",
+  "designId": "photonip.xr64.lp",
+  "designTitle": "PRIZM XR64 — low-power 64-bit XR compute subsystem",
+  "topModule": "photonip_xr64_lp",
+  "flatTopModule": "photonip_xr64_lp_flat",
+  "clockMHz": 800,
+  "pdk": {
+    "yosys": "0.46+e97731b9dda91fa5fa53ed87df7c34163ba59a41",
+    "openroad": "87af90f72f3f9be1fdfa1d886f0dd8d8b8f34694",
+    "klayout": "0.29.10",
+    "runs": {
+      "yosys": "container",
+      "openroad": "container",
+      "klayout": "container"
+    },
+    "container": "ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23",
+    "containerDigest": "sha256:0f09f8ac9da2c6a31595c8eb07de27844a2efd8a172ee28fe9b52ae2b86c9035",
+    "pdk": "ihp-sg13g2",
+    "pdkRef": "ihp-sg13g2",
+    "flow": {
+      "refRoot": "ihp-sg13g2",
+      "stdcellDir": "sg13g2_stdcell",
+      "sramDir": "sg13g2_sram",
+      "ioDir": "sg13g2_io",
+      "techLef": "sg13g2_tech.lef",
+      "stdcellLef": "sg13g2_stdcell.lef",
+      "sramLef": "RM_IHPSG13_1P_8192x32_c4.lef",
+      "ioLef": "sg13g2_io.lef",
+      "stdcellGds": "sg13g2_stdcell.gds",
+      "sramGds": "RM_IHPSG13_1P_8192x32_c4.gds",
+      "sramMacro": "RM_IHPSG13_1P_8192x32_c4",
+      "stdcellLib": "sg13g2_stdcell_typ_1p20V_25C.lib",
+      "sramLib": "RM_IHPSG13_1P_8192x32_c4_typ_1p20V_25C.lib",
+      "pdkCommit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+      "cells": {
+        "tieHi": "sg13g2_tiehi",
+        "tieHiPort": "L_HI",
+        "tieLo": "sg13g2_tielo",
+        "tieLoPort": "L_LO",
+        "clockBuffers": [
+          "sg13g2_buf_1",
+          "sg13g2_buf_2",
+          "sg13g2_buf_4",
+          "sg13g2_buf_8"
+        ],
+        "clockRootBuffer": "sg13g2_buf_16",
+        "fillers": [
+          "sg13g2_fill_1",
+          "sg13g2_fill_2",
+          "sg13g2_fill_4",
+          "sg13g2_fill_8"
+        ],
+        "site": "CoreSite"
+      },
+      "tracks": [
+        {
+          "layer": "Metal1",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal2",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal3",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal4",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal5",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "TopMetal1",
+          "xPitch": 3.28,
+          "yPitch": 3.28,
+          "xOffset": 1.64,
+          "yOffset": 1.64
+        },
+        {
+          "layer": "TopMetal2",
+          "xPitch": 4,
+          "yPitch": 4,
+          "xOffset": 2,
+          "yOffset": 2
+        }
+      ],
+      "wireRcLayer": "Metal3",
+      "rcxRulesDir": "libs.tech/librelane/openrcx",
+      "rcxRules": "IHP_rcx_patterns.rules",
+      "container": "ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23",
+      "containerDigest": "sha256:0f09f8ac9da2c6a31595c8eb07de27844a2efd8a172ee28fe9b52ae2b86c9035",
+      "toolVersions": {
+        "yosys": "0.46+e97731b9dda91fa5fa53ed87df7c34163ba59a41",
+        "openroad": "87af90f72f3f9be1fdfa1d886f0dd8d8b8f34694",
+        "klayout": "0.29.10"
+      },
+      "toolRuns": {
+        "yosys": "container",
+        "openroad": "container",
+        "klayout": "container"
+      },
+      "sramMacroWidthMm": 1.52016,
+      "sramMacroHeightMm": 0.6183
+    },
+    "bindingNote": "the 3 nm-class LP target has no public rule deck; the reference floorplan and hardening flow run on the IHP SG13G2 deck, and every technology-scoped claim remains scoped to that deck",
+    "pdkCommit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+    "stdcellLib": "sg13g2_stdcell_typ_1p20V_25C.lib",
+    "sramLib": "RM_IHPSG13_1P_8192x32_c4_typ_1p20V_25C.lib",
+    "measuredIn": "ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23@sha256:0f09f8ac9da2c6a31595c8eb07de27844a2efd8a172ee28fe9b52ae2b86c9035"
+  },
+  "die": {
+    "widthMm": 4.01,
+    "heightMm": 7.05
+  },
+  "core": {
+    "x": 0.26,
+    "y": 0.26,
+    "widthMm": 3.49,
+    "heightMm": 6.53
+  },
+  "macros": [
+    {
+      "instance": "u_sram.u_bank0",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 0.18,
+      "yMm": 0.18018,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_sram.u_bank1",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 0.86832,
+      "yMm": 0.18018,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_sram.u_bank2",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 1.55664,
+      "yMm": 0.18018,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_sram.u_bank3",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 2.24496,
+      "yMm": 0.18018,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_sram.u_bank4",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 0.18,
+      "yMm": 1.82028,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_sram.u_bank5",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 0.86832,
+      "yMm": 1.82028,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_sram.u_bank6",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 1.55664,
+      "yMm": 1.82028,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_sram.u_bank7",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 2.24496,
+      "yMm": 1.82028,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_npu_tile_sram.u_sram",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 3.08352,
+      "yMm": 0.18018,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_npu_tile_sram.u_sram1",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 3.08352,
+      "yMm": 1.82028,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_npu_tile_sram.u_sram2",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 3.08352,
+      "yMm": 3.46038,
+      "orientation": "R90"
+    },
+    {
+      "instance": "u_npu_tile_sram.u_sram3",
+      "macro": "RM_IHPSG13_1P_8192x32_c4",
+      "xMm": 3.08352,
+      "yMm": 5.10048,
+      "orientation": "R90"
+    }
+  ],
+  "pins": [
+    {
+      "name": "clk",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 0.36,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 0.09996
+    },
+    {
+      "name": "rst_n",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 0.973,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 0.71316
+    },
+    {
+      "name": "rtc_clk",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 1.586,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 1.32594
+    },
+    {
+      "name": "uart_rx",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 2.199,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 1.93914
+    },
+    {
+      "name": "spi_miso",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 2.812,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 2.55192
+    },
+    {
+      "name": "jtag_tck",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 3.425,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 3.16512
+    },
+    {
+      "name": "jtag_tms",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 4.038,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 3.7779
+    },
+    {
+      "name": "jtag_tdi",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 4.651,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 4.3911
+    },
+    {
+      "name": "jtag_trst_n",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 5.264,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 5.00388
+    },
+    {
+      "name": "link_rx_p",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 5.877,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 5.61708
+    },
+    {
+      "name": "link_rx_n",
+      "direction": "INPUT",
+      "layer": "Metal3",
+      "xMm": 0.26,
+      "yMm": 6.49,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "left",
+      "offsetMm": 6.22986
+    },
+    {
+      "name": "uart_tx",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 0.62,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 0.35994
+    },
+    {
+      "name": "spi_sck",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 0.879,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 0.61908
+    },
+    {
+      "name": "spi_mosi",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 1.139,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 0.87906
+    },
+    {
+      "name": "spi_cs_n",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 1.398,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 1.1382
+    },
+    {
+      "name": "i2c_scl",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 1.658,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 1.39818
+    },
+    {
+      "name": "jtag_tdo",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 1.917,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 1.6569
+    },
+    {
+      "name": "link_tx_p",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 2.177,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 1.91688
+    },
+    {
+      "name": "link_tx_n",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 2.437,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 2.17686
+    },
+    {
+      "name": "status[0]",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 2.696,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 2.436
+    },
+    {
+      "name": "status[1]",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 2.956,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 2.69598
+    },
+    {
+      "name": "status[2]",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 3.215,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 2.95512
+    },
+    {
+      "name": "status[3]",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 3.475,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 3.2151
+    },
+    {
+      "name": "status[4]",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 3.735,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 3.47508
+    },
+    {
+      "name": "status[5]",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 3.994,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 3.7338
+    },
+    {
+      "name": "status[6]",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 4.254,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 3.9942
+    },
+    {
+      "name": "status[7]",
+      "direction": "OUTPUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 4.513,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 4.25292
+    },
+    {
+      "name": "i2c_sda",
+      "direction": "INOUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 4.773,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 4.5129
+    },
+    {
+      "name": "gpio[0]",
+      "direction": "INOUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 5.032,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 4.77204
+    },
+    {
+      "name": "gpio[1]",
+      "direction": "INOUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 5.292,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 5.03202
+    },
+    {
+      "name": "gpio[2]",
+      "direction": "INOUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 5.552,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 5.292
+    },
+    {
+      "name": "gpio[3]",
+      "direction": "INOUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 5.811,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 5.55114
+    },
+    {
+      "name": "gpio[4]",
+      "direction": "INOUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 6.071,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 5.81112
+    },
+    {
+      "name": "gpio[5]",
+      "direction": "INOUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 6.33,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 6.06984
+    },
+    {
+      "name": "gpio[6]",
+      "direction": "INOUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 6.59,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 6.32982
+    },
+    {
+      "name": "gpio[7]",
+      "direction": "INOUT",
+      "layer": "Metal3",
+      "xMm": 3.75,
+      "yMm": 6.85,
+      "widthMm": 0.72,
+      "heightMm": 0.2,
+      "side": "right",
+      "offsetMm": 6.5898
+    }
+  ],
+  "memory": {
+    "systemSramKiB": 256,
+    "systemSramBuiltKiB": 256,
+    "npuSramKiB": 128,
+    "npuSramBuiltKiB": 128,
+    "romKiB": 64,
+    "systemBanks": 8,
+    "npuBanks": 4,
+    "bootRomBytes": 1024
+  },
+  "commands": [
+    "bash harden/run.sh synth",
+    "bash harden/run.sh place",
+    "bash harden/run.sh route",
+    "bash harden/run.sh detail",
+    "bash harden/run.sh finish",
+    "bash harden/run.sh signoff",
+    "bash harden/run.sh assemble"
+  ],
+  "artifacts": [
+    "harden/constraints/top.sdc",
+    "harden/netlist/top_netlist.v",
+    "harden/pnr/top_placed.def",
+    "harden/pnr/top_routed.def",
+    "harden/pnr/top.route.guide",
+    "harden/pnr/top_detail.def",
+    "harden/pnr/top_final.def",
+    "harden/pnr/top_signoff.def",
+    "harden/reports/top_drc.rpt",
+    "harden/reports/top_timing.rpt",
+    "harden/reports/top.spef",
+    "harden/reports/signoff_wns.rpt",
+    "harden/reports/signoff_timing.rpt",
+    "harden/reports/signoff_power.rpt",
+    "harden/gpu-optimization.json",
+    "harden/placement-overrides.tcl",
+    "harden/macro-overrides.tcl",
+    "harden/gds/top_placed.gds",
+    "harden/gds/top_routed.gds",
+    "harden/reports/hardening-report.json",
+    "docs/screenshots/pnr-device.png",
+    "docs/screenshots/pnr-routes.png"
+  ],
+  "notes": [
+    "Flat-port top: Yosys cannot elaborate the interface-based reference top.",
+    "The CPU is PicoRV32 (ISC) configured as RV32IMC with AXI4-Lite.",
+    "The boot ROM is 1 KiB. The remaining ROM aperture is a firmware boundary, not a second macro.",
+    "Peripheral blocks are AXI register-file models in this reference; production UART/SPI/I2C/link IP is a separate choice.",
+    "A completed flow proves local P&R reproducibility. The signoff stage extracts parasitics and reports STA/power, but PDK DRC/LVS, package qualification and tape-out signoff remain separate."
+  ],
+  "partition": {
+    "gridRows": 4,
+    "gridColumns": 3,
+    "partitionWidthMm": 1.163333,
+    "partitionHeightMm": 1.6325,
+    "maxPartitionEdgeMm": 3,
+    "partitionIds": [
+      "p0_0",
+      "p0_1",
+      "p0_2",
+      "p1_0",
+      "p1_1",
+      "p1_2",
+      "p2_0",
+      "p2_1",
+      "p2_2",
+      "p3_0",
+      "p3_1",
+      "p3_2"
+    ],
+    "boundaryNets": [],
+    "boundaryCrossings": 0,
+    "concurrency": 4,
+    "concurrencyDecision": "concurrency 4 of 12 partition(s) — the partitions run 4 at a time, so the peak memory is the sum of 4 partitions",
+    "budget": {
+      "partitions": 12,
+      "gridRows": 4,
+      "gridColumns": 3,
+      "partitionWidthMm": 1.163333,
+      "partitionHeightMm": 1.6325,
+      "perPartition": {
+        "dieAreaMm2": 1.8991411225,
+        "cellCount": 32827,
+        "netCount": 41034,
+        "estimatedSeconds": 7942,
+        "estimatedMemoryMb": 5045,
+        "estimatedPeakStageSeconds": 6105,
+        "availableMemoryMb": 36014,
+        "availableCores": 24,
+        "fits": true,
+        "basis": "calibrated",
+        "scaling": "area ×1.3 (quadratic in the routing term), cells ×0.7, nets ×0.7, from a 1.44 mm² / 50163-cell calibration"
+      },
+      "boundary": {
+        "dieAreaMm2": 2.3529997000000002,
+        "cellCount": 1,
+        "netCount": 1,
+        "estimatedSeconds": 9972,
+        "estimatedMemoryMb": 6311,
+        "estimatedPeakStageSeconds": 9372,
+        "availableMemoryMb": 36014,
+        "availableCores": 24,
+        "fits": true,
+        "basis": "calibrated",
+        "scaling": "area ×1.6 (quadratic in the routing term), cells ×0.0, nets ×0.0, from a 1.44 mm² / 50163-cell calibration"
+      },
+      "boundarySeconds": 60,
+      "boundaryMemoryMb": 256,
+      "boundaryCrossings": 0,
+      "concurrency": 4,
+      "totalSeconds": 23886,
+      "peakMemoryMb": 20180,
+      "availableMemoryMb": 36014,
+      "availableCores": 24,
+      "threadsPerPartition": 1,
+      "fits": true,
+      "concurrencyDecision": "concurrency 4 of 12 partition(s): memory allows 7 (36014 MB / 5045 MB per partition), cores allow 24 (24 cores / 1 thread(s) per partition); peak memory 20180 MB"
+    }
+  }
+}
