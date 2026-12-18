@@ -1,0 +1,71 @@
+name: Bug or finding
+description: Report a defect, or a claim in the documentation that the evidence does not support
+labels: ["needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. A precise report is worth more than a
+        detailed one, and a **reproduction** is worth more than both.
+
+        If you are reporting that a claim in the README or the docs is not
+        supported by the evidence, that is a first-class bug here — please
+        open it as such.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: where
+    attributes:
+      label: Where
+      description: The file, the line, the stage, the command.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: |
+        The exact commands, and what you saw. If it depends on the PDK or
+        the container, say which commit and which image digest.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: |
+        The output that shows it. If a foundry deck reports violations, the
+        RDB or the report is the evidence — please attach it or quote the
+        rule names.
+      render: shell
+
+  - type: dropdown
+    id: tier
+    attributes:
+      label: What tier is this
+      options:
+        - A measured result is wrong (a report disagrees with reality)
+        - A modelled number is wrong (the basis or the arithmetic)
+        - A claim is unsupported (no artefact backs it)
+        - The flow fails or refuses
+        - The documentation is wrong or misleading
+        - Something else
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Host, container image, PDK commit, tool versions.
+      placeholder: "ubuntu 24.04, ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23, pdk 5e6d592e, yosys 0.46"
