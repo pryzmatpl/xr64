@@ -29,6 +29,8 @@ jobs:
             spec/device.json spec/wiring.json spec/floorplan.json \
             gds/photonip_xr64_lp.gds gds/photonip_xr64_lp.lef \
             gds/top_filled.gds.gz gds/filled-die.gds.gz.manifest.json \
+            gds/top_routed.gds.gz gds/routed-die.gds.gz.manifest.json \
+            scripts/verify-routed-die.sh \
             reports/foundry-drc.lyrdb reports/foundry-antenna.lyrdb \
             reports/density.json reports/bench-report.json reports/rtl-sim-report.json \
             reports/unresolved-peripherals.json \
@@ -40,6 +42,43 @@ jobs:
           done
           [ "$missing" -eq 0 ] || { echo "the release is incomplete"; exit 1; }
           echo "all required artefacts are present"
+
+      - name: The routed die is the die the manifest names
+        # The routed die is the artefact docs/DIE.md describes, so its two
+        # digests are checked HERE, in CI, on every push: the asset's own
+        # sha256 and the sha256 of its DECOMPRESSED bytes. A drift in either
+        # is a drift in the die the document talks about.
+        #
+        # The decompressed digest is checked against the manifest's
+        # sourceSha256 -- the 347,747,722 B original -- so a reader can
+        # prove that gunzip(asset) IS the die.
+        run: |
+          set -euo pipefail
+          ASSET=gds/top_routed.gds.gz
+          MANIFEST=gds/routed-die.gds.gz.manifest.json
+          python3 - "$ASSET" "$MANIFEST" <<'PY'
+          import gzip, hashlib, json, os, sys
+          asset, manifest_path = sys.argv[1], sys.argv[2]
+          manifest = json.load(open(manifest_path))
+          max_bytes = 100 * 1024 * 1024
+          size = os.path.getsize(asset)
+          if size >= max_bytes:
+              sys.exit(f"refused(oversized): {size} bytes >= {max_bytes}")
+          digest = hashlib.sha256(open(asset, "rb").read()).hexdigest()
+          if digest != manifest["assetSha256"]:
+              sys.exit(f"refused(digest_mismatch): {digest} != {manifest['assetSha256']}")
+          source = hashlib.sha256()
+          with gzip.open(asset, "rb") as handle:
+              for chunk in iter(lambda: handle.read(1 << 20), b""):
+                  source.update(chunk)
+          if source.hexdigest() != manifest["sourceSha256"]:
+              sys.exit(
+                  "refused(digest_mismatch): the decompressed digest "
+                  f"{source.hexdigest()} != {manifest['sourceSha256']}"
+              )
+          print("routed die:", size, "bytes, asset sha256", digest)
+          print("decompressed sha256", source.hexdigest(), "matches the manifest")
+          PY
 
       - name: The layout is on the manufacturing grid
         # IHP SG13G2's off-grid rule (3_1_offgrid.drc) requires every drawn

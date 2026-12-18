@@ -5,10 +5,12 @@
 **Top cell** `photonip_xr64_lp_hardened_routed`
 
 > This document describes the **die that was actually built** — the routed
-> GDSII shipped as the release asset **`top_routed.gds.gz`** (347,747,722 B
-> uncompressed, sha256 `d92051af…`) — and every number in it is read out of an
-> artefact in this repository. Where a check did not run, it says
-> **`not_run`**; where a check failed, it says **`fail`** and names the file.
+> GDSII shipped as **`gds/top_routed.gds.gz`** (48,379,047 B, sha256
+> `6e774ccf…`) and as the release asset of the same name — and every number in
+> it is read out of an artefact in this repository. The gzipped die in the tree
+> decompresses to the 347,747,722 B original, sha256 `d92051af…`; prove both
+> digests yourself with `scripts/verify-routed-die.sh`. Where a check did
+> not run, it says **`not_run`**; where a check failed, it says **`fail`** and names the file.
 > Nothing here is estimated.
 
 ---
@@ -24,7 +26,8 @@ detailed route, power grid, stream-out.
 The routed die is the result of that flow. It ships as the release asset
 `top_routed.gds.gz` — GitHub rejects a file over 100 MiB in the repository
 tree, and the die is 347,747,722 B — and its digest record is
-`reports/routed-die-asset.manifest.json`. It is **placed and routed**:
+`reports/routed-die-asset.manifest.json` (the same record, byte for byte, as
+`gds/routed-die.gds.gz.manifest.json`). It is **placed and routed**:
 903,269 routed segments across six metal layers, 836,727 vias, 93,036 nets,
 1,179,369 placed instances.
 
@@ -82,8 +85,7 @@ the PDK files are downloaded and indexed, never redistributed here.
 
 ## 3. The pictures
 
-Every picture is rendered from the bytes in the release asset
-`top_routed.gds.gz` and the
+Every picture is rendered from the bytes in `gds/top_routed.gds.gz` and the
 placement in the run's DEF — nothing is a mock-up. The captions are **derived
 from the counts read out of the rendered file**, so they cannot carry another
 device's numbers.
@@ -153,7 +155,7 @@ polygons) — **not** the routed die. The deck logs under
 therefore statements about the floorplan, not about the routed die, and
 they are listed above as fails on the floorplan they actually measured.
 
-**The decks must be re-run against the routed die (`top_routed.gds.gz`) before any of those
+**The decks must be re-run against the routed die (`gds/top_routed.gds.gz`) before any of those
 numbers is quoted as a property of the routed die.** That re-run is the first
 item of the remaining work, and this document does not pretend otherwise.
 
