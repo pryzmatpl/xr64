@@ -4,10 +4,10 @@
     "height": 7471.0,
     "width": 4554.0
   },
-  "drawableInstances": 1179085,
-  "macros": 41,
+  "drawableInstances": 1179369,
+  "macros": 55,
   "nets": 93036,
-  "placedInstances": 1179085,
+  "placedInstances": 1179369,
   "routedSegments": 903269,
   "segmentsByLayer": {
     "Metal1": 61327,

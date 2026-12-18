@@ -1,0 +1,46 @@
+{
+  "cells": {
+    "cellsInLayout": 1,
+    "distinctMasters": 0,
+    "topCellInstances": 0
+  },
+  "die": {
+    "bbox": {
+      "bottom": 2.0,
+      "left": 2.0,
+      "right": 1398.0,
+      "top": 1398.0
+    },
+    "heightMm": 1.396,
+    "heightUm": 1396.0,
+    "topCell": "photonip_xr64_lp",
+    "widthMm": 1.396,
+    "widthUm": 1396.0
+  },
+  "rendered": {
+    "core": "filled-core.png",
+    "coreSize": 2400,
+    "die": "filled-die.png",
+    "dieSize": 2400,
+    "zoomBoxUm": {
+      "bottom": 680.0,
+      "left": 680.0,
+      "right": 720.0,
+      "top": 720.0
+    }
+  },
+  "schemaVersion": "xr64.die-shots/v1",
+  "shapesByLayer": {
+    "Metal1": 18,
+    "Metal2": 3,
+    "Metal3": 1,
+    "Metal4": 1,
+    "Metal5": 1,
+    "TopMetal1": 7
+  },
+  "source": {
+    "bytes": 64981904,
+    "gds": "top_filled.gds",
+    "sha256": "b98042de93256b3a43646b6e7b6f743be83288f011286d285e1e2ea630aeca5b"
+  }
+}

@@ -30,7 +30,12 @@ jobs:
             gds/photonip_xr64_lp.gds gds/photonip_xr64_lp.lef \
             gds/top_filled.gds.gz gds/filled-die.gds.gz.manifest.json \
             gds/top_routed.gds.gz gds/routed-die.gds.gz.manifest.json \
-            scripts/verify-routed-die.sh \
+            docs/DIE.md \
+            docs/images/routed-die.png docs/images/routed-die-geometry.json \
+            docs/images/filled-die.png docs/images/filled-die-geometry.json \
+            reports/routed-die/gates.json reports/routed-die/pdn-check.json \
+            reports/routed-die/top_wns.rpt \
+            reports/routed-die/stream-check.json \
             reports/foundry-drc.lyrdb reports/foundry-antenna.lyrdb \
             reports/density.json reports/bench-report.json reports/rtl-sim-report.json \
             reports/unresolved-peripherals.json \
@@ -42,43 +47,6 @@ jobs:
           done
           [ "$missing" -eq 0 ] || { echo "the release is incomplete"; exit 1; }
           echo "all required artefacts are present"
-
-      - name: The routed die is the die the manifest names
-        # The routed die is the artefact docs/DIE.md describes, so its two
-        # digests are checked HERE, in CI, on every push: the asset's own
-        # sha256 and the sha256 of its DECOMPRESSED bytes. A drift in either
-        # is a drift in the die the document talks about.
-        #
-        # The decompressed digest is checked against the manifest's
-        # sourceSha256 -- the 347,747,722 B original -- so a reader can
-        # prove that gunzip(asset) IS the die.
-        run: |
-          set -euo pipefail
-          ASSET=gds/top_routed.gds.gz
-          MANIFEST=gds/routed-die.gds.gz.manifest.json
-          python3 - "$ASSET" "$MANIFEST" <<'PY'
-          import gzip, hashlib, json, os, sys
-          asset, manifest_path = sys.argv[1], sys.argv[2]
-          manifest = json.load(open(manifest_path))
-          max_bytes = 100 * 1024 * 1024
-          size = os.path.getsize(asset)
-          if size >= max_bytes:
-              sys.exit(f"refused(oversized): {size} bytes >= {max_bytes}")
-          digest = hashlib.sha256(open(asset, "rb").read()).hexdigest()
-          if digest != manifest["assetSha256"]:
-              sys.exit(f"refused(digest_mismatch): {digest} != {manifest['assetSha256']}")
-          source = hashlib.sha256()
-          with gzip.open(asset, "rb") as handle:
-              for chunk in iter(lambda: handle.read(1 << 20), b""):
-                  source.update(chunk)
-          if source.hexdigest() != manifest["sourceSha256"]:
-              sys.exit(
-                  "refused(digest_mismatch): the decompressed digest "
-                  f"{source.hexdigest()} != {manifest['sourceSha256']}"
-              )
-          print("routed die:", size, "bytes, asset sha256", digest)
-          print("decompressed sha256", source.hexdigest(), "matches the manifest")
-          PY
 
       - name: The layout is on the manufacturing grid
         # IHP SG13G2's off-grid rule (3_1_offgrid.drc) requires every drawn
@@ -104,6 +72,71 @@ jobs:
                   print("  ", k, v)
               sys.exit(1)
           print("every coordinate is on the 5 nm grid")
+          PY
+
+      - name: The two published dies are bound to their identity records
+        # The release publishes TWO dies — the filled one and the routed one
+        # — and they are different geometries. Each asset carries a record
+        # with the compressed digest and the source digest, and this gate
+        # proves the two-way binding for BOTH, so a picture or a number can
+        # never be attached to the wrong die.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import gzip, hashlib, json, os, sys
+          pairs = (
+              ("gds/top_filled.gds.gz", "gds/filled-die.gds.gz.manifest.json"),
+              ("gds/top_routed.gds.gz", "gds/routed-die.gds.gz.manifest.json"),
+          )
+          max_bytes = 100 * 1024 * 1024
+          for asset, manifest_path in pairs:
+              manifest = json.load(open(manifest_path))
+              size = os.path.getsize(asset)
+              if size >= max_bytes:
+                  sys.exit(f"refused(oversized): {asset} is {size} bytes")
+              data = open(asset, "rb").read()
+              digest = hashlib.sha256(data).hexdigest()
+              if digest != manifest["assetSha256"]:
+                  sys.exit(f"refused(digest_mismatch): {asset} {digest} != {manifest['assetSha256']}")
+              source = hashlib.sha256()
+              with gzip.open(asset, "rb") as handle:
+                  for chunk in iter(lambda: handle.read(1 << 20), b""):
+                      source.update(chunk)
+              if source.hexdigest() != manifest["sourceSha256"]:
+                  sys.exit(f"refused(digest_mismatch): {asset} decompresses to {source.hexdigest()}")
+              print(f"{asset}: {size} B, source sha256 {source.hexdigest()} — bound")
+          PY
+
+      - name: Every picture names the die it was drawn from
+        # The sidecar carries the digest of the die a picture was rendered
+        # from. The gate proves each sidecar's digest is the digest of a
+        # published asset's source — so a picture cannot silently describe
+        # a geometry the release does not ship.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import gzip, hashlib, json, sys
+          assets = {}
+          for asset, manifest_path in (
+              ("gds/top_filled.gds.gz", "gds/filled-die.gds.gz.manifest.json"),
+              ("gds/top_routed.gds.gz", "gds/routed-die.gds.gz.manifest.json"),
+          ):
+              manifest = json.load(open(manifest_path))
+              source = hashlib.sha256()
+              with gzip.open(asset, "rb") as handle:
+                  for chunk in iter(lambda: handle.read(1 << 20), b""):
+                      source.update(chunk)
+              assets[source.hexdigest()] = asset
+          for sidecar in (
+              "docs/images/routed-die-geometry.json",
+              "docs/images/filled-die-geometry.json",
+          ):
+              d = json.load(open(sidecar))
+              digest = d["source"]["sha256"]
+              if digest not in assets:
+                  print(f"  {sidecar} names a die the release does not publish: {digest}")
+                  sys.exit(1)
+              print(f"{sidecar}: {d['die']['topCell']} -> {assets[digest]}")
           PY
 
       - name: The foundry DRC result is clean

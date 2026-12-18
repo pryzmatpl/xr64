@@ -53,6 +53,32 @@ MLSys 2023, arXiv:2211.08675). The `ar-assistant` scenario needs:
 
 All four numbers are in `spec/device.json` → `workloadEvaluation`.
 
+### The die, as built
+
+**Two layouts ship with this release, and they are not the same artefact.**
+[`docs/DIE.md`](docs/DIE.md) names both, and every picture carries the digest
+of the die it was drawn from.
+
+**The routed die** — `gds/top_routed.gds.gz` (39,850,771 B, gzip -1 -n of
+`top_routed.gds`, 246,452,914 B, sha256 `e32216b9…`), top cell
+`photonip_xr64_lp_hardened_routed`, **4554.621 × 7471.621 µm**, 232 cells,
+2,230,333 placed references:
+
+![the routed XR64 die as the metal stack](docs/images/routed-die.png)
+
+**The filled die** — `gds/top_filled.gds.gz` (11,499,796 B, source sha256
+`b98042de…`), top cell `photonip_xr64_lp`, 1396 × 1396 µm, the geometry the
+foundry DRC and antenna reports were measured on:
+
+![the filled XR64 die](docs/images/filled-die.png)
+
+**Neither die is a tape-out.** The routed die's own gate ledger **fails** —
+the power grid reports core `VDD`/`VSS` not connected, timing is
+WNS −9.6351 ns, antenna reports 735 net / 1003 pin violations — and that
+ledger ships with the release (`reports/routed-die/`). The DRC-clean verdict
+in §2 is a measurement of the **filled** die. §5.5 and `docs/DIE.md` say so
+plainly.
+
 **How the per-layer MAC counts were obtained:** they are **derived** from the
 benchmark's own MAESTRO layer files, not quoted — XRBench publishes no
 per-inference MAC figure. The derivation over-counts by the halo factor, so it
@@ -83,20 +109,25 @@ artefact does not earn.
 
 ### 2.1 Two caveats on the layout claims, stated here because they are the whole point
 
-**The DRC, antenna and density reports were measured on the filled, routed
-die** — `harden/gds/top_filled.gds` (65 MB) — which is the output of the
-hardening flow. That die is **published with this release**, as the
+**The DRC, antenna and density reports were measured on the filled die** —
+`harden/gds/top_filled.gds` (65 MB) — which is the output of the hardening
+flow's **fill** pass. That die is **published with this release**, as the
 `gzip -1 -n` derivative `gds/top_filled.gds.gz` (11,499,796 B) beside its
 identity record `gds/filled-die.gds.gz.manifest.json`, which carries both
 digests so a reader proves `gunzip(asset) → sha256 == sourceSha256`.
 What is in `gds/` beside it is the 9 KB **blueprint** floorplan: block
 footprints, pads, the power grid and the bus spines.
 
-So `reports/foundry-drc.lyrdb` 0 violations is a real measurement, and it is
-a measurement of the die that ships with the release. Read the report as
-"the hardened die is DRC-clean on the foundry deck" and not as "you can hand
-`gds/photonip_xr64_lp.gds` to the foundry" — the 9 KB file beside it is the
-floorplan, not the die. §4.4 says how to rebuild the die from the flow.
+**That die is filled, not placed-and-routed.** It is the floorplan's own
+geometry plus the fill cells the fill pass inserted (1,015,185 of them, per
+`harden/tapeout/fill.json`); it carries **zero placed cell instances**, and
+the run that produced it has no placement or routing output. So
+`reports/foundry-drc.lyrdb` 0 violations is a real measurement, and it is
+a measurement of the die that ships with the release — read it as "the
+filled die is DRC-clean on the foundry deck", not as "a routed layout
+exists" and not as "you can hand `gds/photonip_xr64_lp.gds` to the
+foundry" — the 9 KB file beside it is the floorplan, not the die. §4.4 says
+how to rebuild the die from the flow.
 
 **The die in `reports/area.json` is not the die in `spec/device.json`.** The
 area report was measured on a *hardened* netlist and describes a
@@ -134,11 +165,14 @@ rtl/                 the readable reference SoC (SystemVerilog)
   harden/            the synthesisable flat top — this is what becomes the die
 tb/                  self-checking testbenches, golden vectors, the program
 flow/                OpenLane configs, SDC constraints, the hardening plan
-gds/                 layout: the blueprint floorplan, its LEF and its DEF
+gds/                 the layout: the blueprint floorplan, its LEF and its DEF,
+                     and BOTH published dies as gzip derivatives with their
+                     identity records (filled-die, routed-die)
 reports/             the evidence: foundry DRC, antenna, density, bench, STA
+  routed-die/        the routed die's OWN gate ledger, PDN check and timing
 docs/                the datasheet, the tape-out guide, the architecture notes
-  DIE.md             the die document: what was built, and what is not proven
-  images/            the die shots, rendered from this run's own GDS and DEF
+  DIE.md             the two dies, as built — what passes, what fails
+  images/            the pictures, with the digest of the die behind each
 ai_artifacts/        how this design was made — prompts, generators, decisions
 scripts/             the full-die hardening flow: Yosys, OpenROAD, KLayout
 spec/                the canonical device spec: blocks, wires, pads, memory map

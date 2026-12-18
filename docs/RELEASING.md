@@ -207,7 +207,7 @@ PY
 |---|---|
 | `RELEASE-MANIFEST.json` | the digest of every file in the tag — the artefact's identity |
 | `gds/photonip_xr64_lp.gds` | the **blueprint floorplan** (9 KB), not the filled die |
-| `gds/top_filled.gds.gz` | the **filled, placed-and-routed die** — the one the DRC, antenna and density reports were measured on — at `gzip -1 -n` |
+| `gds/top_filled.gds.gz` | the **filled die** — the floorplan's geometry plus 1,015,185 fill cells, **not** placed-and-routed — the one the DRC, antenna and density reports were measured on — at `gzip -1 -n` |
 | `gds/filled-die.gds.gz.manifest.json` | the filled die's identity: compressed digest, source digest, and what the asset does not establish |
 | `reports/foundry-drc.lyrdb` | the foundry DRC report — 0 violations |
 | `reports/foundry-antenna.lyrdb` | the foundry antenna report — 0 violations |
@@ -232,6 +232,17 @@ The filled die is **not** a tape-out: no foundry sign-off, no human
 deck fails the local 800 µm windows with 24 violations. The `gds/` file
 beside it in the tree, `gds/photonip_xr64_lp.gds`, is still the 9 KB
 floorplan.
+
+**It is not placed-and-routed either.** It is a **filled** die: the 9,216 B
+floorplan's own geometry plus the fill cells the fill pass inserted
+(1,015,185 of them, across 9 layers — `harden/tapeout/fill.json` records
+both the input and the output). It carries **zero placed cell instances**,
+and the run that produced it has no placement or routing output at all.
+`reports/readiness.json` says the same thing in the tree's own words: "GDS
+is a floorplan with block footprints, pads, power grid and bus spines; it is
+not placed-and-routed." The DRC and density numbers above are real
+measurements **of this filled die** — they say the filled die is clean on
+the foundry deck, not that a routed layout exists.
 
 **It is not the four-chip die.** The run corpus holds a second routed die —
 `runs/four-chip-showcase/xr64-64/gds/top_routed.gds` (347,747,722 B, sha256

@@ -14,7 +14,54 @@ release manifest pins.
 
 ## [Unreleased]
 
-Nothing yet. The next revision is recorded here when it is cut.
+### Added
+
+- **The routed die ships with the release, and its own gate ledger ships
+  with it.** `gds/top_routed.gds.gz` (39,850,771 B, `gzip -1 -n` of
+  `top_routed.gds`, 246,452,914 B, sha256 `e32216b9…`) beside its identity
+  record `gds/routed-die.gds.gz.manifest.json`, which carries the compressed
+  digest AND the source digest, so a reader proves
+  `gunzip(asset) → sha256 == sourceSha256`. It is the **placed-and-routed**
+  die: top cell `photonip_xr64_lp_hardened_routed`, 4554.621 × 7471.621 µm,
+  232 cells, 2,230,333 placed references.
+- **The routed die's own evidence**, published so the claims can be checked:
+  `reports/routed-die/` — the gate ledger (`gates.json`: A not_run, B fail,
+  C fail, D fail, E pass), the power-grid check (`pdn-check.json`: core `VDD`
+  and `VSS` **not connected**), the two unconnected-node reports, the timing
+  (`top_wns.rpt`: WNS −9.6351 ns, TNS −19,477.1738 ns), the density record
+  and the stream check (1,802,842 shapes, 232 cells, 0 off-grid vertices).
+- **`docs/DIE.md`** — the two dies, as built. It names both, states which
+  one each report was measured on, and gives the passes and the fails with
+  the file that carries each one.
+- **Pictures of both dies** in `docs/images/`, rendered from the published
+  assets in the chip-toolchain container: the routed die as the metal stack
+  (`routed-die.png`), 40 × 40 µm of its standard-cell array as a routing view
+  (`routed-core.png`), 30 × 30 µm as metal (`routed-metal.png`), the whole
+  die as a placement (`routed-placement.png`), and the filled die
+  (`filled-die.png`, `filled-core.png`).
+- **The sidecars that bind a picture to its geometry**:
+  `docs/images/routed-die-geometry.json` and
+  `docs/images/filled-die-geometry.json` carry the digest of the die each
+  picture was drawn from, its bounding box, its cell and instance counts and
+  its per-layer shape counts — all read out of the layout database, none
+  typed in. `scripts/xr64-die-shots.py` and `scripts/xr64-die-geometry.py`
+  render them.
+
+### Changed
+
+- **The README shows the die.** §1 now carries the routed die and the filled
+  die as pictures, with the two digests and the two top cells, and states
+  that neither is a tape-out.
+- **The release workflow publishes both dies**, each with its own two-way
+  digest-binding step, and its release notes say which die the DRC and
+  antenna verdicts were measured on.
+
+### Fixed
+
+- **The CI now binds every published die to its identity record**, and every
+  picture to a die the release ships. Two new gates: the two-way digest
+  binding for both assets, and the sidecar-to-asset check that refuses a
+  picture whose sidecar names a geometry the release does not publish.
 
 ---
 
@@ -35,7 +82,7 @@ The second public revision. Every entry below is a correction to the
   corrected 64-bit `VERILOG_FILES` list.
 - **`docs/FLOW.md` §"The evidence is frozen"** — why the published run
   artefacts are pinned by digest rather than re-derived.
-- **The filled, placed-and-routed die now ships with the release**, as
+- **The filled die now ships with the release**, as
   `gds/top_filled.gds.gz` (11,499,796 B, `gzip -1 -n`) beside its identity
   record `gds/filled-die.gds.gz.manifest.json`, which carries the compressed
   digest AND the source digest, so a reader proves
@@ -43,7 +90,11 @@ The second public revision. Every entry below is a correction to the
   antenna and density reports were measured on (`top_filled.gds`,
   64,981,904 B, sha256 `b98042de…`, top cell `photonip_xr64_lp`); it is
   **not** a tape-out, it is not a fresh re-run, and it does not close the
-  monorepo-side licence gate L1. The other candidate die in the run corpus
+  monorepo-side licence gate L1. It is a **filled** die — the floorplan's
+  geometry plus the fill cells the fill pass inserted — and it is **not**
+  placed-and-routed: it carries zero placed cell instances, and the run that
+  produced it has no placement or routing output. The other candidate die in
+  the run corpus
   (`top_routed.gds`, 347,747,722 B, top cell
   `photonip_xr64_lp_hardened_routed`) is a **different design** and is not
   published.

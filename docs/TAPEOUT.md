@@ -164,6 +164,12 @@ committed; `gds/photonip_xr64_lp.gds` in this repository is the 9 KB
 blueprint floorplan. The command above is the right command *for a routed
 die*; run it on the one §4 gives you, and the blueprint is what it is.
 
+That hardened die is a **filled** die — the floorplan's geometry plus the
+fill cells the fill pass inserted — and it is **not** placed-and-routed: it
+carries zero placed cell instances, and the run that produced it has no
+placement or routing output. The numbers below are a measurement of the
+filled die.
+
 **Expected on this design:**
 
 | Deck | Result |

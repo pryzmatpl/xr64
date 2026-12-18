@@ -10,7 +10,7 @@
   "level": 1,
   "maxBytes": 104857600,
   "notClaimed": [
-    "This asset is the filled, placed-and-routed GDSII layout, not a tape-out: there is no foundry sign-off, no human SignoffRecord and no silicon.",
+    "This asset is the FILLED die of the Dec-05 2026 run — the floorplan's own geometry plus 1,015,185 fill cells (sha256 b98042de…, 64,981,904 B, top cell photonip_xr64_lp) — and it is NOT placed-and-routed: it carries zero placed cell instances. It is not a tape-out: there is no foundry sign-off, no human SignoffRecord and no silicon.",
     "KLayout full-deck LVS did not complete on this host; the foundry DRC and antenna decks report 0 violations and the LOCAL density windows fail with 24 violations.",
     "This asset is the die the release's own reports were measured on (source sha256 b98042de…, 64,981,904 B, top cell photonip_xr64_lp, the Dec-05 2026 run); it is not a fresh re-run from the current tree.",
     "Publishing the asset does not close the licence gate L1 (the licence decision is undecided)."

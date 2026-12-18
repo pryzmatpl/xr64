@@ -1,0 +1,47 @@
+{
+  "cells": {
+    "cellsInLayout": 1,
+    "distinctMasters": 0,
+    "topCellInstances": 0
+  },
+  "die": {
+    "bbox": {
+      "bottom": 2.0,
+      "left": 2.0,
+      "right": 1398.0,
+      "top": 1398.0
+    },
+    "heightMm": 1.396,
+    "heightUm": 1396.0,
+    "topCell": "photonip_xr64_lp",
+    "widthMm": 1.396,
+    "widthUm": 1396.0
+  },
+  "schemaVersion": "xr64.die-geometry/v1",
+  "shapesByLayer": {
+    "ActivFill": 170731,
+    "ContFill": 73301,
+    "Metal1": 18,
+    "Metal1Fill": 104257,
+    "Metal2": 3,
+    "Metal2Fill": 127232,
+    "Metal3": 1,
+    "Metal3Fill": 170892,
+    "Metal4": 1,
+    "Metal4Fill": 170581,
+    "Metal5": 1,
+    "Metal5Fill": 170581,
+    "Metal5Label": 52,
+    "TopMetal1": 7,
+    "TopMetal1Fill": 17325,
+    "TopMetal2": 71,
+    "TopMetal2Fill": 10285,
+    "Via1": 4
+  },
+  "shapesHierarchicalOnTopCell": 1015343,
+  "source": {
+    "bytes": 64981904,
+    "gds": "top_filled.gds",
+    "sha256": "b98042de93256b3a43646b6e7b6f743be83288f011286d285e1e2ea630aeca5b"
+  }
+}
