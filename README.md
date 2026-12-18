@@ -74,6 +74,19 @@ an artefact does not earn.
 | the die area (1.96 mm² at the 3 nm process class) | **modelled** | architectural estimate from published SRAM-bit-cell data |
 | silicon timing, power and yield | **absent** | would need a fabricated part |
 
+**One caveat on the layout claims, stated here because it is the whole
+point of a tier table.** The DRC, antenna and density reports were measured
+on the **filled, routed die** — `harden/gds/top_filled.gds` (65 MB) — which
+is the output of the hardening flow and is **not** in this repository (it is
+a build product, not a source). What is in `gds/` is the 9 KB **blueprint**
+floorplan: block footprints, pads, the power grid and the bus spines.
+
+So `reports/foundry-drc.lyrdb` 0 violations is a real measurement, but it is
+a measurement of the die the flow builds, not of the 9 KB file beside it.
+Read the report as "the hardened die is DRC-clean on the foundry deck" and
+not as "you can hand `gds/photonip_xr64_lp.gds` to the foundry". To get the
+file the report describes, run `scripts/run.sh synth place route` — §4.2.
+
 ### The DRC result is worth reading twice
 
 The IHP SG13G2 deck's off-grid rule (`3_1_offgrid.drc`) requires every drawn

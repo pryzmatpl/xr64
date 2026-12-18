@@ -136,6 +136,13 @@ klayout -b -r "$PDK_ROOT/ihp-sg13g2/libs.tech/klayout/tech/drc/ihp-sg13g2.drc" \
   gds/photonip_xr64_lp.gds
 ```
 
+**Which file the numbers below were measured on.** The reports in
+`reports/` were produced on the hardened die — `harden/gds/top_filled.gds`,
+the output of §4, about 65 MB. That file is a build product and is not
+committed; `gds/photonip_xr64_lp.gds` in this repository is the 9 KB
+blueprint floorplan. The command above is the right command *for a routed
+die*; run it on the one §4 gives you, and the blueprint is what it is.
+
 **Expected on this design:**
 
 | Deck | Result |
