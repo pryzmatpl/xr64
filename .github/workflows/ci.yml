@@ -158,8 +158,11 @@ jobs:
         # builds, which is the property that was broken.
         run: |
           set -euo pipefail
+          # tb/stub_sg13g2_sram.sv is the PDK's SRAM macro with its exact
+          # port list and a behavioural body — the PDK is not redistributed,
+          # so the macro has to come from the repo for this to elaborate.
           iverilog -g2012 -o top.vvp -s photonip_xr64_lp_flat \
-            rtl/harden/*.sv
+            rtl/harden/*.sv tb/stub_sg13g2_sram.sv
           echo "the flat top elaborates"
 
       - name: Every module the top instantiates is in the tree
