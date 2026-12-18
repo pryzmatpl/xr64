@@ -213,18 +213,44 @@ jobs:
             violations. Both reports ship with this release —
             `reports/density.json` and `reports/foundry-density.lyrdb`.
 
-            **The filled die ships with this release**
+            **Two dies ship with this release, and they are not the same die**
 
-            `gds/top_filled.gds.gz` is the **filled, placed-and-routed** die —
-            the one the DRC, antenna and density reports above were measured
-            on (source `top_filled.gds`, 64,981,904 B, sha256 `b98042de…`,
-            top cell `photonip_xr64_lp`), compressed with `gzip -1 -n` to
-            11,499,796 B. `gds/filled-die.gds.gz.manifest.json` carries the
-            compressed digest AND the source digest, so a reader proves
-            `gunzip(asset) → sha256 == sourceSha256`. The `gds/` file in the
-            tree proper is the 9 KB blueprint floorplan, not this die.
+            | asset | what it is | source | sha256 |
+            |---|---|---|---|
+            | `top_filled.gds.gz` | the **filled** die the DRC, antenna and density reports above were measured on | `top_filled.gds`, 64,981,904 B, top cell `photonip_xr64_lp` | `b98042de…` |
+            | `top_routed.gds.gz` | the **routed** die: 903,269 routed segments, 836,727 vias, 93,036 nets, 1,179,369 placed instances | `top_routed.gds`, 347,747,722 B, top cell `photonip_xr64_lp_hardened_routed` | `d92051af…` |
 
-            The die is **not** a tape-out: no foundry sign-off, no human
+            Both carry their compressed digest AND their source digest, so a
+            reader proves `gunzip(asset) → sha256 == sourceSha256`:
+            `gds/filled-die.gds.gz.manifest.json` and
+            `gds/routed-die.gds.gz.manifest.json` (the latter is also attached
+            to this release as `routed-die.gds.gz.manifest.json`).
+
+            The routed die is the one `docs/DIE.md` describes and the one the
+            pictures in `docs/images/` were rendered from. **It is a different
+            die from the one the decks above were run on**: the DRC, antenna
+            and density verdicts are statements about the *filled* die and
+            the floorplan, and the decks must be re-run against
+            `top_routed.gds.gz` before any of those numbers is quoted as a
+            property of the routed die.
+
+            **The routed die's own honest state** (from
+            `reports/routed-die-asset.manifest.json`):
+
+            - the power grid on it is **not connected** (795 unconnected VDD
+              nodes, 782 unconnected VSS nodes) — LVS would fail on it;
+            - timing **fails**: WNS −9.6351 ns, TNS −19,477.17 ns;
+            - IR / EM was **not run**: the pinned OpenROAD's IR solver
+              segfaults in `psm::PDNSim::analyzePowerGrid`, so no IR-drop
+              number exists for this design.
+
+            Verify it yourself, from a clone, against the public URL:
+
+            ```
+            ./scripts/verify-routed-die.sh ${{ github.event.inputs.tag || github.ref_name }}
+            ```
+
+            Neither die is **not** a tape-out: no foundry sign-off, no human
             `SignoffRecord`, no silicon; LVS has not run; the local density
             windows fail with 24 violations.
 
@@ -239,6 +265,8 @@ jobs:
           files: |
             RELEASE-MANIFEST.json
             gds/photonip_xr64_lp.gds
+            gds/top_routed.gds.gz
+            gds/routed-die.gds.gz.manifest.json
             reports/foundry-drc.lyrdb
             reports/foundry-antenna.lyrdb
             reports/foundry-density.lyrdb
