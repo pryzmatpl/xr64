@@ -36,6 +36,11 @@ jobs:
             reports/routed-die/gates.json reports/routed-die/pdn-check.json \
             reports/routed-die/top_wns.rpt \
             reports/routed-die/stream-check.json \
+            reports/routed-die/gates.md reports/routed-die/top_drc.rpt \
+            reports/routed-die/antenna-check.rpt reports/routed-die/top_power.rpt \
+            reports/routed-die/top_timing.rpt reports/routed-die/stage-ledger.json \
+            reports/routed-die/package.json \
+            reports/routed-die/pdn-iovdd.rpt reports/routed-die/pdn-iovss.rpt \
             reports/foundry-drc.lyrdb reports/foundry-antenna.lyrdb \
             reports/density.json reports/bench-report.json reports/rtl-sim-report.json \
             reports/unresolved-peripherals.json \

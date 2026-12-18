@@ -161,10 +161,11 @@ The failures, with their evidence:
 
 | check | result | evidence |
 |---|---|---|
-| **Power grid connectivity** | **fail** — the core `VDD` and `VSS` rails report **not connected**, and the I/O supply is not either. | `reports/routed-die/pdn-check.json`, `reports/routed-die/pdn-vdd.rpt`, `reports/routed-die/pdn-vss.rpt` |
-| **Timing** | **fail** — WNS **−9.6351 ns**, TNS **−19,477.1738 ns** | `reports/routed-die/top_wns.rpt` |
+| **Power grid connectivity** | **fail** — the core `VDD` and `VSS` rails report **not connected**, and the I/O supply is not either. | `reports/routed-die/pdn-check.json`, `reports/routed-die/pdn-vdd.rpt`, `reports/routed-die/pdn-vss.rpt`, `reports/routed-die/pdn-iovdd.rpt`, `reports/routed-die/pdn-iovss.rpt` |
+| **Timing** | **fail** — WNS **−9.6351 ns**, TNS **−19,477.1738 ns** | `reports/routed-die/top_wns.rpt`, `reports/routed-die/top_timing.rpt` |
 | **Density** | **fail** — every routed layer is outside the foundry limit, and there is no fill record | `reports/routed-die/density.json`, `reports/routed-die/gates.json` |
-| **Antenna** | **fail** — 735 net / 1003 pin violations | `reports/routed-die/gates.json` |
+| **Antenna** | **fail** — 735 net / 1003 pin violations | `reports/routed-die/gates.json`, `reports/routed-die/antenna-check.rpt` |
+| **DRC on the routed die itself** | **fail** — 296 violations: 185 shorts, 110 metal-spacing, 1 minimum-cut. This report **predates** the streamed GDS, so it is evidence of the state of the layout at the time of the check, not a clean measurement of the published asset. | `reports/routed-die/top_drc.rpt` |
 | **IR / EM** | **not_run** — the pinned OpenROAD's IR solver segfaults in `psm::PDNSim::analyzePowerGrid`. **No IR-drop number exists for this design.** | `reports/routed-die/gates.json` |
 | **LVS** | **not_run** — the layout extracts, but there is no schematic netlist to compare against; extraction is not LVS | `reports/routed-die/gates.json` |
 | **Human sign-off (`G-R1-SIGNOFF`)** | **never closed by a tool** — it needs an accountable human to sign | — |
@@ -176,6 +177,14 @@ The failures, with their evidence:
 | GDS streams back in clean and on grid | **pass** — 1,802,842 shapes, self-contained, 0 off-grid vertices, 0 dangling references | `reports/routed-die/stream-check.json` |
 | Die size | **4554.001 × 7471.001 µm** | `reports/routed-die/stream-check.json` |
 | Top cell | `photonip_xr64_lp_hardened_routed` | `reports/routed-die/stream-check.json` |
+
+The gate ledger in full, in the run's own words, is
+[`reports/routed-die/gates.md`](reports/routed-die/gates.md) — every check
+of gate A through gate E, with its status and its detail. The stage ledger
+(`reports/routed-die/stage-ledger.json`) records which artefact each stage
+of the flow produced, and the package record
+(`reports/routed-die/package.json`) carries the die's digest and its size as
+the flow wrote them.
 
 ### One measurement defect worth naming
 

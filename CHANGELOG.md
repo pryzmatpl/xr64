@@ -26,10 +26,17 @@ release manifest pins.
   232 cells, 2,230,333 placed references.
 - **The routed die's own evidence**, published so the claims can be checked:
   `reports/routed-die/` — the gate ledger (`gates.json`: A not_run, B fail,
-  C fail, D fail, E pass), the power-grid check (`pdn-check.json`: core `VDD`
-  and `VSS` **not connected**), the two unconnected-node reports, the timing
-  (`top_wns.rpt`: WNS −9.6351 ns, TNS −19,477.1738 ns), the density record
-  and the stream check (1,802,842 shapes, 232 cells, 0 off-grid vertices).
+  C fail, D fail, E pass) and its human-readable form (`gates.md`), the
+  power-grid check (`pdn-check.json`: core `VDD`
+  and `VSS` **not connected**) with the four unconnected-node reports
+  (`pdn-vdd.rpt`, `pdn-vss.rpt`, `pdn-iovdd.rpt`, `pdn-iovss.rpt`), the timing
+  (`top_wns.rpt`: WNS −9.6351 ns, TNS −19,477.1738 ns), the density record,
+  the DRC report of the routed die itself (`top_drc.rpt`: 296 violations —
+  185 shorts, 110 metal-spacing, 1 minimum-cut), the antenna report
+  (`antenna-check.rpt`: 735 net / 1003 pin violations), the power report
+  (`top_power.rpt`), the timing report (`top_timing.rpt`), the stage ledger
+  (`stage-ledger.json`), the package record (`package.json`) and the stream
+  check (1,802,842 shapes, 232 cells, 0 off-grid vertices).
 - **`docs/DIE.md`** — the two dies, as built. It names both, states which
   one each report was measured on, and gives the passes and the fails with
   the file that carries each one.
