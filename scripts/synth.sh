@@ -42,9 +42,37 @@ mkdir -p harden/netlist
 # The scope is read BEFORE the techmap, and the ownership is carried
 # across it by the ORDER: the techmap preserves order, so a block's
 # cells stay contiguous and the cut is still a cut.
+# The Verilog file list is DERIVED from the directory, not written out by
+# hand.
+#
+# It was written out by hand, and it went stale: the flat top instantiates
+# `photonip_timer`, `photonip_plic`, `photonip_clk_rst` and `photonip_debug`,
+# and the hand-written list named none of them. Yosys stopped with
+#
+#     ERROR: Module `photonip_i2c' referenced in module
+#     `photonip_xr64_lp_flat' in cell `\u_i2c' is not part of the design.
+#
+# and every partition of the whole-die flow died in synthesis before place.
+#
+# A hand-written list is a list that will drift again, and it fails in the
+# one place nobody looks: the synthesis of a die that is otherwise fine.
+# The list is therefore the directory's own contents, sorted, so a module
+# that is added to rtl/harden/ is read by the next run and a module that is
+# removed cannot be read.
+VERILOG_SOURCES=()
+while IFS= read -r source; do
+  VERILOG_SOURCES+=("harden/rtl/${source}")
+done < <(cd harden/rtl && ls -1 ./*.sv | sed 's#^\./##' | LC_ALL=C sort)
+if [ "${#VERILOG_SOURCES[@]}" -eq 0 ]; then
+  echo "no Verilog sources under harden/rtl — the synthesis cannot run" >&2
+  exit 1
+fi
+printf 'reading %d Verilog source(s):\n' "${#VERILOG_SOURCES[@]}" >&2
+printf '  %s\n' "${VERILOG_SOURCES[@]}" >&2
+
 yosys -p "
   read_liberty -lib $SRAM_LIB;
-  read_verilog -sv harden/rtl/photonip_axi_crossbar_flat.sv harden/rtl/photonip_axi_sram_256k.sv harden/rtl/photonip_npu_sram_128k.sv harden/rtl/photonip_axi_regfile_flat.sv harden/rtl/photonip_boot_rom_1k.sv harden/rtl/rv64_core.sv harden/rtl/rv64_m_unit.sv harden/rtl/photonip_xr64_lp_flat.sv harden/rtl/photonip_xr64_lp_npu_flat.sv harden/rtl/photonip_watchdog.sv harden/rtl/photonip_gpio.sv harden/rtl/photonip_uart.sv harden/rtl/photonip_spi.sv harden/rtl/photonip_i2c.sv;
+  read_verilog -sv ${VERILOG_SOURCES[*]};
   synth -top $TOP -noabc;
   hierarchy -check;
   write_json harden/netlist/top_hier.json;

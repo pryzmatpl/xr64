@@ -142,7 +142,7 @@ klayout -b -r "$PDK_ROOT/ihp-sg13g2/libs.tech/klayout/tech/drc/ihp-sg13g2.drc" \
 |---|---|
 | `drc` | **0 violations** |
 | `antenna` | **0 violations** |
-| `density` | 24 findings on the *unfilled* blueprint; **0** after the fill stage |
+| `density` | **24 violations** — the local 800 µm window rules fail; see §5.2 and `reports/foundry-density.lyrdb` |
 | `lvs` | **not available** — the IHP SG13G2 PDK ships no runnable LVS deck |
 | `precheck` | **not applicable** — the PDK publishes the precheck rules as a document, not a deck |
 
@@ -171,6 +171,34 @@ bad=[c for s in d['shapes'] for k in ('x0','y0','x1','y1','x','y')
      if k in s and (c:=s[k]) is not None and abs(c*1000-round(c*1000))>1e-6]
 print('off-grid coordinates:', len(bad))"
 ```
+
+### 5.2 The density deck FAILS on the local windows — read the report
+
+The foundry's density deck reports **24 violations** on this layout
+(`reports/foundry-density.lyrdb`). They are all the per-window rules, not the
+global ones:
+
+| rule | asks for | fails |
+|---|---|---|
+| `AFil.g2` | Activ ≥ 25 % in any 800 × 800 µm window | 3 windows, worst 10.50 % |
+| `M1.j` | global Metal1 ≥ 35 % | the global figure is exactly 35.00 %; see below |
+| `M1Fil.h` / `M2Fil.h` / `M3Fil.h` | Metal1/2/3 + filler ≥ 25 % in any 800 µm window | 15 windows, worst 10.41 % |
+
+`reports/density.json` measures the **global** rules and every layer is
+inside its floor there: Activ 35.00 %, GatPoly 15.00 %, Metal1–5 35.00 %,
+TopMetal1/2 25.00 %. Both numbers must be quoted together, because the
+global measurement is not the deck's own per-window check and passing one
+does not pass the other.
+
+**The fill places a uniform grid over the die.** The PDK's filler places a
+pattern over the *free area of each window*; the fill in this release drives
+the total to its floor, which leaves the empty corners of the floorplan
+empty. Re-running the fill per window against the 800 µm grid is the work
+that closes these 24 items — the report is shipped so that the next run has
+an exact target.
+
+**The other decks in this table are absent, not passed.** `lvs` is `not_run`
+and `precheck` is `not_applicable` (§5 table), and a `not_run` is not a pass.
 
 ---
 

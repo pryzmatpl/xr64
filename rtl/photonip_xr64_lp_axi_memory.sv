@@ -116,8 +116,28 @@ module photonip_xr64_lp_axi_memory #(
                mem[((b_addr % BYTES) & ~32'h3) + 1], mem[((b_addr % BYTES) & ~32'h3)]};
     b_ready = 1'b1;
   end
-  always_ff @(posedge clk) begin
-    if (b_req && b_we) begin
+  // The native port's write path shares the SAME `mem` array as the AXI
+  // path above, so it must share the AXI path's reset convention too.
+  //
+  // It did not: this block was `always_ff @(posedge clk)` while the AXI
+  // block was `always_ff @(posedge clk or negedge rst_n)`. The RTL lint
+  // gate caught it, correctly:
+  //
+  //   async control 'rst_n' is in the sensitivity list of 1 of 2 clocked
+  //   blocks; the block at line 119 omits it
+  //   register 'mem' is assigned in a clocked block with no reset path
+  //
+  // Two blocks writing one array with different reset conventions is a
+  // real hazard, not a style point.
+  //
+  // The RESET OWNER is this block, and only this block: `mem` is cleared
+  // here, in one place, so there is never a question of which port's reset
+  // ran. The AXI block above resets its own handshake state and leaves the
+  // memory to this block.
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      for (int i = 0; i < BYTES; i++) mem[i] <= '0;
+    end else if (b_req && b_we) begin
       for (int i = 0; i < 4; i++) begin
         if (b_be[i]) mem[((b_addr % BYTES) & ~32'h3) + i] <= b_wdata[8*i +: 8];
       end

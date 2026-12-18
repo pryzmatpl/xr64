@@ -141,6 +141,48 @@ jobs:
           vvp sim.vvp | tee sim.log
           grep -qi "PASS" sim.log || { echo "the core simulation did not pass"; exit 1; }
 
+      - name: The flat top elaborates
+        # The core simulation above exercises `rtl/rv64_core.sv` ONLY. It
+        # says nothing about the top level, and the top level is where the
+        # die's errors live: the flat top instantiates fifteen modules and
+        # a release that shipped four of them missing still passed every
+        # gate in this file, because every gate read a JSON artefact that
+        # had been produced elsewhere.
+        #
+        # This gate elaborates the WHOLE flat top, so a module that the top
+        # instantiates and the tree does not carry fails here:
+        #
+        #     error: Unknown module type: photonip_plic
+        #
+        # It is a compile, not a simulation: it checks that the design
+        # builds, which is the property that was broken.
+        run: |
+          set -euo pipefail
+          iverilog -g2012 -o top.vvp -s photonip_xr64_lp_flat \
+            rtl/harden/*.sv
+          echo "the flat top elaborates"
+
+      - name: Every module the top instantiates is in the tree
+        # The elaboration above would catch a missing module, but only if
+        # the compiler happened to reach it. This gate reads the source and
+        # compares the two lists, so the failure names the module.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re, sys
+          top = pathlib.Path("rtl/harden/photonip_xr64_lp_flat.sv").read_text()
+          needed = set(re.findall(r"\b(photonip_[a-z0-9_]+)\s*#\(", top))
+          declared = set()
+          for f in pathlib.Path("rtl/harden").glob("*.sv"):
+              declared |= set(re.findall(r"^module\s+([a-zA-Z0-9_]+)", f.read_text(), re.M))
+          missing = sorted(needed - declared)
+          for m in missing:
+              print("  MISSING module:", m)
+          if missing:
+              sys.exit(1)
+          print(f"all {len(needed)} module(s) the top instantiates are in the tree")
+          PY
+
   licence:
     name: Licence hygiene
     runs-on: ubuntu-latest

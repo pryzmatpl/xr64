@@ -66,7 +66,8 @@ an artefact does not earn.
 | the functional bench passes | **measured** | `reports/bench-report.json` — 4 vectors, 0 failed, NPU checksum matched |
 | **the layout passes the foundry's own DRC deck** | **measured** | `reports/foundry-drc.lyrdb` — **0 violations** on IHP SG13G2 |
 | **the layout passes the foundry's own antenna deck** | **measured** | `reports/foundry-antenna.lyrdb` — **0 violations** |
-| the fill density is inside every deck window | **measured** | `reports/density.json` — 9/9 layers pass, measured on the filled GDS |
+| the fill meets every **global** density floor | **measured** | `reports/density.json` — 9/9 layers inside the global floor and ceiling, measured on the filled GDS |
+| the fill meets every **local** 800 µm density window | **failed** | `reports/foundry-density.lyrdb` — **24 violations**; see §5 |
 | the die is on the manufacturing grid | **measured** | every coordinate in `gds/` is on the 5 nm SG13G2 grid |
 | the pad frame, the package pinout and the bond map | **measured** | `reports/padframe.json`, `reports/package-pinout.json` — 70 package pins |
 | the power envelope (1.38 W against a 3 W budget) | **modelled** | architectural estimate with a stated basis and a break-even table |
@@ -187,6 +188,52 @@ This is what the design **does not** claim. Read it before you use the word
 - Any vendor, product, pin, package or mask compatibility with anything else.
 - The compressed, floating-point or vector extensions: the contract is
   RV64IM + Zicsr, and the C extension is rejected explicitly.
+
+### The local density rule is NOT met, and the report says so
+
+**The foundry's own density deck reports 24 violations on this layout.**
+`reports/foundry-density.lyrdb` is that report, and it is in this repository
+rather than deleted, because a release that hides a failing deck is not a
+release.
+
+The rules that fail are the **local** ones — the density inside every
+800 × 800 µm window, rather than across the whole die:
+
+| rule | what it wants | where it fails |
+|---|---|---|
+| `AFil.g2` | Activ ≥ 25 % in any 800 µm window | 3 windows, worst 10.50 % |
+| `M1.j` | global Metal1 ≥ 35 % | the global figure is 35.00 %, but the window is not |
+| `M1Fil.h` / `M2Fil.h` / `M3Fil.h` | Metal1/2/3 + filler ≥ 25 % in any 800 µm window | 15 windows, worst 10.41 % |
+
+`reports/density.json` is the **global** measurement, and on the global
+measure every layer is inside its floor: Activ 35.00 %, GatPoly 15.00 %,
+Metal1–5 35.00 %, TopMetal1/2 25.00 %. That is the number the fill was
+driven to, and it is a real result.
+
+It is also the **wrong** measure for this deck, and the difference between
+the two is the whole point:
+
+- The **global** rules are `Mn.j` and `TM*.c` — the metal floors.
+- The **local** rules are `AFil.g2` and `M*Fil.h` — per-window floors that
+  the PDK's own filler is designed to meet, because the filler places its
+  pattern over the **free area of each window**, not uniformly across the
+  die.
+
+The fill in this release drives the global number to its floor exactly. It
+does not satisfy the per-window rules, because a die that is uniformly dense
+is not the same as a die whose *windows* are dense: the empty corners of this
+floorplan stay empty. The fill would have to be re-run per-window against
+the window grid, and the report would then be re-measured.
+
+So: **the global density floors are met and measured; the local density
+windows are not met, and the foundry's deck fails with 24 violations.** Both
+statements are in this repository, and the second one is the one that
+matters for a mask set.
+
+**Two other decks are absent, not passed.** The IHP SG13G2 PDK ships no
+runnable **LVS** deck and no runnable **precheck** deck — the precheck rules
+are published as a document (`drc/docs/precheck_rules.md`) and no KLayout
+deck. Those are reported `not_run` and `not_applicable`, never `pass`.
 
 **Three blocks are register-file stubs.** `camera`, `imu` and `display` have
 no behavioural model in this release — they are addressable MMIO windows with

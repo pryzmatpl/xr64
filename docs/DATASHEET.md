@@ -197,7 +197,8 @@ simulation and not a signoff.
 | Functional bench | **PASS**, 4 vectors, 0 failed | `reports/bench-report.json` |
 | Foundry DRC (IHP SG13G2) | **0 violations** | `reports/foundry-drc.lyrdb` |
 | Foundry antenna deck | **0 violations** | `reports/foundry-antenna.lyrdb` |
-| Density, 9 layers | **all inside the window** | `reports/density.json` |
+| Density, 9 layers (global) | **all inside the global floor and ceiling** | `reports/density.json` |
+| Density, local 800 µm windows | **24 violations — FAILS** | `reports/foundry-density.lyrdb` |
 | Manufacturing grid | **0 off-grid coordinates** | every coordinate in `spec/device.json` |
 | Package pinout / bond map | 70 pins | `reports/package-pinout.json` |
 

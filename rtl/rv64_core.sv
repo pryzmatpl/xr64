@@ -276,9 +276,19 @@ module photonip_rv64_core #(
     m_kind     = 3'd0;
     alu_result = '0;
     mem_addr   = '0;
-    mem_wdata  = '0;
-    mem_wstrb  = '0;
-    load_value = '0;
+    // `mem_wdata`, `mem_wstrb` and `load_value` are NOT defaulted here.
+    //
+    // The memory block below owns all three: it is the block that knows
+    // the access width and the window offset, so it is the only one that
+    // can build the store data or the sign-extended load value. Defaulting
+    // them in BOTH blocks makes each of them a multiple-driver net, which
+    // Yosys reports once per bit:
+    //
+    //   Warning: multiple conflicting drivers for ...mem_wdata [0]
+    //
+    // and which makes the synthesised mux chain pick an arbitrary driver.
+    // The values are identical here ('0 is '0), so removing the defaults
+    // from this block changes no behaviour — it removes the conflict.
     next_pc    = pc + 4;
 
     case (opcode)
@@ -328,7 +338,23 @@ module photonip_rv64_core #(
       7'b0100011: begin // STORE
         is_store = 1'b1;
         mem_addr = op_a + imm_s;
-        mem_wdata = op_b;
+        // The store DATA is built in the memory block, not here.
+        //
+        // `mem_wdata` is driven by two always_comb blocks: this decode
+        // block and the memory block below. Assigning it in both makes it
+        // a multiple-driver net, and Yosys says so on every bit:
+        //
+        //   Warning: multiple conflicting drivers for
+        //   ...photonip_rv64_core.\mem_wdata [0]:
+        //       port Y[0] of cell $procmux$85060 ($mux)
+        //       port Y[0] of cell $procmux$86838 ($mux)
+        //
+        // The memory block is the right owner: it has to place the byte
+        // or half at its window offset, which the decode block cannot do
+        // because it does not know the address. The decode block's
+        // assignment was a whole-word copy that the memory block
+        // overwrote anyway, so removing it changes no behaviour and
+        // removes the conflict.
       end
 
       7'b0010011: begin // OP-IMM

@@ -408,7 +408,7 @@ module photonip_xr64_lp_flat (
     .halted(), .halt_code(), .pc_o(), .cycles_o()
   );
 
-  (* keep *) photonip_axi_crossbar_flat #(.N(N), .ADDR_W(ADDR_W), .DATA_W(DATA_W), .NUM_MASTERS(2)) u_xbar (
+  (* keep *) photonip_axi_crossbar_flat #(.N(N), .ADDR_W(ADDR_W), .DATA_W(DATA_W), .NUM_MASTERS(2)) u_interconnect (
     .clk(clk), .rst_n(rst_n),
     .s_awaddr(cpu_awaddr), .s_awprot(cpu_awprot), .s_awvalid(cpu_awvalid), .s_awready(cpu_awready),
     .s_wdata(cpu_wdata), .s_wstrb(cpu_wstrb), .s_wvalid(cpu_wvalid), .s_wready(cpu_wready),
@@ -567,26 +567,34 @@ module photonip_xr64_lp_flat (
     .s_araddr(m_araddr[11]), .s_arprot(m_arprot[11]), .s_arvalid(m_arvalid[11]), .s_arready(m_arready[11]),
     .s_rdata(m_rdata[11]), .s_rresp(m_rresp[11]), .s_rvalid(m_rvalid[11]), .s_rready(m_rready[11])
 ,
-    .m_awaddr(perip_debug_m_awaddr), .m_awprot(perip_debug_m_awprot),
-    .m_awvalid(perip_debug_m_awvalid), .m_awready(perip_debug_m_awready),
-    .m_wdata(perip_debug_m_wdata), .m_wstrb(perip_debug_m_wstrb),
-    .m_wvalid(perip_debug_m_wvalid), .m_wready(perip_debug_m_wready),
-    .m_bresp(perip_debug_m_bresp), .m_bvalid(perip_debug_m_bvalid), .m_bready(perip_debug_m_bready),
-    .m_araddr(perip_debug_m_araddr), .m_arprot(perip_debug_m_arprot),
-    .m_arvalid(perip_debug_m_arvalid), .m_arready(perip_debug_m_arready),
-    .m_rdata(perip_debug_m_rdata), .m_rresp(perip_debug_m_rresp),
-    .m_rvalid(perip_debug_m_rvalid), .m_rready(perip_debug_m_rready)
+    .m_axi_awaddr(perip_debug_m_awaddr), .m_axi_awprot(perip_debug_m_awprot),
+    .m_axi_awvalid(perip_debug_m_awvalid), .m_axi_awready(perip_debug_m_awready),
+    .m_axi_wdata(perip_debug_m_wdata), .m_axi_wstrb(perip_debug_m_wstrb),
+    .m_axi_wvalid(perip_debug_m_wvalid), .m_axi_wready(perip_debug_m_wready),
+    .m_axi_bresp(perip_debug_m_bresp), .m_axi_bvalid(perip_debug_m_bvalid), .m_axi_bready(perip_debug_m_bready),
+    .m_axi_araddr(perip_debug_m_araddr), .m_axi_arprot(perip_debug_m_arprot),
+    .m_axi_arvalid(perip_debug_m_arvalid), .m_axi_arready(perip_debug_m_arready),
+    .m_axi_rdata(perip_debug_m_rdata), .m_axi_rresp(perip_debug_m_rresp),
+    .m_axi_rvalid(perip_debug_m_rvalid), .m_axi_rready(perip_debug_m_rready)
   );
 
-  (* keep *) photonip_protoemu_gpio #(.ADDR_W(64), .DATA_W(64), .PIN_COUNT(24)) u_gpio (
+  (* keep *) photonip_gpio #(.ADDR_W(64), .DATA_W(64)) u_gpio (
     .clk(clk), .rst_n(rst_n),
     .s_awaddr(m_awaddr[12]), .s_awprot(m_awprot[12]), .s_awvalid(m_awvalid[12]), .s_awready(m_awready[12]),
     .s_wdata(m_wdata[12]), .s_wstrb(m_wstrb[12]), .s_wvalid(m_wvalid[12]), .s_wready(m_wready[12]),
     .s_bresp(m_bresp[12]), .s_bvalid(m_bvalid[12]), .s_bready(m_bready[12]),
     .s_araddr(m_araddr[12]), .s_arprot(m_arprot[12]), .s_arvalid(m_arvalid[12]), .s_arready(m_arready[12]),
-    .s_rdata(m_rdata[12]), .s_rresp(m_rresp[12]), .s_rvalid(m_rvalid[12]), .s_rready(m_rready[12]),
-    .pin_out(protoemu_pin_out), .pin_oe(protoemu_gpio_oe), .pin_in(protoemu_pin_in),
-    .pio_out(protoemu_pio_out), .pio_oe(protoemu_pio_oe)
+    .s_rdata(m_rdata[12]), .s_rresp(m_rresp[12]), .s_rvalid(m_rvalid[12]), .s_rready(m_rready[12])
+,
+    .m_awaddr(perip_gpio_m_awaddr), .m_awprot(perip_gpio_m_awprot),
+    .m_awvalid(perip_gpio_m_awvalid), .m_awready(perip_gpio_m_awready),
+    .m_wdata(perip_gpio_m_wdata), .m_wstrb(perip_gpio_m_wstrb),
+    .m_wvalid(perip_gpio_m_wvalid), .m_wready(perip_gpio_m_wready),
+    .m_bresp(perip_gpio_m_bresp), .m_bvalid(perip_gpio_m_bvalid), .m_bready(perip_gpio_m_bready),
+    .m_araddr(perip_gpio_m_araddr), .m_arprot(perip_gpio_m_arprot),
+    .m_arvalid(perip_gpio_m_arvalid), .m_arready(perip_gpio_m_arready),
+    .m_rdata(perip_gpio_m_rdata), .m_rresp(perip_gpio_m_rresp),
+    .m_rvalid(perip_gpio_m_rvalid), .m_rready(perip_gpio_m_rready)
   );
 
   (* keep *) photonip_uart #(.ADDR_W(64), .DATA_W(64)) u_uart (
