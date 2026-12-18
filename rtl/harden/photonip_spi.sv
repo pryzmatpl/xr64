@@ -65,6 +65,18 @@ module photonip_spi #(
 
   output logic irq
 );
+  // ── the AXI4-Lite master engines' interface signals ─────────────────
+  // Declared here, ahead of every use: the module's own state block drives
+  // the *_start* signals, and the engines (below) drive the results.
+  logic [63:0] mw_start_addr;
+  logic [63:0] mw_start_data;
+  logic [7:0] mw_start_strb;
+  logic mw_start, mw_done, mw_error;
+
+  logic [63:0] mr_start_addr;
+  logic mr_start, mr_done, mr_error;
+  logic [63:0] mr_data;
+
   // ── the AXI4-Lite slave front-end ─────────────────────────────────────
   logic [63:0] awaddr_lat;
   logic [63:0] wdata_lat;
@@ -348,10 +360,6 @@ module photonip_spi #(
   // ── the AXI4-Lite master read engine ──────────────────────────────────
   // AR -> R, one beat. The caller pulses mr_start with the address; the engine
   // reports mr_done with the word in mr_data, or mr_error.
-  logic [63:0] mr_start_addr;
-  logic mr_start, mr_done, mr_error;
-  logic [63:0] mr_data;
-
   typedef enum logic [1:0] {
     MR_IDLE = 2'd0,
     MR_AR   = 2'd1,

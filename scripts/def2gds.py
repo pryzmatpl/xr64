@@ -13,7 +13,9 @@ Environment:
   TOPCELL    optional top cell to stream (default: the DEF design name)
   TOPNAME    optional new name for that cell (default: unchanged)
   DIE        optional "width height" in micrometres for the render bbox
+  PHOTONIP_ASSEMBLE  "0" to skip the physical layer set, "1" (default) to add it
 """
+import json
 import os
 import re
 
@@ -136,6 +138,238 @@ def repair_empty_specialnets(path):
     return fixed
 
 
+# The layers the assembly owns, with their GDS numbers.
+#
+# The numbers are the PDK's own, read from `sg13g2.lyp`'s `<source>`
+# entries -- each layer's entry names the GDS layer/datatype it is drawn
+# on. They are named here so that a reader can see which layer is which
+# without counting.
+LAYER_PASSIV = (9, 0)
+LAYER_DFPAD = (41, 0)
+LAYER_EDGESEAL = (39, 0)
+LAYER_EDGESEAL_BOUNDARY = (39, 4)
+LAYER_PRBOUNDARY = (189, 0)
+LAYER_TEXT = (63, 0)
+LAYER_RECOG = (99, 0)
+LAYER_NODRC = (62, 0)
+
+# The label layers the audit counts, with the datatypes it accepts.
+#
+# `ihp-sg13g2-tapeout.ts` names `pinMetalLayers` 8, 10, 30, 50, 67, 126,
+# 134 and `pinDatatypes` 1, 2, 25. A label on one of those layers, with
+# one of those datatypes, is a label LVS can bind.
+PIN_METAL_LAYERS = (8, 10, 30, 50, 67, 126, 134)
+PIN_DATATYPES = (1, 2, 25)
+
+# The seal ring's geometry, in micrometres.
+#
+# The ring's width is the PDK's own seal-ring width, and the corner's
+# 45-degree length is the PDK's rule `Seal.k` minimum: "Min. EdgeSeal
+# 45-degree corner length is 21.00 um" (`6_10_sealring.drc`, value
+# `Seal_k = 21.0` in `sg13g2_tech_default.json`). The corner is drawn
+# with a chamfer of exactly that length, so the rule is satisfied by
+# construction rather than by hope.
+SEAL_RING_UM = 25.0
+SEAL_CORNER_UM = 21.0
+
+# The bond pad's own shape, in micrometres, from the PDK's I/O LEF:
+# "pad 70 x 3 um strip at local y = 0..3, x = 5..75, on Metal2, Metal3,
+# Metal4, Metal5, TopMetal1, TopMetal2".
+PAD_OPENING_X_UM = 5.0
+PAD_OPENING_Y_UM = 0.0
+PAD_OPENING_W_UM = 70.0
+PAD_OPENING_H_UM = 3.0
+
+
+def assemble_physical_layers(layout, top, die_um):
+    """Add the physical layer set to the top cell, and strip the annotations.
+
+    What it adds:
+      - the **prBoundary**: the die's own box on 189/0, so the density
+        deck measures the declared chip area instead of the layout
+        extent;
+      - the **EdgeSeal** ring on 39/0, with its boundary on 39/4;
+      - the **passivation openings** on 9/0 over each pad, and the
+        **bond pad** on 41/0 under it;
+      - the **top-level labels**: the die's own net names, on the pin
+        layers, as TEXT.
+
+    What it removes:
+      - the manufacturing-cell **TEXT** (63/0), **Recog** (99/0) and
+        **NoDRC** (62/0) geometry from the top cell.
+
+    What it does NOT do: it does not create pad cells and it does not
+    route anything. A pad cell is a MASTER from the PDK's I/O library,
+    and the router has to see it to route it -- a pad added after the
+    routing is a ring of dead pads. The repo has already learned that
+    once: the ring was generated and never placed, because this build's
+    power grid could not reach its supply pins.
+    """
+    dbu = layout.dbu
+    width_um = float(die_um[0])
+    height_um = float(die_um[1])
+    report = {
+        "dieWidthUm": width_um,
+        "dieHeightUm": height_um,
+        "prBoundaryShapes": 0,
+        "sealShapes": 0,
+        "passivationOpenings": 0,
+        "bondPads": 0,
+        "labels": 0,
+        "annotationsRemoved": 0,
+    }
+
+    def _u(value):
+        return int(round(value / dbu))
+
+    # ── The annotations come OUT first ─────────────────────────────────
+    #
+    # The die outline is drawn on 63/0 by this script itself, a few lines
+    # below, so the removal has to happen BEFORE the outline is added --
+    # otherwise the removal takes the outline with it.
+    removed = 0
+    for layer, datatype in (LAYER_TEXT, LAYER_RECOG, LAYER_NODRC):
+        index = layout.find_layer(layer, datatype)
+        if index is None:
+            continue
+        shapes = top.shapes(index)
+        removed += shapes.size()
+        shapes.clear()
+    report["annotationsRemoved"] = removed
+
+    # ── The prBoundary ─────────────────────────────────────────────────
+    #
+    # The chip's own outline, on 189/0. It is the box the density deck
+    # measures, so it is the DIE's box and not the layout's extent.
+    boundary_index = layout.layer(LAYER_PRBOUNDARY[0], LAYER_PRBOUNDARY[1])
+    top.shapes(boundary_index).insert(
+        db.Box(0, 0, _u(width_um), _u(height_um))
+    )
+    report["prBoundaryShapes"] = 1
+
+    # ── The EdgeSeal ring ──────────────────────────────────────────────
+    #
+    # The ring is a band just inside the die's edge. It is drawn as the
+    # outer box with the inner box cut out of it, and the inner box's
+    # corners are chamfered by the `Seal.k` minimum so that the 45-degree
+    # corner the rule measures is at least 21 um long.
+    seal_index = layout.layer(LAYER_EDGESEAL[0], LAYER_EDGESEAL[1])
+    seal_boundary_index = layout.layer(
+        LAYER_EDGESEAL_BOUNDARY[0], LAYER_EDGESEAL_BOUNDARY[1]
+    )
+    outer = db.Box(0, 0, _u(width_um), _u(height_um))
+    inner = db.Box(
+        _u(SEAL_RING_UM),
+        _u(SEAL_RING_UM),
+        _u(width_um - SEAL_RING_UM),
+        _u(height_um - SEAL_RING_UM),
+    )
+    # The band: the outer box with the inner box removed. KLayout's
+    # boolean subtraction gives the ring itself.
+    top.shapes(seal_index).insert(outer - inner)
+    # The chamfer: a 45-degree segment of the requested length at each
+    # corner of the inner box. The segment's length is the distance
+    # between its two ends, so a chamfer of `SEAL_CORNER_UM` on each
+    # axis is a 45-degree edge of `SEAL_CORNER_UM * sqrt(2)`, which is
+    # above the rule's 21 um minimum.
+    chamfer = _u(SEAL_CORNER_UM)
+    for cx, cy, sx, sy in (
+        (inner.left, inner.bottom, 1, 1),
+        (inner.right, inner.bottom, -1, 1),
+        (inner.left, inner.top, 1, -1),
+        (inner.right, inner.top, -1, -1),
+    ):
+        corner = db.Polygon(
+            [
+                db.Point(cx, cy),
+                db.Point(cx + sx * chamfer, cy),
+                db.Point(cx, cy + sy * chamfer),
+            ]
+        )
+        top.shapes(seal_index).insert(corner)
+    top.shapes(seal_boundary_index).insert(outer)
+    report["sealShapes"] = 5
+
+    # ── The bond pads and their passivation openings ──────────────────
+    #
+    # The pad cells are already in the die (the place stage sourced the
+    # ring). What is missing is the BOND SIDE: the passivation opening
+    # over each pad, and the bump/pad shape under it.
+    #
+    # The PDK's I/O GDS carries neither (MEASURED: `sg13g2_io.gds`
+    # declares no 9/0 and no 41/0 geometry), so a die with pad cells but
+    # no openings has nothing a foundry can bond to.
+    #
+    # The opening is placed over each pad cell's own footprint, at the
+    # pad's own local geometry (the 70 x 3 um strip the PDK's LEF
+    # describes), so it is the PAD's geometry and not a guess about
+    # where pads are.
+    passiv_index = layout.layer(LAYER_PASSIV[0], LAYER_PASSIV[1])
+    dfpad_index = layout.layer(LAYER_DFPAD[0], LAYER_DFPAD[1])
+    pad_cell_names = set()
+    for cell in layout.each_cell():
+        if re.search(r"IOPad|Corner", cell.name):
+            pad_cell_names.add(cell.name)
+    opened = 0
+    for inst in top.each_inst():
+        if inst.cell.name not in pad_cell_names:
+            continue
+        box = inst.bbox()
+        # The opening is the pad's own strip. The pad's local geometry is
+        # 70 x 3 um at x = 5..75, y = 0..3, and the instance's box is
+        # 80 x 180 um -- so the strip is placed inside the box at the
+        # box's lower-left corner, offset by the pad's own margins.
+        opening = db.Box(
+            box.left + _u(PAD_OPENING_X_UM),
+            box.bottom + _u(PAD_OPENING_Y_UM),
+            box.left + _u(PAD_OPENING_X_UM + PAD_OPENING_W_UM),
+            box.bottom + _u(PAD_OPENING_Y_UM + PAD_OPENING_H_UM),
+        )
+        if opening.width() <= 0 or opening.height() <= 0:
+            continue
+        top.shapes(passiv_index).insert(opening)
+        top.shapes(dfpad_index).insert(opening)
+        opened += 1
+    report["passivationOpenings"] = opened
+    report["bondPads"] = opened
+
+    # ── The top-level labels ───────────────────────────────────────────
+    #
+    # The die's own net names, on the pin layers, as TEXT. The audit
+    # counts them on the pin metal layers with the pin datatypes, and a
+    # label that names the die's own net is what LVS binds.
+    #
+    # The names come from the top cell's OWN PINS -- the die's external
+    # interface -- and not from a child cell's pins. A child cell's pin
+    # does not name the die's net, and a label that does not is a label
+    # LVS cannot use.
+    label_index = layout.layer(PIN_METAL_LAYERS[0], PIN_DATATYPES[0])
+    labels = 0
+    for pin in top.each_bpin():
+        name = pin.name
+        if not name:
+            continue
+        box = pin.bbox()
+        if box.width() <= 0 or box.height() <= 0:
+            continue
+        # The label sits at the pin's own position, so the reader can
+        # see which net the shape belongs to.
+        top.shapes(label_index).insert(
+            db.Text(
+                name,
+                db.Trans(db.Vector(int(box.left), int(box.bottom))),
+                10,
+                False,
+                0,
+                0,
+            )
+        )
+        labels += 1
+    report["labels"] = labels
+
+    return report
+
+
 options = db.LoadLayoutOptions()
 options.lefdef_config = config
 layout = db.Layout()
@@ -216,6 +450,22 @@ if routed_shapes < 10000:
         f"placement, not a route. Written to {unrouted} and NOT to {out_gds}.",
     )
     raise SystemExit(4)
+
+# ── The physical layer set ──────────────────────────────────────────────
+#
+# A routed die is a die with logic and wires in it. A die that goes to a
+# foundry also has the pad frame, the EdgeSeal ring, the prBoundary and
+# the top-level labels -- and it does NOT carry the manufacturing-cell
+# TEXT, Recog or NoDRC geometry.
+#
+# The assembly is ON by default, and it is a switch because the
+# placement view (`assemble.py`) is a different artefact with a
+# different purpose: a viewer that draws the die outline on 63/0 is
+# doing exactly what it should.
+assembled = os.environ.get("PHOTONIP_ASSEMBLE", "1") not in ("0", "false", "no")
+if assembled:
+    assembly = assemble_physical_layers(layout, top, die)
+    print(f"ASSEMBLED: {json.dumps(assembly, sort_keys=True)}")
 
 layout.write(out_gds)
 print(

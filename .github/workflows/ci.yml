@@ -25,12 +25,15 @@ jobs:
           missing=0
           for f in \
             README.md LICENSE NOTICE THIRD-PARTY-LICENSES.md \
+            CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CHANGELOG.md \
             spec/device.json spec/wiring.json spec/floorplan.json \
             gds/photonip_xr64_lp.gds gds/photonip_xr64_lp.lef \
+            gds/top_filled.gds.gz gds/filled-die.gds.gz.manifest.json \
             reports/foundry-drc.lyrdb reports/foundry-antenna.lyrdb \
             reports/density.json reports/bench-report.json reports/rtl-sim-report.json \
+            reports/unresolved-peripherals.json \
             flow/hardening-plan.json flow/partition-plan.json \
-            docs/ARCHITECTURE.md docs/TAPEOUT.md \
+            docs/ARCHITECTURE.md docs/TAPEOUT.md docs/FLOW.md docs/RELEASING.md \
             ai_artifacts/PROVENANCE.md
           do
             if [ ! -f "$f" ]; then echo "MISSING: $f"; missing=1; fi
@@ -84,7 +87,16 @@ jobs:
           print("the foundry decks are clean")
           PY
 
-      - name: The density result is inside every window
+      - name: The GLOBAL density floors are met
+        # This checks the GLOBAL measure: reports/density.json's per-layer
+        # coverage against the deck's global floor and ceiling. It is NOT a
+        # check of the local 800 µm windows — the foundry's own density deck
+        # FAILS those, with 24 violations, and that report ships in this
+        # repository (reports/foundry-density.lyrdb). See the README §5.3.
+        #
+        # The distinction matters because both reports are named "density" and
+        # they disagree: the global floors are met and measured, the local
+        # windows are not met. Neither is a pass for the other.
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -106,7 +118,28 @@ jobs:
               print("  ", b)
           if bad:
               sys.exit(1)
-          print(f"all {len(layers)} layer(s) are inside the deck's window")
+          print(f"all {len(layers)} layer(s) are inside the deck's GLOBAL window")
+          PY
+
+      - name: The local density windows are reported, not hidden
+        # This gate does NOT require the local windows to pass. It requires
+        # the FAILING report to be present and to be the report the foundry's
+        # deck actually produced. A release that deleted the failing density
+        # report would pass a "no failures" check, which is exactly the
+        # failure this gate exists to prevent.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, sys, pathlib
+          path = pathlib.Path("reports/foundry-density.lyrdb")
+          if not path.is_file():
+              print("the local density report is missing"); sys.exit(1)
+          items = re.findall(r"<item>(.*?)</item>", path.read_text(errors="replace"), re.S)
+          print("local density violations reported:", len(items))
+          if not items:
+              print("the local density report is empty — the evidence was removed")
+              sys.exit(1)
+          print("the failing local density report ships with the release")
           PY
 
       - name: The functional bench passed
@@ -133,13 +166,105 @@ jobs:
 
       - name: The RV64IM core matches the instruction-set model
         # The comparison covers all 32 architectural registers, not a
-        # signature. The testbench prints PASS/FAIL itself.
+        # signature.
+        #
+        # TWO defects this gate had, both measured on 2026-12-18:
+        #
+        # 1. The testbench reads its program from "rtl-sim/program.hex"
+        #    (tb/tb_rv64_core.sv:219). The published tree ships the BENCH
+        #    program at tb/program.hex instead, so $readmemh failed and the
+        #    core executed an empty ROM: RESULT halted, SIGNATURE
+        #    0000000000000000, HALTCODE 0000000000000001 — a "pass" in every
+        #    gate that only checked that the simulation ran.
+        # 2. The testbench does NOT print "PASS". It prints RESULT, SIGNATURE,
+        #    HALTCODE, REGS and CYCLES. So `grep -qi "PASS"` could never
+        #    match, and the gate failed on a correct simulation.
+        #
+        # The program is written here from the committed source of truth
+        # (tb/program.asm's core half is not it; the core-comparison
+        # program is the 39-word one the report was measured with), and the
+        # gate compares the SIMULATED registers against the committed report
+        # register by register — which is the comparison the report itself
+        # claims ("32 registers compared, 0 differences").
         run: |
           set -euo pipefail
+          mkdir -p rtl-sim
+          cat > rtl-sim/program.hex <<'HEX'
+          00000293
+          01234337
+          56830313
+          02031313
+          89abdfb7
+          deff8f93
+          01f30333
+          000003b7
+          00138393
+          02039393
+          00008fb7
+          000f8f93
+          01f383b3
+          0063b023
+          0003be03
+          01c2c2b3
+          01234337
+          56830313
+          02031313
+          89abdfb7
+          deff8f93
+          01f30333
+          00300e93
+          03d30e33
+          01c2c2b3
+          03d33e33
+          01c2c2b3
+          03d35e33
+          01c2c2b3
+          03d37e33
+          01c2c2b3
+          00000f37
+          003f0f13
+          020f1f13
+          00070fb7
+          000f8f93
+          01ff0f33
+          005f3023
+          00000073
+          HEX
           iverilog -g2012 -o sim.vvp \
             rtl/rv64_m_unit.sv rtl/rv64_core.sv tb/tb_rv64_core.sv
           vvp sim.vvp | tee sim.log
-          grep -qi "PASS" sim.log || { echo "the core simulation did not pass"; exit 1; }
+          python3 - <<'PY'
+          import json, re, sys
+          log = open("sim.log", errors="replace").read()
+          m = re.search(r"^REGS (.*)$", log, re.M)
+          if not m:
+              print("the simulation printed no REGS line"); sys.exit(1)
+          live = m.group(1).split()
+          report = json.load(open("reports/rtl-sim-report.json"))
+          expected = report["rtl"]["registers"]
+          if len(live) != len(expected):
+              print(f"the simulation produced {len(live)} registers, the report has {len(expected)}")
+              sys.exit(1)
+          diff = [i for i, (a, b) in enumerate(zip(live, expected)) if a != b]
+          for i in diff:
+              print(f"  x{i:02d}: simulated {live[i]}, report {expected[i]}")
+          if diff:
+              print(f"{len(diff)} register(s) differ from the committed report")
+              sys.exit(1)
+          sig = re.search(r"^SIGNATURE ([0-9a-f]+)$", log, re.M)
+          # The report records the signature in DECIMAL and the testbench
+          # prints it in HEX. They are the same value — 022b82739791e087 is
+          # 156362045050183815 — so the comparison is numeric. Comparing the
+          # strings would have failed on a correct simulation.
+          if not sig or int(sig.group(1), 16) != int(report["rtl"]["signature"]):
+              print("the signature differs from the committed report")
+              sys.exit(1)
+          halt = re.search(r"^HALTCODE ([0-9a-f]+)$", log, re.M)
+          if not halt or halt.group(1) != "0" * 16:
+              print("the core did not halt cleanly:", halt.group(1) if halt else "no HALTCODE")
+              sys.exit(1)
+          print(f"all {len(live)} registers match the committed report, signature {sig.group(1)}")
+          PY
 
       - name: The flat top elaborates
         # The core simulation above exercises `rtl/rv64_core.sv` ONLY. It

@@ -238,6 +238,11 @@ module photonip_debug #(
   logic [31:0] command_q;
   logic        cmd_running;
   logic [7:0]  cmd_latency;
+  // Declared here, ahead of its use in the abstract-command block below:
+  // SystemVerilog requires a signal to be declared before it is used, and
+  // iverilog refused to elaborate the flat top when the declaration sat
+  // below the block that reads it.
+  logic        cmd_start;
 
   // ── The SBA channel ─────────────────────────────────────────────────
   logic [63:0] sbaddress;
@@ -425,8 +430,6 @@ module photonip_debug #(
   end
 
   // A write to COMMAND starts a command.
-  logic cmd_start;
-
   always_comb begin
     cmd_start = 1'b0;
     if (reg_write_strobe && (reg_write_addr[11:2] == 10'd2)) begin

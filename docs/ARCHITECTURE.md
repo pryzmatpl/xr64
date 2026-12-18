@@ -142,7 +142,7 @@ clocks and the two resets.
 
 **Three are register-file stubs**: `camera`, `imu` and `display`. They are
 addressable MMIO windows with correct AXI behaviour and no signal processing
-behind them. The flow writes them to `harden/unresolved-peripherals.json` on
+behind them. The flow writes them to `reports/unresolved-peripherals.json` on
 every run, so they cannot be forgotten.
 
 That distinction matters more than it sounds. A die that carries a camera

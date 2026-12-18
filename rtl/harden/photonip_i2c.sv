@@ -64,6 +64,18 @@ module photonip_i2c #(
 
   output logic irq
 );
+  // ── the AXI4-Lite master engines' interface signals ─────────────────
+  // Declared here, ahead of every use: the module's own state block drives
+  // the *_start* signals, and the engines (below) drive the results.
+  logic [63:0] mw_start_addr;
+  logic [63:0] mw_start_data;
+  logic [7:0] mw_start_strb;
+  logic mw_start, mw_done, mw_error;
+
+  logic [63:0] mr_start_addr;
+  logic mr_start, mr_done, mr_error;
+  logic [63:0] mr_data;
+
   // ── the AXI4-Lite slave front-end ─────────────────────────────────────
   logic [63:0] awaddr_lat;
   logic [63:0] wdata_lat;
@@ -359,11 +371,6 @@ module photonip_i2c #(
   // AW -> W -> B, one beat. The caller pulses mw_start with the address, the
   // data and the strobe; the engine reports mw_done or mw_error. The caller
   // owns the mw_start_* signals; the engine owns the state and the results.
-  logic [63:0] mw_start_addr;
-  logic [63:0] mw_start_data;
-  logic [7:0] mw_start_strb;
-  logic mw_start, mw_done, mw_error;
-
   typedef enum logic [1:0] {
     MW_IDLE = 2'd0,
     MW_AW   = 2'd1,

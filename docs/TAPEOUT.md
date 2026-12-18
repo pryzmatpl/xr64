@@ -56,13 +56,34 @@ They are seconds, and they catch most of what people change.
 
 ```bash
 # The RV64IM core against the instruction-set model, register by register.
+#
+# The testbench reads its program from rtl-sim/program.hex, so that
+# directory has to exist and hold the 39-word core-comparison program. It
+# is NOT tb/program.hex — that is the NPU bench program. README §4.2 has
+# the program and the expected output.
+mkdir -p rtl-sim
+# <write the program — see README §4.2>
 iverilog -g2012 -o sim.vvp rtl/rv64_m_unit.sv rtl/rv64_core.sv tb/tb_rv64_core.sv
 vvp sim.vvp
 ```
 
 The comparison is of **all 32 architectural registers**, not just a
-signature. The expected result is `match` with an empty `differences` array
-in `reports/rtl-sim-report.json`.
+signature. The expected result is `SIGNATURE 022b82739791e087` with
+`HALTCODE 0000000000000000`, and every register in the `REGS` line matching
+`reports/rtl-sim-report.json`'s `rtl.registers` array.
+
+Also run the **flat-top elaboration**, because the core simulation above
+exercises `rtl/rv64_core.sv` only and says nothing about the top level:
+
+```bash
+iverilog -g2012 -o top.vvp -s photonip_xr64_lp_flat \
+  rtl/harden/*.sv tb/stub_sg13g2_sram.sv
+```
+
+**The physical flow in this tree is not runnable in place** — the scripts
+expect a `harden/` working directory that this repository does not ship.
+[`FLOW.md`](FLOW.md) §"Running the flow in this tree" gives the two ways to
+reproduce the die and the exact path remap.
 
 ---
 
@@ -217,7 +238,8 @@ Do not describe this design as "signed off". It is not.
 |---|---|---|
 | DRC (foundry deck) | **pass**, 0 violations | — |
 | Antenna (foundry deck) | **pass**, 0 violations | — |
-| Density | **pass** on the filled GDS | — |
+| Density — **global** floors | **pass**, 9/9 layers inside the deck's window | — |
+| Density — **local** 800 µm windows | **FAIL**, 24 violations | re-run the fill per window against the 800 µm grid (see §5) |
 | LVS | **not_run** — the PDK ships no runnable deck | compare the extracted netlist to the synthesised one with a tool of your choice |
 | Multi-corner STA | **not closed** | `bash scripts/run.sh signoff` — the flow runs `typ`, `slow` and `fast` |
 | IR/EM | **not_run** | the `irem` stage writes `harden/reports/ir-em-evidence.json` |
@@ -231,7 +253,7 @@ Do not describe this design as "signed off". It is not.
 
 `camera`, `imu` and `display` are **register-file stubs**: addressable MMIO
 windows with correct bus behaviour and no signal processing behind them. The
-flow lists them in `harden/unresolved-peripherals.json`.
+flow lists them in `reports/unresolved-peripherals.json`.
 
 They are named here rather than hidden because a die that carries a camera
 interface with nothing behind it is a different part from one that carries a

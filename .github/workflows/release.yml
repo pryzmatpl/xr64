@@ -1,6 +1,6 @@
 name: XR64 — release
 
-# Tag-driven only. The tag IS the version: `v0.1.0` publishes the
+# Tag-driven only. The tag IS the version: `v0.2.0` publishes the
 # `blueprint-complete` ladder rung, and the workflow refuses to publish a
 # tag whose name does not match the ladder rung it claims.
 #
@@ -46,10 +46,13 @@ jobs:
           set -euo pipefail
           missing=0
           for f in README.md LICENSE NOTICE THIRD-PARTY-LICENSES.md \
+                   CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CHANGELOG.md \
                    spec/device.json gds/photonip_xr64_lp.gds \
+                   gds/top_filled.gds.gz gds/filled-die.gds.gz.manifest.json \
                    reports/foundry-drc.lyrdb reports/foundry-antenna.lyrdb \
+                   reports/foundry-density.lyrdb \
                    reports/density.json reports/bench-report.json \
-                   flow/hardening-plan.json; do
+                   flow/hardening-plan.json docs/RELEASING.md; do
             [ -f "$f" ] || { echo "MISSING: $f"; missing=1; }
           done
           [ "$missing" -eq 0 ] || exit 1
@@ -117,6 +120,59 @@ jobs:
           print("manifest:", manifest["fileCount"], "files")
           PY
 
+      - name: The filled die is present and is the one the reports were measured on
+        # The release publishes the die its OWN reports describe, so the
+        # asset and the evidence are about the same geometry. The identity
+        # record carries both digests, and this step proves the asset
+        # decompresses to the source digest it claims — the two-way binding
+        # is checked here, not assumed.
+        #
+        # The die is in the tree as `gds/top_filled.gds.gz` (the gzip -1 -n
+        # derivative of `top_filled.gds`, 64,981,904 B, sha256 b98042de…)
+        # beside `gds/filled-die.gds.gz.manifest.json`. The raw die is
+        # 65 MB, under GitHub's 100 MiB blob limit, but it is a run artefact
+        # and the tree carries the deterministic compressed derivative.
+        #
+        # A second candidate exists in the run corpus — the four-chip
+        # `top_routed.gds` (347,747,722 B, sha256 d92051af…) — and it is NOT
+        # this one: its top structure is `photonip_xr64_lp_hardened_routed`,
+        # a different design from the `photonip_xr64_lp` the DRC, antenna and
+        # density reports were measured on. Publishing it would attach a die
+        # that none of this release's reports describe.
+        id: routed-asset
+        run: |
+          set -euo pipefail
+          ASSET="gds/top_filled.gds.gz"
+          MANIFEST="gds/filled-die.gds.gz.manifest.json"
+          for f in "$ASSET" "$MANIFEST"; do
+            [ -f "$f" ] || { echo "MISSING: $f"; exit 1; }
+          done
+          python3 - "$ASSET" "$MANIFEST" <<'PY'
+          import gzip, hashlib, json, os, sys
+          asset, manifest_path = sys.argv[1], sys.argv[2]
+          manifest = json.load(open(manifest_path))
+          max_bytes = 100 * 1024 * 1024
+          size = os.path.getsize(asset)
+          if size >= max_bytes:
+              sys.exit(f"refused(oversized): {size} bytes >= {max_bytes}")
+          data = open(asset, "rb").read()
+          digest = hashlib.sha256(data).hexdigest()
+          if digest != manifest["assetSha256"]:
+              sys.exit(f"refused(digest_mismatch): {digest} != {manifest['assetSha256']}")
+          source = hashlib.sha256()
+          with gzip.open(asset, "rb") as handle:
+              for chunk in iter(lambda: handle.read(1 << 20), b""):
+                  source.update(chunk)
+          if source.hexdigest() != manifest["sourceSha256"]:
+              sys.exit(
+                  "refused(digest_mismatch): the decompressed digest "
+                  f"{source.hexdigest()} != {manifest['sourceSha256']}"
+              )
+          print("filled die:", size, "bytes, asset sha256", digest)
+          print("decompressed sha256", source.hexdigest(), "matches the manifest")
+          PY
+          printf "files=%s\n%s\n" "$ASSET" "$MANIFEST" >> "$GITHUB_OUTPUT"
+
       - name: Publish
         uses: softprops/action-gh-release@v2
         with:
@@ -133,10 +189,33 @@ jobs:
             |---|---|
             | IHP SG13G2 DRC deck | 0 violations |
             | IHP SG13G2 antenna deck | 0 violations |
-            | density | all layers inside the deck's window |
+            | density — GLOBAL floors | all 9 layers inside the deck's window |
+            | density — LOCAL 800 µm windows | **FAIL, 24 violations** |
             | core vs instruction-set model | match, 32 registers |
             | functional bench | pass |
             | manufacturing grid | 0 off-grid coordinates |
+            | flat-top elaboration | elaborates |
+
+            The two density rows are different measures and they disagree. The
+            global floors are met and measured; the local per-window rules
+            are not met, and the foundry's own deck fails them with 24
+            violations. Both reports ship with this release —
+            `reports/density.json` and `reports/foundry-density.lyrdb`.
+
+            **The filled die ships with this release**
+
+            `gds/top_filled.gds.gz` is the **filled, placed-and-routed** die —
+            the one the DRC, antenna and density reports above were measured
+            on (source `top_filled.gds`, 64,981,904 B, sha256 `b98042de…`,
+            top cell `photonip_xr64_lp`), compressed with `gzip -1 -n` to
+            11,499,796 B. `gds/filled-die.gds.gz.manifest.json` carries the
+            compressed digest AND the source digest, so a reader proves
+            `gunzip(asset) → sha256 == sourceSha256`. The `gds/` file in the
+            tree proper is the 9 KB blueprint floorplan, not this die.
+
+            The die is **not** a tape-out: no foundry sign-off, no human
+            `SignoffRecord`, no silicon; LVS has not run; the local density
+            windows fail with 24 violations.
 
             **Not closed at this tag**
 
@@ -151,6 +230,8 @@ jobs:
             gds/photonip_xr64_lp.gds
             reports/foundry-drc.lyrdb
             reports/foundry-antenna.lyrdb
+            reports/foundry-density.lyrdb
             reports/density.json
             reports/bench-report.json
             reports/rtl-sim-report.json
+            ${{ steps.routed-asset.outputs.files }}
