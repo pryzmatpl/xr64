@@ -126,16 +126,16 @@ module photonip_xr64_lp_npu_flat #(
   output logic              m_axi_wvalid,
   input  logic              m_axi_wready,
   input  logic [1:0]        m_axi_bresp,
-  output logic              m_axi_bvalid,
-  input  logic              m_axi_bready,
+  input  logic              m_axi_bvalid,
+  output logic              m_axi_bready,
   output logic [ADDR_W-1:0] m_axi_araddr,
   output logic [2:0]        m_axi_arprot,
   output logic              m_axi_arvalid,
   input  logic              m_axi_arready,
   input  logic [DATA_W-1:0] m_axi_rdata,
   input  logic [1:0]        m_axi_rresp,
-  output logic              m_axi_rvalid,
-  input  logic              m_axi_rready
+  input  logic              m_axi_rvalid,
+  output logic              m_axi_rready
 );
   localparam logic [31:0] VERSION = 32'h0001_0000;
 
@@ -275,7 +275,18 @@ module photonip_xr64_lp_npu_flat #(
   // The AXI master half.
   //
   // One outstanding write and one outstanding read. The write path is
-  // AW then W; the read path is AR then R.
+  // AW then W then B; the read path is AR then R.
+  //
+  // A MASTER *drives* its request channels (AW/W/AR) and its READY on the
+  // response channels; it *receives* BVALID/RVALID and the read payload.
+  // The declarations were the wrong way round, and the response channels
+  // were therefore driven by the master AND by the fabric mux — a
+  // multiple-driver net that elaborates to nothing at all:
+  //
+  //     error: m_axi_bresp is not a valid l-value in photonip_xr64_lp_npu_flat
+  //     error: npu_m_bvalid cannot have multiple drivers
+  //
+  // A port list is not a comment. The master now drives what a master drives.
   always_comb begin
     m_axi_awaddr  = m_awaddr_q;
     m_axi_awprot  = 3'b000;
@@ -283,14 +294,13 @@ module photonip_xr64_lp_npu_flat #(
     m_axi_wdata   = m_wdata_q;
     m_axi_wstrb   = {DATA_W/8{1'b1}};
     m_axi_wvalid  = m_wvalid_q;
-    m_axi_bvalid  = m_bvalid_q;
-    m_axi_bresp   = 2'b00;
     m_axi_araddr  = m_araddr_q;
     m_axi_arprot  = 3'b000;
     m_axi_arvalid = m_arvalid_q;
-    m_axi_rvalid  = m_rvalid_q;
-    m_axi_rdata   = m_rdata_q;
-    m_axi_rresp   = 2'b00;
+    // READY on the response channels, asserted exactly while the engine
+    // is waiting for that response and low otherwise.
+    m_axi_bready  = (m_state == M_WRITE_RESP);
+    m_axi_rready  = (m_state == M_READ_DATA);
   end
 
   always_ff @(posedge clk or negedge rst_n) begin

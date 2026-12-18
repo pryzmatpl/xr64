@@ -370,10 +370,12 @@ module photonip_xr64_lp_flat (
       dma_awaddr = npu_m_awaddr; dma_awprot = npu_m_awprot; dma_awvalid = npu_m_awvalid;
       dma_wdata = npu_m_wdata; dma_wstrb = npu_m_wstrb; dma_wvalid = npu_m_wvalid;
       dma_araddr = npu_m_araddr; dma_arprot = npu_m_arprot; dma_arvalid = npu_m_arvalid;
+      dma_bready = npu_m_bready; dma_rready = npu_m_rready;
     end else if (dma_grant == 2'd2) begin
       dma_awaddr = perip_m_awaddr; dma_awprot = perip_m_awprot; dma_awvalid = perip_m_awvalid;
       dma_wdata = perip_m_wdata; dma_wstrb = perip_m_wstrb; dma_wvalid = perip_m_wvalid;
       dma_araddr = perip_m_araddr; dma_arprot = perip_m_arprot; dma_arvalid = perip_m_arvalid;
+      dma_bready = perip_m_bready; dma_rready = perip_m_rready;
     end
   end
 
