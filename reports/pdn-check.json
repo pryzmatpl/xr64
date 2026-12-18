@@ -1,0 +1,6 @@
+
+  "schemaVersion": "photonip.pdn-check/v1",
+  "core": { "VDD": false, "VSS": false },
+  "io": { "present": true, "connected": false },
+  "ok": false
+

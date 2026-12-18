@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "photonip.stream-check/v1",
+  "ok": true,
+  "gds": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64/harden/gds/top_routed.gds",
+  "shapes": 1802842,
+  "cells": 232,
+  "offGridVertices": 0,
+  "danglingReferences": 0,
+  "units": 0.001,
+  "topCell": "photonip_xr64_lp_hardened_routed",
+  "refs": 2232650,
+  "reason": null,
+  "checkedAt": "2026-11-28T06:00:15.504Z"
+}

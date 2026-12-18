@@ -137,6 +137,8 @@ flow/                OpenLane configs, SDC constraints, the hardening plan
 gds/                 layout: the blueprint floorplan, its LEF and its DEF
 reports/             the evidence: foundry DRC, antenna, density, bench, STA
 docs/                the datasheet, the tape-out guide, the architecture notes
+  DIE.md             the die document: what was built, and what is not proven
+  images/            the die shots, rendered from this run's own GDS and DEF
 ai_artifacts/        how this design was made — prompts, generators, decisions
 scripts/             the full-die hardening flow: Yosys, OpenROAD, KLayout
 spec/                the canonical device spec: blocks, wires, pads, memory map

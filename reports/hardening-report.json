@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "photonip.hardening-report/v2",
+  "designId": "photonip.xr64.lp",
+  "flatTopModule": "photonip_xr64_lp_flat",
+  "state": "assembled",
+  "stateDerivedFrom": [
+    "assemble",
+    "detail",
+    "finish",
+    "measure",
+    "padframe",
+    "route",
+    "synth"
+  ],
+  "executed": true,
+  "toolchain": {
+    "yosys": "0.46+e97731b9dda91fa5fa53ed87df7c34163ba59a41",
+    "openroad": "87af90f72f3f9be1fdfa1d886f0dd8d8b8f34694",
+    "klayout": "0.29.10",
+    "runs": {
+      "yosys": "container",
+      "openroad": "container",
+      "klayout": "container"
+    },
+    "container": "ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23",
+    "containerDigest": "sha256:0f09f8ac9da2c6a31595c8eb07de27844a2efd8a172ee28fe9b52ae2b86c9035",
+    "pdk": "ihp-sg13g2",
+    "pdkRef": "ihp-sg13g2",
+    "flow": {
+      "refRoot": "ihp-sg13g2",
+      "stdcellDir": "sg13g2_stdcell",
+      "sramDir": "sg13g2_sram",
+      "ioDir": "sg13g2_io",
+      "techLef": "sg13g2_tech.lef",
+      "stdcellLef": "sg13g2_stdcell.lef",
+      "sramLef": "RM_IHPSG13_1P_8192x32_c4.lef",
+      "ioLef": "sg13g2_io.lef",
+      "stdcellGds": "sg13g2_stdcell.gds",
+      "sramGds": "RM_IHPSG13_1P_8192x32_c4.gds",
+      "sramMacro": "RM_IHPSG13_1P_8192x32_c4",
+      "stdcellLib": "sg13g2_stdcell_typ_1p20V_25C.lib",
+      "sramLib": "RM_IHPSG13_1P_8192x32_c4_typ_1p20V_25C.lib",
+      "pdkCommit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+      "cells": {
+        "tieHi": "sg13g2_tiehi",
+        "tieHiPort": "L_HI",
+        "tieLo": "sg13g2_tielo",
+        "tieLoPort": "L_LO",
+        "clockBuffers": [
+          "sg13g2_buf_1",
+          "sg13g2_buf_2",
+          "sg13g2_buf_4",
+          "sg13g2_buf_8"
+        ],
+        "clockRootBuffer": "sg13g2_buf_16",
+        "fillers": [
+          "sg13g2_fill_1",
+          "sg13g2_fill_2",
+          "sg13g2_fill_4",
+          "sg13g2_fill_8"
+        ],
+        "site": "CoreSite"
+      },
+      "tracks": [
+        {
+          "layer": "Metal1",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal2",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal3",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal4",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "Metal5",
+          "xPitch": 0.48,
+          "yPitch": 0.42
+        },
+        {
+          "layer": "TopMetal1",
+          "xPitch": 3.28,
+          "yPitch": 3.28,
+          "xOffset": 1.64,
+          "yOffset": 1.64
+        },
+        {
+          "layer": "TopMetal2",
+          "xPitch": 4,
+          "yPitch": 4,
+          "xOffset": 2,
+          "yOffset": 2
+        }
+      ],
+      "wireRcLayer": "Metal3",
+      "rcxRulesDir": "libs.tech/librelane/openrcx",
+      "rcxRules": "IHP_rcx_patterns.rules",
+      "container": "ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23",
+      "containerDigest": "sha256:0f09f8ac9da2c6a31595c8eb07de27844a2efd8a172ee28fe9b52ae2b86c9035",
+      "toolVersions": {
+        "yosys": "0.46+e97731b9dda91fa5fa53ed87df7c34163ba59a41",
+        "openroad": "87af90f72f3f9be1fdfa1d886f0dd8d8b8f34694",
+        "klayout": "0.29.10"
+      },
+      "toolRuns": {
+        "yosys": "container",
+        "openroad": "container",
+        "klayout": "container"
+      },
+      "sramMacroWidthMm": 1.52016,
+      "sramMacroHeightMm": 0.6183
+    },
+    "bindingNote": "the 3 nm-class LP target has no public rule deck; the reference floorplan and hardening flow run on the IHP SG13G2 deck, and every technology-scoped claim remains scoped to that deck",
+    "pdkCommit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+    "stdcellLib": "sg13g2_stdcell_typ_1p20V_25C.lib",
+    "sramLib": "RM_IHPSG13_1P_8192x32_c4_typ_1p20V_25C.lib",
+    "measuredIn": "ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23@sha256:0f09f8ac9da2c6a31595c8eb07de27844a2efd8a172ee28fe9b52ae2b86c9035"
+  },
+  "planDigest": "0bda96fdb79211f6a0ec4c9eec242d1a7d6ea6618a61814745f865a64f84777e",
+  "startedAt": "",
+  "finishedAt": "2026-11-24T09:50:15Z",
+  "stages": [
+    {
+      "name": "synth",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "measure",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "padframe",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "place",
+      "status": "fail",
+      "exitCode": 1
+    },
+    {
+      "name": "route",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "detail",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "finish",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "assemble",
+      "status": "pass",
+      "exitCode": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "harden/constraints/top.sdc",
+      "bytes": 53,
+      "sha256": "873f09f596904f288e9bce265ce19e4605f51f114f27e95c89858a2425e3f7ca"
+    },
+    {
+      "path": "harden/netlist/top_netlist.v",
+      "bytes": 9653232,
+      "sha256": "25b75113b923cacf5d8c825c97f797188b8760a4d080e032c56510cc570ff6bd"
+    },
+    {
+      "path": "harden/pnr/top_placed.def",
+      "bytes": 122788377,
+      "sha256": "86c75d1fdd95f7e9a1e127310cd55bca50cf44eed2bfe447685bc80a9d955e95"
+    },
+    {
+      "path": "harden/pnr/top_routed.def",
+      "bytes": 122788444,
+      "sha256": "5faa58fc67ea725fcd3333a04b84c220a327da76f61435721ff8e01d2a329cac"
+    },
+    {
+      "path": "harden/pnr/top.route.guide",
+      "bytes": 25723029,
+      "sha256": "6321dc68428b1430082ceeef0eb698c259ce4dd5572853fdff919ae7f7bf47aa"
+    },
+    {
+      "path": "harden/pnr/top_detail.def",
+      "bytes": 217834012,
+      "sha256": "1c17b674c84fc67eade8bb10374638fccbef9ea97bf5f2e5517c26ac33da4def"
+    },
+    {
+      "path": "harden/pnr/top_final.def",
+      "bytes": 217834012,
+      "sha256": "1c17b674c84fc67eade8bb10374638fccbef9ea97bf5f2e5517c26ac33da4def"
+    },
+    {
+      "path": "harden/reports/top_drc.rpt",
+      "bytes": 37666,
+      "sha256": "3f418b675eb69a4e32e0a69caea5ebabdf896839d720bd1866a4b394fdc1cca8"
+    },
+    {
+      "path": "harden/reports/top_timing.rpt",
+      "bytes": 508,
+      "sha256": "cf6280d92838e465eefa0e3de71147663ffd1c5961922a7ac11df6d773106e00"
+    },
+    {
+      "path": "harden/gds/top_placed.gds",
+      "bytes": 4781650,
+      "sha256": "e2f4c2a8465d7ec91890f4c585ecf39e3873597c3a046546d1f9d2eb6870b349"
+    },
+    {
+      "path": "harden/gds/top_routed.gds",
+      "bytes": 246452914,
+      "sha256": "e32216b9a3533be7d3843527823f5aadee0cd53648a663b1572ae0624e42584b"
+    },
+    {
+      "path": "docs/screenshots/pnr-device.png",
+      "bytes": 22294,
+      "sha256": "fe8e236a42553e939291112ff70416e8372df8c8fe002fb15f401653670b5d4a"
+    },
+    {
+      "path": "docs/screenshots/pnr-routes.png",
+      "bytes": 1887772,
+      "sha256": "b44ce833a32147acc4171eb52215988a9ae899efbf6a18f058f34454d86500fe"
+    }
+  ],
+  "metrics": {
+    "drcSource": "top_drc.rpt",
+    "drcViolationCount": 296,
+    "staSource": "top_wns.rpt",
+    "worstNegativeSlackNs": -9.6351,
+    "totalNegativeSlackNs": -19477.1738,
+    "powerSource": "top_power.rpt",
+    "totalPowerWatts": 0.00978
+  },
+  "notes": [
+    "Flat-port top: Yosys cannot elaborate the interface-based reference top.",
+    "The CPU is PicoRV32 (ISC) configured as RV32IMC with AXI4-Lite.",
+    "The boot ROM is 1 KiB. The remaining ROM aperture is a firmware boundary, not a second macro.",
+    "Peripheral blocks are AXI register-file models in this reference; production UART/SPI/I2C/link IP is a separate choice.",
+    "A completed flow proves local P&R reproducibility. The signoff stage extracts parasitics and reports STA/power, but PDK DRC/LVS, package qualification and tape-out signoff remain separate."
+  ],
+  "partition": {
+    "planDigest": "d88e23d46efa1f8e5282d3c25ce437f302658be605a592ba3cd51a333b26a0bf",
+    "partitionCount": 4,
+    "partitions": [
+      {
+        "id": "p0_0",
+        "status": "skipped",
+        "exitCode": null
+      },
+      {
+        "id": "p0_1",
+        "status": "skipped",
+        "exitCode": null
+      },
+      {
+        "id": "p1_0",
+        "status": "skipped",
+        "exitCode": null
+      },
+      {
+        "id": "p1_1",
+        "status": "skipped",
+        "exitCode": null
+      }
+    ],
+    "stitchExecuted": false,
+    "boundaryRouted": false,
+    "boundaryState": "unknown"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "design": "PRIZM XR64",
+  "dieUm": {
+    "height": 7471.0,
+    "width": 4554.0
+  },
+  "drawableInstances": 1179085,
+  "macros": 41,
+  "nets": 93036,
+  "placedInstances": 1179085,
+  "routedSegments": 903269,
+  "segmentsByLayer": {
+    "Metal1": 61327,
+    "Metal2": 565905,
+    "Metal3": 240212,
+    "Metal4": 31497,
+    "Metal5": 4124,
+    "TopMetal1": 201,
+    "TopMetal2": 3
+  },
+  "vias": 836727
+}

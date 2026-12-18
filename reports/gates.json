@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "photonip.gates/v1",
+  "run": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64",
+  "generatedAt": "2026-12-06T01:00:32.567Z",
+  "gates": [
+    {
+      "id": "A",
+      "title": "Hierarchy freeze",
+      "status": "not_run",
+      "checks": [
+        {
+          "id": "A.gds",
+          "title": "Streamed GDS present",
+          "status": "pass",
+          "detail": "harden/gds/top_routed.gds · 232 cells · photonip_xr64_lp_hardened_routed"
+        },
+        {
+          "id": "A.lef",
+          "title": "LEF abstract present",
+          "status": "pass",
+          "detail": "harden/lef/photonip_xr64_lp_flat.lef · photonip_xr64_lp_flat · 4554 × 7471 µm · 40 pin(s)"
+        },
+        {
+          "id": "A.size",
+          "title": "Abstract size matches the hardened die",
+          "status": "pass",
+          "detail": "LEF 4554 × 7471 µm; GDS 4554.001 × 7471.001 µm"
+        },
+        {
+          "id": "A.pins",
+          "title": "Abstract exposes the block interface",
+          "status": "pass",
+          "detail": "40 LEF pin(s)"
+        },
+        {
+          "id": "A.preflight",
+          "title": "Run started from a decidable request",
+          "status": "not_run",
+          "advisory": true,
+          "detail": "no preflight.json — this run was produced before the request preflight existed, so what it was asked to be is not recorded"
+        },
+        {
+          "id": "A.netlist",
+          "title": "Hardened netlist present",
+          "status": "pass",
+          "detail": "harden/netlist/top_netlist.v"
+        },
+        {
+          "id": "A.rtl-sim",
+          "title": "RTL functional simulation",
+          "status": "pass",
+          "detail": "pass: rtl-sim-report.json"
+        },
+        {
+          "id": "A.cocotb",
+          "title": "Cocotb block simulation",
+          "status": "not_run",
+          "detail": "not run: this profile has no generated RTL bench for cocotb"
+        },
+        {
+          "id": "A.abstract-shared",
+          "title": "Abstract is unique to this block",
+          "status": "pass",
+          "detail": "no other block shares this LEF hash"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Density-aware routing and fill",
+      "status": "fail",
+      "checks": [
+        {
+          "id": "B.density.Metal2",
+          "title": "Metal2 global density",
+          "status": "fail",
+          "detail": "6.24 % outside the official limit"
+        },
+        {
+          "id": "B.density.Metal3",
+          "title": "Metal3 global density",
+          "status": "fail",
+          "detail": "9.32 % outside the official limit"
+        },
+        {
+          "id": "B.density.Metal4",
+          "title": "Metal4 global density",
+          "status": "fail",
+          "detail": "23.37 % outside the official limit"
+        },
+        {
+          "id": "B.density.Metal5",
+          "title": "Metal5 global density",
+          "status": "fail",
+          "detail": "4.65 % outside the official limit"
+        },
+        {
+          "id": "B.density.TopMetal1",
+          "title": "TopMetal1 global density",
+          "status": "fail",
+          "detail": "4.08 % outside the official limit"
+        },
+        {
+          "id": "B.density.TopMetal2",
+          "title": "TopMetal2 global density",
+          "status": "fail",
+          "detail": "2.79 % outside the official limit"
+        },
+        {
+          "id": "B.density",
+          "title": "All density windows",
+          "status": "fail",
+          "detail": "6 density finding(s) across 6 layer(s)"
+        },
+        {
+          "id": "B.fill.Metal2",
+          "title": "Metal2 filler present",
+          "status": "fail",
+          "detail": "density fails but no fill record"
+        },
+        {
+          "id": "B.fill.Metal3",
+          "title": "Metal3 filler present",
+          "status": "fail",
+          "detail": "density fails but no fill record"
+        },
+        {
+          "id": "B.fill.Metal4",
+          "title": "Metal4 filler present",
+          "status": "fail",
+          "detail": "density fails but no fill record"
+        },
+        {
+          "id": "B.fill.Metal5",
+          "title": "Metal5 filler present",
+          "status": "fail",
+          "detail": "density fails but no fill record"
+        },
+        {
+          "id": "B.fill.TopMetal1",
+          "title": "TopMetal1 filler present",
+          "status": "fail",
+          "detail": "density fails but no fill record"
+        },
+        {
+          "id": "B.fill.TopMetal2",
+          "title": "TopMetal2 filler present",
+          "status": "fail",
+          "detail": "density fails but no fill record"
+        },
+        {
+          "id": "B.precheck",
+          "title": "Fill-aware precheck clean",
+          "status": "not_run",
+          "detail": "the official precheck has no completion line (still running or aborted); partial empty tables are not a pass"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Antenna and via integrity",
+      "status": "fail",
+      "checks": [
+        {
+          "id": "C.antenna",
+          "title": "Antenna check after last metal edit",
+          "status": "fail",
+          "detail": "latest log entry is fail — 735 net / 1003 pin violation(s)"
+        },
+        {
+          "id": "C.via",
+          "title": "Via-stack integrity after last metal edit",
+          "status": "not_run",
+          "detail": "latest log entry is not_run; top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Foundry signoff authority",
+      "status": "fail",
+      "checks": [
+        {
+          "id": "D.drc",
+          "title": "Official DRC deck",
+          "status": "fail",
+          "detail": "233 item(s) in 1 table(s) — violated: metal1:Offgrid, Slt:c.M1, topmetal2:Offgrid, Slt:c.M2, metal2:Offgrid, Slt:c.TM2"
+        },
+        {
+          "id": "D.antenna",
+          "title": "Official antenna deck",
+          "status": "pass",
+          "detail": "0 item(s) in 1 table(s)"
+        },
+        {
+          "id": "D.density",
+          "title": "Official density deck",
+          "status": "fail",
+          "detail": "62 item(s) in 1 table(s) — violated: TM1.c, M1Fil.h, GFil.g, M4.j, M1.j, M5.j (+9 more)"
+        },
+        {
+          "id": "D.erc",
+          "title": "Electrical rule checks (well and latch-up tables)",
+          "status": "pass",
+          "detail": "4 table(s) clean: latchup, nbulay, nwell, pwellblock"
+        },
+        {
+          "id": "D.lvs",
+          "title": "LVS against schematic netlist",
+          "status": "not_run",
+          "detail": "layout extracts cleanly with 0 error(s), but no schematic netlist exists to compare against — extraction is not LVS"
+        },
+        {
+          "id": "D.sim.gate-level",
+          "title": "Post-synthesis gate-level simulation",
+          "status": "not_run",
+          "detail": "not run: no gate-level.json; run `photonip signoff simulations --run <dir> --execute` (required by digital block(s): cpu, npu, sram, npu_sram, rom, camera, imu, display, interconnect, timer, watchdog, plic, clock, debug, gpio, uart, spi, i2c)"
+        },
+        {
+          "id": "D.sim.post-layout",
+          "title": "Post-layout simulation",
+          "status": "not_run",
+          "detail": "not run: no post-layout.json; a routed netlist plus SDF simulation has not been run (required by digital block(s): cpu, npu, sram, npu_sram, rom, camera, imu, display, interconnect, timer, watchdog, plic, clock, debug, gpio, uart, spi, i2c)"
+        },
+        {
+          "id": "D.sim.power-ir",
+          "title": "IR/EM integrity",
+          "status": "not_run",
+          "detail": "not run: no harden/reports/ir-em-evidence.json; run the irem stage (required by digital block(s): cpu, npu, sram, npu_sram, rom, camera, imu, display, interconnect, timer, watchdog, plic, clock, debug, gpio, uart, spi, i2c)"
+        },
+        {
+          "id": "D.sim.corners",
+          "title": "Multi-corner timing/power",
+          "status": "fail",
+          "detail": "failed: top_timing.rpt, top_wns.rpt"
+        },
+        {
+          "id": "D.streamback",
+          "title": "GDS streams back in clean and on grid",
+          "status": "pass",
+          "detail": "1802842 shape(s), self-contained, on grid"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Tapeout package closure",
+      "status": "pass",
+      "checks": [
+        {
+          "id": "E.package",
+          "title": "Tapeout package manifest",
+          "status": "pass",
+          "detail": "photonip.tapeout-package/v1"
+        },
+        {
+          "id": "E.sha",
+          "title": "GDS hash matches the package",
+          "status": "pass",
+          "detail": "manifest e32216b9a3533be7…; file e32216b9a3533be7…"
+        },
+        {
+          "id": "E.die",
+          "title": "Die size matches the package",
+          "status": "pass",
+          "detail": "GDS 4554.001 × 7471.001 µm"
+        },
+        {
+          "id": "E.top",
+          "title": "Top cell matches the package",
+          "status": "pass",
+          "detail": "GDS top photonip_xr64_lp_hardened_routed; manifest photonip_xr64_lp_hardened_routed"
+        },
+        {
+          "id": "E.layers",
+          "title": "Layer map covers the streamed layers",
+          "status": "pass",
+          "detail": "41 layer(s) mapped"
+        },
+        {
+          "id": "E.reports",
+          "title": "Package reports are present",
+          "status": "pass",
+          "detail": "6 report(s) present"
+        }
+      ]
+    }
+  ],
+  "freeze": {
+    "schemaVersion": "photonip.interface-freeze/v1",
+    "blocks": [
+      {
+        "id": "four-chip-showcase/xr64-64",
+        "lef": "harden/lef/photonip_xr64_lp_flat.lef",
+        "lefSha256": "75b4e9f11f912b1eab8c4a843f2e809036f26d02a400da14378e815b4014ab8a",
+        "lefWidthUm": 4554,
+        "lefHeightUm": 7471,
+        "pins": [
+          "IOVDD",
+          "IOVSS",
+          "VDD",
+          "VSS",
+          "clk",
+          "gpio[0]",
+          "gpio[1]",
+          "gpio[2]",
+          "gpio[3]",
+          "gpio[4]",
+          "gpio[5]",
+          "gpio[6]",
+          "gpio[7]",
+          "i2c_scl",
+          "i2c_sda",
+          "jtag_tck",
+          "jtag_tdi",
+          "jtag_tdo",
+          "jtag_tms",
+          "jtag_trst_n",
+          "link_rx_n",
+          "link_rx_p",
+          "link_tx_n",
+          "link_tx_p",
+          "rst_n",
+          "rtc_clk",
+          "spi_cs_n",
+          "spi_miso",
+          "spi_mosi",
+          "spi_sck",
+          "status[0]",
+          "status[1]",
+          "status[2]",
+          "status[3]",
+          "status[4]",
+          "status[5]",
+          "status[6]",
+          "status[7]",
+          "uart_rx",
+          "uart_tx"
+        ],
+        "gds": "harden/gds/top_routed.gds",
+        "gdsSha256": "e32216b9a3533be7d3843527823f5aadee0cd53648a663b1572ae0624e42584b",
+        "dieWidthUm": 4554.001,
+        "dieHeightUm": 7471.001,
+        "netlist": "harden/netlist/top_netlist.v",
+        "status": "unhardened"
+      }
+    ]
+  },
+  "simulations": {
+    "rtl": {
+      "status": "pass",
+      "report": "rtl-sim-report.json",
+      "notes": "RTL core and the instruction-set model agree on the core-only program; the NPU and memories are not in this simulation.",
+      "evidence": {
+        "cocotb": {
+          "schemaVersion": "photonip.cocotb/v1",
+          "status": "not-run",
+          "simulator": "none",
+          "image": "photonip/cocotb:2.2.0",
+          "tests": [],
+          "durationMs": 0,
+          "reason": "this profile has no generated RTL bench for cocotb"
+        }
+      }
+    },
+    "behavioral": {
+      "status": "pass",
+      "report": "bench-report.json",
+      "notes": "Functional ISS + behavioural NPU, not RTL or gate-level simulation. 4 vector(s), 0 failed.",
+      "evidence": {
+        "instructions": 187,
+        "cycles": 251,
+        "ipc": 0.7450199203187251,
+        "vectors": 4,
+        "failed": 0
+      }
+    },
+    "gate-level": {
+      "status": "not_run",
+      "notes": "no gate-level.json; run `photonip signoff simulations --run <dir> --execute`"
+    },
+    "post-layout": {
+      "status": "not_run",
+      "notes": "no post-layout.json; a routed netlist plus SDF simulation has not been run"
+    },
+    "power-ir": {
+      "status": "not_run",
+      "notes": "no harden/reports/ir-em-evidence.json; run the irem stage"
+    },
+    "corners": {
+      "status": "fail",
+      "report": "top_timing.rpt, top_wns.rpt",
+      "notes": "1 corner(s): typ; worst max -9.64, worst min -0.31. The signoff requires the slow and fast corners as well as typ. A negative slack is a timing violation.",
+      "evidence": {
+        "corners": [
+          "typ"
+        ],
+        "reports": 2,
+        "worstMax": -9.64,
+        "worstMin": -0.31
+      }
+    },
+    "photonic-em": {
+      "status": "not_run",
+      "notes": "no solver-result.json; the analytic model is not an EM/FDTD result"
+    },
+    "antenna-via": {
+      "status": "fail",
+      "report": "harden/tapeout/antenna-via-log.json",
+      "notes": "latest entry 2026-12-05T13:52:06.496Z: antenna fail, via not_run"
+    },
+    "analog": {
+      "status": "not_run",
+      "report": "bench-report.json",
+      "notes": "bench-report.json records a \"A 64-bit program stores and loads across the 4 GiB boundary and drives the NPU through its control window.\" workload, which is not the analogue comparison"
+    }
+  },
+  "ready": false,
+  "blockers": 24,
+  "waivers": []
+}

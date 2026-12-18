@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "photonip.tapeout-package/v1",
+  "generatedAt": "2026-12-06T01:00:27.976Z",
+  "gds": "harden/gds/top_routed.gds",
+  "gdsSha256": "e32216b9a3533be7d3843527823f5aadee0cd53648a663b1572ae0624e42584b",
+  "topCell": "photonip_xr64_lp_hardened_routed",
+  "dieUm": {
+    "width": 4554.001,
+    "height": 7471.001
+  },
+  "layersFile": "harden/tapeout/layers.json",
+  "reports": [
+    "harden/tapeout/gates.json",
+    "harden/tapeout/gates.md",
+    "harden/tapeout/density.json",
+    "harden/reports/hardening-report.json",
+    "harden/reports/top_timing.rpt",
+    "harden/reports/top_power.rpt"
+  ]
+}
