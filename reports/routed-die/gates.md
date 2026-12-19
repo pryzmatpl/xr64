@@ -1,7 +1,7 @@
 # Foundry gates — xr64-64
 
-**Status:** NOT READY — 24 blocker(s), 0 waiver(s)
-**Generated:** 2026-12-06T01:00:32.567Z
+**Status:** NOT READY — 25 blocker(s), 0 waiver(s)
+**Generated:** 2026-12-19T08:10:46.440Z
 **Run:** `/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64`
 
 ## Gate A — Hierarchy freeze: NOT_RUN
@@ -16,7 +16,6 @@
 | Hardened netlist present | pass | harden/netlist/top_netlist.v |
 | RTL functional simulation | pass | pass: rtl-sim-report.json |
 | Cocotb block simulation | not_run | not run: this profile has no generated RTL bench for cocotb |
-| Abstract is unique to this block | pass | no other block shares this LEF hash |
 
 ## Gate B — Density-aware routing and fill: FAIL
 
@@ -41,18 +40,18 @@
 
 | Check | Status | Detail |
 |---|---|---|
-| Antenna check after last metal edit | fail | latest log entry is fail — 735 net / 1003 pin violation(s) |
-| Via-stack integrity after last metal edit | not_run | latest log entry is not_run; top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it |
+| Antenna check after last metal edit | fail | the log measured a different die (sha256:e32216b9a35… vs the streamed GDS) — re-run `photonip signoff antenna` |
+| Via-stack integrity after last metal edit | fail | the log measured a different die (sha256:e32216b9a35… vs the streamed GDS) — re-run `photonip signoff antenna` |
 
 ## Gate D — Foundry signoff authority: FAIL
 
 | Check | Status | Detail |
 |---|---|---|
-| Official DRC deck | fail | 233 item(s) in 1 table(s) — violated: metal1:Offgrid, Slt:c.M1, topmetal2:Offgrid, Slt:c.M2, metal2:Offgrid, Slt:c.TM2 |
-| Official antenna deck | pass | 0 item(s) in 1 table(s) |
-| Official density deck | fail | 62 item(s) in 1 table(s) — violated: TM1.c, M1Fil.h, GFil.g, M4.j, M1.j, M5.j (+9 more) |
+| Official DRC deck | fail | 1822 item(s) in 1 table(s) — violated: M5.a, M4.f, M4.b, Pin.f_M3, V3.b, metal4:Offgrid (+13 more) |
+| Official antenna deck | fail | 75 item(s) in 1 table(s) — violated: Ant.e_Metal4, Ant.e_TopMetal2, Ant.e_TopMetal1, Ant.e_Metal3, Ant.e_Metal5 |
+| Official density deck | fail | 684 item(s) in 1 table(s) — violated: M4Fil.h, M3Fil.h, TM1.c, M1.j, AFil.g, TM2.c (+8 more) |
 | Electrical rule checks (well and latch-up tables) | pass | 4 table(s) clean: latchup, nbulay, nwell, pwellblock |
-| LVS against schematic netlist | not_run | layout extracts cleanly with 0 error(s), but no schematic netlist exists to compare against — extraction is not LVS |
+| LVS against schematic netlist | not_run | layout extracts cleanly with 1 error(s), but no schematic netlist exists to compare against — extraction is not LVS |
 | Post-synthesis gate-level simulation | not_run | not run: no gate-level.json; run `photonip signoff simulations --run <dir> --execute` (required by digital block(s): cpu, npu, sram, npu_sram, rom, camera, imu, display, interconnect, timer, watchdog, plic, clock, debug, gpio, uart, spi, i2c) |
 | Post-layout simulation | not_run | not run: no post-layout.json; a routed netlist plus SDF simulation has not been run (required by digital block(s): cpu, npu, sram, npu_sram, rom, camera, imu, display, interconnect, timer, watchdog, plic, clock, debug, gpio, uart, spi, i2c) |
 | IR/EM integrity | not_run | not run: no harden/reports/ir-em-evidence.json; run the irem stage (required by digital block(s): cpu, npu, sram, npu_sram, rom, camera, imu, display, interconnect, timer, watchdog, plic, clock, debug, gpio, uart, spi, i2c) |
@@ -69,6 +68,10 @@
 | Top cell matches the package | pass | GDS top photonip_xr64_lp_hardened_routed; manifest photonip_xr64_lp_hardened_routed |
 | Layer map covers the streamed layers | pass | 41 layer(s) mapped |
 | Package reports are present | pass | 6 report(s) present |
+
+## Gate F — not applicable
+
+this run declares no board — no board.json at its root, so it owes no board check. That is the absence of an obligation, not a pass.
 
 ## Simulations
 
