@@ -1,7 +1,7 @@
 # Foundry gates — xr64-64
 
 **Status:** NOT READY — 25 blocker(s), 0 waiver(s)
-**Generated:** 2026-12-19T08:10:46.440Z
+**Generated:** 2026-12-19T09:42:24.000Z
 **Run:** `/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64`
 
 ## Gate A — Hierarchy freeze: NOT_RUN
@@ -40,8 +40,8 @@
 
 | Check | Status | Detail |
 |---|---|---|
-| Antenna check after last metal edit | fail | the log measured a different die (sha256:e32216b9a35… vs the streamed GDS) — re-run `photonip signoff antenna` |
-| Via-stack integrity after last metal edit | fail | the log measured a different die (sha256:e32216b9a35… vs the streamed GDS) — re-run `photonip signoff antenna` |
+| Antenna check after last metal edit | fail | latest log entry is fail — 735 net / 1003 pin violation(s) |
+| Via-stack integrity after last metal edit | not_run | latest log entry is not_run; top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it |
 
 ## Gate D — Foundry signoff authority: FAIL
 
