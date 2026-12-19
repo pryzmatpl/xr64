@@ -1,0 +1,2538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description>DRC Run Report at</description>
+ <original-file/>
+ <generator>drc: script='/pdk/5e6d592e4002946a4616f798c357f0f3c06cf3b6/ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/antenna.drc'</generator>
+ <top-cell>photonip_xr64_lp_hardened_routed</top-cell>
+ <tags>
+  <tag>
+   <name>tv2_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>m4_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>sum_m1_m3</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>m3_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>v2_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>sum_m1_m2</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>v3_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>m1_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>tm1_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>v1_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>tm2_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>has_diode</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>m5_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>m2_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>tv1_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>v4_ratio</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>sum_m1_m4</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>sum_m1_m5</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>sum_m1_tm1</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>sum_m1_tm2</name>
+   <description/>
+  </tag>
+ </tags>
+ <categories>
+  <category>
+   <name>Ant.a</name>
+   <description>7.1 Ant.a: Max. ratio of GatPoly over field oxide area to connected Gate area: 200.0</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.c</name>
+   <description>7.1 Ant.c: Max. ratio of Cont area to connected Gate area: 20.0</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.b_Metal1</name>
+   <description>7.1 Ant.b_Metal1: Max. ratio of cumulative Metal1 area to connected Gate area (without protection diode) = 200.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.e_Metal1</name>
+   <description>7.1 Ant.e_Metal1: Max. ratio of cumulative Metal1 area to connected Gate area (with protection diode) = 20000.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.b_Metal2</name>
+   <description>7.1 Ant.b_Metal2: Max. ratio of cumulative Metal2 area to connected Gate area (without protection diode) = 200.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.e_Metal2</name>
+   <description>7.1 Ant.e_Metal2: Max. ratio of cumulative Metal2 area to connected Gate area (with protection diode) = 20000.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.b_Metal3</name>
+   <description>7.1 Ant.b_Metal3: Max. ratio of cumulative Metal3 area to connected Gate area (without protection diode) = 200.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.e_Metal3</name>
+   <description>7.1 Ant.e_Metal3: Max. ratio of cumulative Metal3 area to connected Gate area (with protection diode) = 20000.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.b_Metal4</name>
+   <description>7.1 Ant.b_Metal4: Max. ratio of cumulative Metal4 area to connected Gate area (without protection diode) = 200.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.e_Metal4</name>
+   <description>7.1 Ant.e_Metal4: Max. ratio of cumulative Metal4 area to connected Gate area (with protection diode) = 20000.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.b_Metal5</name>
+   <description>7.1 Ant.b_Metal5: Max. ratio of cumulative Metal5 area to connected Gate area (without protection diode) = 200.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.e_Metal5</name>
+   <description>7.1 Ant.e_Metal5: Max. ratio of cumulative Metal5 area to connected Gate area (with protection diode) = 20000.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.b_TopMetal1</name>
+   <description>7.1 Ant.b_TopMetal1: Max. ratio of cumulative TopMetal1 area to connected Gate area (without protection diode) = 200.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.e_TopMetal1</name>
+   <description>7.1 Ant.e_TopMetal1: Max. ratio of cumulative TopMetal1 area to connected Gate area (with protection diode) = 20000.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.b_TopMetal2</name>
+   <description>7.1 Ant.b_TopMetal2: Max. ratio of cumulative TopMetal2 area to connected Gate area (without protection diode) = 200.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.e_TopMetal2</name>
+   <description>7.1 Ant.e_TopMetal2: Max. ratio of cumulative TopMetal2 area to connected Gate area (with protection diode) = 20000.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.d_Via1</name>
+   <description>7.1 Ant.d_Via1: Max. ratio of cumulative Via1 area to connected Gate area (without protection diode) = 20.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.f_Via1</name>
+   <description>7.1 Ant.f_Via1: Max. ratio of cumulative Via1 area to connected Gate area (with protection diode) = 500.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.d_Via2</name>
+   <description>7.1 Ant.d_Via2: Max. ratio of cumulative Via2 area to connected Gate area (without protection diode) = 20.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.f_Via2</name>
+   <description>7.1 Ant.f_Via2: Max. ratio of cumulative Via2 area to connected Gate area (with protection diode) = 500.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.d_Via3</name>
+   <description>7.1 Ant.d_Via3: Max. ratio of cumulative Via3 area to connected Gate area (without protection diode) = 20.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.f_Via3</name>
+   <description>7.1 Ant.f_Via3: Max. ratio of cumulative Via3 area to connected Gate area (with protection diode) = 500.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.d_Via4</name>
+   <description>7.1 Ant.d_Via4: Max. ratio of cumulative Via4 area to connected Gate area (without protection diode) = 20.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.f_Via4</name>
+   <description>7.1 Ant.f_Via4: Max. ratio of cumulative Via4 area to connected Gate area (with protection diode) = 500.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.d_TopVia1</name>
+   <description>7.1 Ant.d_TopVia1: Max. ratio of cumulative TopVia1 area to connected Gate area (without protection diode) = 20.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.f_TopVia1</name>
+   <description>7.1 Ant.f_TopVia1: Max. ratio of cumulative TopVia1 area to connected Gate area (with protection diode) = 500.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.d_TopVia2</name>
+   <description>7.1 Ant.d_TopVia2: Max. ratio of cumulative TopVia2 area to connected Gate area (without protection diode) = 20.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.f_TopVia2</name>
+   <description>7.1 Ant.f_TopVia2: Max. ratio of cumulative TopVia2 area to connected Gate area (with protection diode) = 500.0.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.g</name>
+   <description>7.1 Ant.g: Minimum Size of protection diode (µm²): 0.16</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.h</name>
+   <description>7.1. Ant.h: dantenna in NWell not allowed.</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Ant.i</name>
+   <description>7.1. Ant.i: dpantenna in PWell not allowed.</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>photonip_xr64_lp_hardened_routed</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2161.54;4387.73,2161.99;4392.38,2161.99;4392.38,2161.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2081.54;4387.73,2081.99;4392.38,2081.99;4392.38,2081.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2001.54;4387.73,2001.99;4392.38,2001.99;4392.38,2001.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1921.54;4387.73,1921.99;4392.38,1921.99;4392.38,1921.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1841.54;4387.73,1841.99;4392.38,1841.99;4392.38,1841.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1761.54;4387.73,1761.99;4392.38,1761.99;4392.38,1761.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1681.54;4387.73,1681.99;4392.38,1681.99;4392.38,1681.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1601.54;4387.73,1601.99;4392.38,1601.99;4392.38,1601.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1521.54;4387.73,1521.99;4392.38,1521.99;4392.38,1521.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4393.62,620.925;4393.62,621.055;4396.37,621.055;4396.37,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4397.73,620.925;4397.73,621.375;4399.63,621.375;4399.63,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22964.5163459</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 16.9238150705</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 0.171929824561</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.0844444444444</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4397.73,617.415;4397.73,617.865;4399.63,617.865;4399.63,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22964.5163459</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 16.9238150705</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 0.171929824561</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.0844444444444</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.63,617.415;4387.63,617.545;4392.38,617.545;4392.38,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4393.62,617.415;4393.62,617.545;4396.37,617.545;4396.37,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal3'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.63,620.925;4387.63,621.055;4392.38,621.055;4392.38,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2161.54;4387.73,2161.99;4392.38,2161.99;4392.38,2161.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2081.54;4387.73,2081.99;4392.38,2081.99;4392.38,2081.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2001.54;4387.73,2001.99;4392.38,2001.99;4392.38,2001.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1921.54;4387.73,1921.99;4392.38,1921.99;4392.38,1921.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1841.54;4387.73,1841.99;4392.38,1841.99;4392.38,1841.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1761.54;4387.73,1761.99;4392.38,1761.99;4392.38,1761.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1681.54;4387.73,1681.99;4392.38,1681.99;4392.38,1681.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1601.54;4387.73,1601.99;4392.38,1601.99;4392.38,1601.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1521.54;4387.73,1521.99;4392.38,1521.99;4392.38,1521.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4393.62,620.925;4393.62,621.055;4396.37,621.055;4396.37,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4397.73,620.925;4397.73,621.375;4399.63,621.375;4399.63,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22964.5163459</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 16.9238150705</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 0.171929824561</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.0844444444444</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23245.5244249</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4397.73,617.415;4397.73,617.865;4399.63,617.865;4399.63,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22964.5163459</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 16.9238150705</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 0.171929824561</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.0844444444444</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23245.5244249</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.63,617.415;4387.63,617.545;4392.38,617.545;4392.38,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4393.62,617.415;4393.62,617.545;4396.37,617.545;4396.37,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal4'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.63,620.925;4387.63,621.055;4392.38,621.055;4392.38,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2161.54;4387.73,2161.99;4392.38,2161.99;4392.38,2161.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2081.54;4387.73,2081.99;4392.38,2081.99;4392.38,2081.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2001.54;4387.73,2001.99;4392.38,2001.99;4392.38,2001.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1921.54;4387.73,1921.99;4392.38,1921.99;4392.38,1921.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1841.54;4387.73,1841.99;4392.38,1841.99;4392.38,1841.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1761.54;4387.73,1761.99;4392.38,1761.99;4392.38,1761.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1681.54;4387.73,1681.99;4392.38,1681.99;4392.38,1681.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1601.54;4387.73,1601.99;4392.38,1601.99;4392.38,1601.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1521.54;4387.73,1521.99;4392.38,1521.99;4392.38,1521.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4393.62,620.925;4393.62,621.055;4396.37,621.055;4396.37,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4397.73,620.925;4397.73,621.375;4399.63,621.375;4399.63,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22964.5163459</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 16.9238150705</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 0.171929824561</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23380.6123307</value>
+    <value>[#v1_ratio] float: 0.0844444444444</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23245.5244249</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4397.73,617.415;4397.73,617.865;4399.63,617.865;4399.63,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22964.5163459</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 16.9238150705</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 0.171929824561</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23380.6123307</value>
+    <value>[#v1_ratio] float: 0.0844444444444</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23245.5244249</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.63,617.415;4387.63,617.545;4392.38,617.545;4392.38,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4393.62,617.415;4393.62,617.545;4396.37,617.545;4396.37,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_Metal5'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.63,620.925;4387.63,621.055;4392.38,621.055;4392.38,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2161.54;4387.73,2161.99;4392.38,2161.99;4392.38,2161.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2081.54;4387.73,2081.99;4392.38,2081.99;4392.38,2081.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2001.54;4387.73,2001.99;4392.38,2001.99;4392.38,2001.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1921.54;4387.73,1921.99;4392.38,1921.99;4392.38,1921.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1841.54;4387.73,1841.99;4392.38,1841.99;4392.38,1841.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1761.54;4387.73,1761.99;4392.38,1761.99;4392.38,1761.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1681.54;4387.73,1681.99;4392.38,1681.99;4392.38,1681.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1601.54;4387.73,1601.99;4392.38,1601.99;4392.38,1601.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1521.54;4387.73,1521.99;4392.38,1521.99;4392.38,1521.54)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4393.62,620.925;4393.62,621.055;4396.37,621.055;4396.37,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23446.2188421</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4397.73,620.925;4397.73,621.375;4399.63,621.375;4399.63,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22964.5163459</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 16.9238150705</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 0.171929824561</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23380.6123307</value>
+    <value>[#v1_ratio] float: 0.0844444444444</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23443.8896437</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23245.5244249</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4397.73,617.415;4397.73,617.865;4399.63,617.865;4399.63,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22964.5163459</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 16.9238150705</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 0.171929824561</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23380.6123307</value>
+    <value>[#v1_ratio] float: 0.0844444444444</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23443.8896437</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23245.5244249</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.63,617.415;4387.63,617.545;4392.38,617.545;4392.38,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23446.2188421</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4393.62,617.415;4393.62,617.545;4396.37,617.545;4396.37,617.415)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23446.2188421</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal1'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.63,620.925;4387.63,621.055;4392.38,621.055;4392.38,620.925)</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23446.2188421</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2161.54;4387.73,2161.99;4392.38,2161.99;4392.38,2161.54)</value>
+    <value>[#sum_m1_tm2] float: 24025.4222302</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2081.54;4387.73,2081.99;4392.38,2081.99;4392.38,2081.54)</value>
+    <value>[#sum_m1_tm2] float: 24025.4222302</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,2001.54;4387.73,2001.99;4392.38,2001.99;4392.38,2001.54)</value>
+    <value>[#sum_m1_tm2] float: 24025.4222302</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1921.54;4387.73,1921.99;4392.38,1921.99;4392.38,1921.54)</value>
+    <value>[#sum_m1_tm2] float: 24025.4222302</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1841.54;4387.73,1841.99;4392.38,1841.99;4392.38,1841.54)</value>
+    <value>[#sum_m1_tm2] float: 24025.4222302</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1761.54;4387.73,1761.99;4392.38,1761.99;4392.38,1761.54)</value>
+    <value>[#sum_m1_tm2] float: 24025.4222302</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1681.54;4387.73,1681.99;4392.38,1681.99;4392.38,1681.54)</value>
+    <value>[#sum_m1_tm2] float: 24025.4222302</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1601.54;4387.73,1601.99;4392.38,1601.99;4392.38,1601.54)</value>
+    <value>[#sum_m1_tm2] float: 24025.4222302</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.73,1521.54;4387.73,1521.99;4392.38,1521.99;4392.38,1521.54)</value>
+    <value>[#sum_m1_tm2] float: 24025.4222302</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 23515.5221392</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 2.5418080446</value>
+    <value>[#sum_m1_m2] float: 567.92960839</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 520.506406478</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23931.618124</value>
+    <value>[#v1_ratio] float: 2.5763122262</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23994.8954371</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23796.5302182</value>
+    <value>[#m2_ratio] float: 47.4232019116</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4393.62,620.925;4393.62,621.055;4396.37,621.055;4396.37,620.925)</value>
+    <value>[#sum_m1_tm2] float: 23476.7456353</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23446.2188421</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4397.73,620.925;4397.73,621.375;4399.63,621.375;4399.63,620.925)</value>
+    <value>[#sum_m1_tm2] float: 23474.4164369</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22964.5163459</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 16.9238150705</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 0.171929824561</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23380.6123307</value>
+    <value>[#v1_ratio] float: 0.0844444444444</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23443.8896437</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23245.5244249</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4397.73,617.415;4397.73,617.865;4399.63,617.865;4399.63,617.415)</value>
+    <value>[#sum_m1_tm2] float: 23474.4164369</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22964.5163459</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 16.9238150705</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 0.171929824561</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23380.6123307</value>
+    <value>[#v1_ratio] float: 0.0844444444444</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23443.8896437</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23245.5244249</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.63,617.415;4387.63,617.545;4392.38,617.545;4392.38,617.415)</value>
+    <value>[#sum_m1_tm2] float: 23476.7456353</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23446.2188421</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4393.62,617.415;4393.62,617.545;4396.37,617.545;4396.37,617.415)</value>
+    <value>[#sum_m1_tm2] float: 23476.7456353</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23446.2188421</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Ant.e_TopMetal2'</category>
+   <cell>photonip_xr64_lp_hardened_routed</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (4387.63,620.925;4387.63,621.055;4392.38,621.055;4392.38,620.925)</value>
+    <value>[#sum_m1_tm2] float: 23476.7456353</value>
+    <value>[#tv2_ratio] float: 4.22506774523</value>
+    <value>[#m4_ratio] float: 281.008078984</value>
+    <value>[#sum_m1_m3] float: 22966.8455443</value>
+    <value>[#m3_ratio] float: 22947.5925308</value>
+    <value>[#v2_ratio] float: 0.0986338797814</value>
+    <value>[#sum_m1_m2] float: 19.253013451</value>
+    <value>[#v3_ratio] float: 135.495480716</value>
+    <value>[#m1_ratio] float: 2.50112820513</value>
+    <value>[#tm1_ratio] float: 63.2773130339</value>
+    <value>[#sum_m1_m5] float: 23382.9415291</value>
+    <value>[#v1_ratio] float: 0.777538461538</value>
+    <value>[#tm2_ratio] float: 30.5267931249</value>
+    <value>[#sum_m1_tm1] float: 23446.2188421</value>
+    <value>[#has_diode] float: 1</value>
+    <value>[#m5_ratio] float: 135.087905813</value>
+    <value>[#sum_m1_m4] float: 23247.8536233</value>
+    <value>[#m2_ratio] float: 16.7518852459</value>
+    <value>[#tv1_ratio] float: 1.57875094368</value>
+    <value>[#v4_ratio] float: 1.32041963555</value>
+   </values>
+  </item>
+ </items>
+</report-database>
