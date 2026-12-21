@@ -1,7 +1,7 @@
 # Foundry gates — xr64-64
 
-**Status:** NOT READY — 25 blocker(s), 0 waiver(s)
-**Generated:** 2026-12-19T09:42:24.000Z
+**Status:** NOT READY — 24 blocker(s), 0 waiver(s)
+**Generated:** 2026-12-21T06:53:04.057Z
 **Run:** `/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64`
 
 ## Gate A — Hierarchy freeze: NOT_RUN
@@ -40,16 +40,16 @@
 
 | Check | Status | Detail |
 |---|---|---|
-| Antenna check after last metal edit | fail | latest log entry is fail — 735 net / 1003 pin violation(s) |
-| Via-stack integrity after last metal edit | not_run | latest log entry is not_run; top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it |
+| Antenna check after last metal edit | fail | latest log entry is fail — 0 net / 0 pin violation(s); official antenna deck: 75 violation(s) — 'Ant.e_Metal3', 'Ant.e_Metal4', 'Ant.e_Metal5', 'Ant.e_TopMetal1', 'Ant.e_TopMetal2' |
+| Via-stack integrity after last metal edit | pass | latest log entry is pass |
 
 ## Gate D — Foundry signoff authority: FAIL
 
 | Check | Status | Detail |
 |---|---|---|
-| Official DRC deck | fail | 1822 item(s) in 1 table(s) — violated: M5.a, M4.f, M4.b, Pin.f_M3, V3.b, metal4:Offgrid (+13 more) |
-| Official antenna deck | fail | 75 item(s) in 1 table(s) — violated: Ant.e_Metal4, Ant.e_TopMetal2, Ant.e_TopMetal1, Ant.e_Metal3, Ant.e_Metal5 |
-| Official density deck | fail | 684 item(s) in 1 table(s) — violated: M4Fil.h, M3Fil.h, TM1.c, M1.j, AFil.g, TM2.c (+8 more) |
+| Official DRC deck | fail | 2386 item(s) in 1 table(s) — violated: TM2.a, M5.a, TM2.b, M3.b, M2.b, M2.d (+21 more) |
+| Official antenna deck | fail | 75 item(s) in 1 table(s) — violated: Ant.e_TopMetal1, Ant.e_TopMetal2, Ant.e_Metal3, Ant.e_Metal5, Ant.e_Metal4 |
+| Official density deck | fail | 684 item(s) in 1 table(s) — violated: M5Fil.h, AFil.g, AFil.g2, M1Fil.h, M4Fil.h, M3.j (+8 more) |
 | Electrical rule checks (well and latch-up tables) | pass | 4 table(s) clean: latchup, nbulay, nwell, pwellblock |
 | LVS against schematic netlist | not_run | layout extracts cleanly with 1 error(s), but no schematic netlist exists to compare against — extraction is not LVS |
 | Post-synthesis gate-level simulation | not_run | not run: no gate-level.json; run `photonip signoff simulations --run <dir> --execute` (required by digital block(s): cpu, npu, sram, npu_sram, rom, camera, imu, display, interconnect, timer, watchdog, plic, clock, debug, gpio, uart, spi, i2c) |

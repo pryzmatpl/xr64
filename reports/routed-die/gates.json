@@ -1,7 +1,7 @@
 {
   "schemaVersion": "photonip.gates/v1",
   "run": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64",
-  "generatedAt": "2026-12-19T09:42:24.000Z",
+  "generatedAt": "2026-12-21T06:53:04.057Z",
   "gates": [
     {
       "id": "A",
@@ -159,13 +159,13 @@
           "id": "C.antenna",
           "title": "Antenna check after last metal edit",
           "status": "fail",
-          "detail": "latest log entry is fail — 735 net / 1003 pin violation(s)"
+          "detail": "latest log entry is fail — 0 net / 0 pin violation(s); official antenna deck: 75 violation(s) — 'Ant.e_Metal3', 'Ant.e_Metal4', 'Ant.e_Metal5', 'Ant.e_TopMetal1', 'Ant.e_TopMetal2'"
         },
         {
           "id": "C.via",
           "title": "Via-stack integrity after last metal edit",
-          "status": "not_run",
-          "detail": "latest log entry is not_run; top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it"
+          "status": "pass",
+          "detail": "latest log entry is pass"
         }
       ]
     },
@@ -178,19 +178,19 @@
           "id": "D.drc",
           "title": "Official DRC deck",
           "status": "fail",
-          "detail": "1822 item(s) in 1 table(s) — violated: M5.a, M4.f, M4.b, Pin.f_M3, V3.b, metal4:Offgrid (+13 more)"
+          "detail": "2386 item(s) in 1 table(s) — violated: TM2.a, M5.a, TM2.b, M3.b, M2.b, M2.d (+21 more)"
         },
         {
           "id": "D.antenna",
           "title": "Official antenna deck",
           "status": "fail",
-          "detail": "75 item(s) in 1 table(s) — violated: Ant.e_Metal4, Ant.e_TopMetal2, Ant.e_TopMetal1, Ant.e_Metal3, Ant.e_Metal5"
+          "detail": "75 item(s) in 1 table(s) — violated: Ant.e_TopMetal1, Ant.e_TopMetal2, Ant.e_Metal3, Ant.e_Metal5, Ant.e_Metal4"
         },
         {
           "id": "D.density",
           "title": "Official density deck",
           "status": "fail",
-          "detail": "684 item(s) in 1 table(s) — violated: M4Fil.h, M3Fil.h, TM1.c, M1.j, AFil.g, TM2.c (+8 more)"
+          "detail": "684 item(s) in 1 table(s) — violated: M5Fil.h, AFil.g, AFil.g2, M1Fil.h, M4Fil.h, M3.j (+8 more)"
         },
         {
           "id": "D.erc",
@@ -401,7 +401,7 @@
     "antenna-via": {
       "status": "fail",
       "report": "harden/tapeout/antenna-via-log.json",
-      "notes": "latest entry 2026-12-05T13:52:06.496Z: antenna fail, via not_run"
+      "notes": "latest entry 2026-12-21T02:10:17.549501Z: antenna fail, via pass"
     },
     "analog": {
       "status": "not_run",
@@ -663,7 +663,7 @@
     }
   },
   "ready": false,
-  "blockers": 25,
+  "blockers": 24,
   "waivers": [],
   "boardGate": {
     "applicable": false,
