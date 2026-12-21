@@ -1,7 +1,7 @@
 {
   "schemaVersion": "photonip.gates/v1",
   "run": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64",
-  "generatedAt": "2026-12-21T06:53:04.057Z",
+  "generatedAt": "2026-12-21T06:57:43.157Z",
   "gates": [
     {
       "id": "A",
@@ -65,46 +65,70 @@
       "status": "fail",
       "checks": [
         {
+          "id": "B.density.Activ",
+          "title": "Activ global density",
+          "status": "fail",
+          "detail": "0.00 % outside the official limit"
+        },
+        {
+          "id": "B.density.GatPoly",
+          "title": "GatPoly global density",
+          "status": "fail",
+          "detail": "0.00 % outside the official limit"
+        },
+        {
+          "id": "B.density.Metal1",
+          "title": "Metal1 global density",
+          "status": "fail",
+          "detail": "0.00 % outside the official limit"
+        },
+        {
           "id": "B.density.Metal2",
           "title": "Metal2 global density",
           "status": "fail",
-          "detail": "6.24 % outside the official limit"
+          "detail": "0.00 % outside the official limit"
         },
         {
           "id": "B.density.Metal3",
           "title": "Metal3 global density",
           "status": "fail",
-          "detail": "9.32 % outside the official limit"
+          "detail": "0.00 % outside the official limit"
         },
         {
           "id": "B.density.Metal4",
           "title": "Metal4 global density",
           "status": "fail",
-          "detail": "23.37 % outside the official limit"
-        },
-        {
-          "id": "B.density.Metal5",
-          "title": "Metal5 global density",
-          "status": "fail",
-          "detail": "4.65 % outside the official limit"
+          "detail": "0.00 % outside the official limit"
         },
         {
           "id": "B.density.TopMetal1",
           "title": "TopMetal1 global density",
           "status": "fail",
-          "detail": "4.08 % outside the official limit"
-        },
-        {
-          "id": "B.density.TopMetal2",
-          "title": "TopMetal2 global density",
-          "status": "fail",
-          "detail": "2.79 % outside the official limit"
+          "detail": "0.00 % outside the official limit"
         },
         {
           "id": "B.density",
           "title": "All density windows",
           "status": "fail",
-          "detail": "6 density finding(s) across 6 layer(s)"
+          "detail": "7 density finding(s) across 7 layer(s)"
+        },
+        {
+          "id": "B.fill.Activ",
+          "title": "Activ filler present",
+          "status": "fail",
+          "detail": "density fails but no fill record"
+        },
+        {
+          "id": "B.fill.GatPoly",
+          "title": "GatPoly filler present",
+          "status": "fail",
+          "detail": "density fails but no fill record"
+        },
+        {
+          "id": "B.fill.Metal1",
+          "title": "Metal1 filler present",
+          "status": "fail",
+          "detail": "density fails but no fill record"
         },
         {
           "id": "B.fill.Metal2",
@@ -125,20 +149,8 @@
           "detail": "density fails but no fill record"
         },
         {
-          "id": "B.fill.Metal5",
-          "title": "Metal5 filler present",
-          "status": "fail",
-          "detail": "density fails but no fill record"
-        },
-        {
           "id": "B.fill.TopMetal1",
           "title": "TopMetal1 filler present",
-          "status": "fail",
-          "detail": "density fails but no fill record"
-        },
-        {
-          "id": "B.fill.TopMetal2",
-          "title": "TopMetal2 filler present",
           "status": "fail",
           "detail": "density fails but no fill record"
         },
@@ -663,7 +675,7 @@
     }
   },
   "ready": false,
-  "blockers": 24,
+  "blockers": 26,
   "waivers": [],
   "boardGate": {
     "applicable": false,

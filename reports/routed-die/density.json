@@ -1,55 +1,11 @@
 {
   "schemaVersion": "photonip.tapeout-density/v1",
   "pdk": "ihp-sg13g2",
-  "gds": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64/harden/gds/top_routed.gds",
-  "topCell": "photonip_xr64_lp_hardened_routed",
-  "dieAreaUm2": 34022946.025001004,
+  "gds": "runs/four-chip-showcase/xr64-64/harden/gds/top_placed.gds",
+  "gdsDigest": "sha256:621392f578562462b30191f60fbf63004e159347ab5958ed9a3c98b530ad6f22",
+  "topCell": "photonip_xr64_lp_hardened",
+  "dieAreaUm2": 15255907450334.227,
   "dieBasis": "top-cell-drawing",
-  "strayPlacements": {
-    "count": 144,
-    "examples": [
-      {
-        "cell": "sg13g2_Filler4000",
-        "because": "placed at (2260.00, 7471.00) its extent is x 2259.4..2280.6, y 7471.0..7651.0"
-      },
-      {
-        "cell": "RM_IHPSG13_1P_8192x32_c4",
-        "because": "placed at (3831.90, 3590.58) its extent is x 3831.9..5352.1, y 3590.6..4208.9"
-      },
-      {
-        "cell": "sg13g2_IOPadVss",
-        "because": "placed at (3380.00, 7471.00) its extent is x 3379.4..3460.6, y 7471.0..7651.0"
-      },
-      {
-        "cell": "RM_IHPSG13_1P_8192x32_c4",
-        "because": "placed at (3831.90, 5230.68) its extent is x 3831.9..5352.1, y 5230.7..5849.0"
-      },
-      {
-        "cell": "sg13g2_Filler10000",
-        "because": "placed at (3940.00, 7471.00) its extent is x 3939.4..3990.6, y 7471.0..7651.0"
-      },
-      {
-        "cell": "sg13g2_Filler4000",
-        "because": "placed at (4554.00, 7060.00) its extent is x 4553.4..4574.6, y 7060.0..7240.0"
-      },
-      {
-        "cell": "sg13g2_Filler10000",
-        "because": "placed at (4554.00, 7140.00) its extent is x 4553.4..4604.6, y 7140.0..7320.0"
-      },
-      {
-        "cell": "sg13g2_Filler400",
-        "because": "placed at (4180.00, 7471.00) its extent is x 4179.4..4182.6, y 7471.0..7651.0"
-      },
-      {
-        "cell": "sg13g2_Filler1000",
-        "because": "placed at (4260.00, 7471.00) its extent is x 4259.4..4265.6, y 7471.0..7651.0"
-      },
-      {
-        "cell": "sg13g2_Filler200",
-        "because": "placed at (4100.00, 7471.00) its extent is x 4099.5..4101.5, y 7471.0..7651.0"
-      }
-    ]
-  },
   "windowUm": 800,
   "stepUm": 400,
   "layers": [
@@ -59,11 +15,11 @@
         "layer": 1,
         "datatype": 0
       },
-      "areaUm2": 14159796.468075003,
-      "globalCoverage": 0.41618372664348324,
+      "areaUm2": 7673901.568374999,
+      "globalCoverage": 5.030118066301509e-7,
       "globalMin": 0.35,
       "globalMax": 0.55,
-      "globalPass": true,
+      "globalPass": false,
       "coverageIsExact": true
     },
     {
@@ -72,11 +28,11 @@
         "layer": 5,
         "datatype": 0
       },
-      "areaUm2": 8720856.173399998,
-      "globalCoverage": 0.2563227818952442,
+      "areaUm2": 3350788.384749999,
+      "globalCoverage": 2.1963874621411588e-7,
       "globalMin": 0.15,
       "globalMax": 1,
-      "globalPass": true,
+      "globalPass": false,
       "coverageIsExact": true
     },
     {
@@ -85,11 +41,11 @@
         "layer": 8,
         "datatype": 0
       },
-      "areaUm2": 12047836.681349969,
-      "globalCoverage": 0.35410915540638027,
+      "areaUm2": 7472965.776349999,
+      "globalCoverage": 4.898407912265017e-7,
       "globalMin": 0.35,
       "globalMax": 0.6,
-      "globalPass": true,
+      "globalPass": false,
       "coverageIsExact": true
     },
     {
@@ -98,8 +54,8 @@
         "layer": 10,
         "datatype": 0
       },
-      "areaUm2": 2123314.860799464,
-      "globalCoverage": 0.06240831876343669,
+      "areaUm2": 1705324.1004,
+      "globalCoverage": 1.1178123005476412e-7,
       "globalMin": 0.35,
       "globalMax": 0.6,
       "globalPass": false,
@@ -111,8 +67,8 @@
         "layer": 30,
         "datatype": 0
       },
-      "areaUm2": 3171945.4269000483,
-      "globalCoverage": 0.09322959347991837,
+      "areaUm2": 1712981.4342000007,
+      "globalCoverage": 1.1228315587103754e-7,
       "globalMin": 0.35,
       "globalMax": 0.6,
       "globalPass": false,
@@ -124,21 +80,8 @@
         "layer": 50,
         "datatype": 0
       },
-      "areaUm2": 7950243.808207952,
-      "globalCoverage": 0.23367299828668256,
-      "globalMin": 0.35,
-      "globalMax": 0.6,
-      "globalPass": false,
-      "coverageIsExact": true
-    },
-    {
-      "name": "Metal5",
-      "drawing": {
-        "layer": 67,
-        "datatype": 0
-      },
-      "areaUm2": 1582972.3882079986,
-      "globalCoverage": 0.04652661139469776,
+      "areaUm2": 6359979.2652,
+      "globalCoverage": 4.1688632983026296e-7,
       "globalMin": 0.35,
       "globalMax": 0.6,
       "globalPass": false,
@@ -150,26 +93,16 @@
         "layer": 126,
         "datatype": 0
       },
-      "areaUm2": 1388232.5380000002,
-      "globalCoverage": 0.04080283162368974,
-      "globalMin": 0.25,
-      "globalMax": 0.7,
-      "globalPass": false,
-      "coverageIsExact": true
-    },
-    {
-      "name": "TopMetal2",
-      "drawing": {
-        "layer": 134,
-        "datatype": 0
-      },
-      "areaUm2": 948252.91,
-      "globalCoverage": 0.027870981816307074,
+      "areaUm2": 0,
+      "globalCoverage": 0,
       "globalMin": 0.25,
       "globalMax": 0.7,
       "globalPass": false,
       "coverageIsExact": true
     }
   ],
-  "generatedAt": "2026-12-05T15:53:14.091Z"
+  "subject": "unknown",
+  "signoff": false,
+  "pdkCommit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
+  "generatedAt": "2026-12-21T06:57:37.955Z"
 }

@@ -1,7 +1,7 @@
 # Foundry gates — xr64-64
 
-**Status:** NOT READY — 24 blocker(s), 0 waiver(s)
-**Generated:** 2026-12-21T06:53:04.057Z
+**Status:** NOT READY — 26 blocker(s), 0 waiver(s)
+**Generated:** 2026-12-21T06:57:43.157Z
 **Run:** `/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64`
 
 ## Gate A — Hierarchy freeze: NOT_RUN
@@ -21,19 +21,21 @@
 
 | Check | Status | Detail |
 |---|---|---|
-| Metal2 global density | fail | 6.24 % outside the official limit |
-| Metal3 global density | fail | 9.32 % outside the official limit |
-| Metal4 global density | fail | 23.37 % outside the official limit |
-| Metal5 global density | fail | 4.65 % outside the official limit |
-| TopMetal1 global density | fail | 4.08 % outside the official limit |
-| TopMetal2 global density | fail | 2.79 % outside the official limit |
-| All density windows | fail | 6 density finding(s) across 6 layer(s) |
+| Activ global density | fail | 0.00 % outside the official limit |
+| GatPoly global density | fail | 0.00 % outside the official limit |
+| Metal1 global density | fail | 0.00 % outside the official limit |
+| Metal2 global density | fail | 0.00 % outside the official limit |
+| Metal3 global density | fail | 0.00 % outside the official limit |
+| Metal4 global density | fail | 0.00 % outside the official limit |
+| TopMetal1 global density | fail | 0.00 % outside the official limit |
+| All density windows | fail | 7 density finding(s) across 7 layer(s) |
+| Activ filler present | fail | density fails but no fill record |
+| GatPoly filler present | fail | density fails but no fill record |
+| Metal1 filler present | fail | density fails but no fill record |
 | Metal2 filler present | fail | density fails but no fill record |
 | Metal3 filler present | fail | density fails but no fill record |
 | Metal4 filler present | fail | density fails but no fill record |
-| Metal5 filler present | fail | density fails but no fill record |
 | TopMetal1 filler present | fail | density fails but no fill record |
-| TopMetal2 filler present | fail | density fails but no fill record |
 | Fill-aware precheck clean | not_run | the official precheck has no completion line (still running or aborted); partial empty tables are not a pass |
 
 ## Gate C — Antenna and via integrity: FAIL
