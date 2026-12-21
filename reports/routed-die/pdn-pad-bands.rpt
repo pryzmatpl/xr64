@@ -1,0 +1,49 @@
+PhotonIP: the I/O pads' supply bands, measured on the placed die.
+
+Each pad on an edge carries its supply pins in the SAME band, and
+each pin is a thin strip pointing INWARD from the edge. A strap
+running along the edge, inside that band, lands every pad's pin on
+that edge -- that is the fix this toolchain cannot yet express.
+
+edge   pin     axis  band_um                width_um pads
+------------------------------------------------------------------------
+core_grid GROUND  x     140.0..158.0           18.0      17
+core_grid GROUND  x     4396.0..4414.0         18.0      39
+core_grid GROUND  x     0.0..3.0               3.0       3
+core_grid GROUND  x     4551.0..4554.0         3.0       7
+core_grid GROUND  y     140.0..158.0           18.0      7
+core_grid GROUND  y     7313.0..7331.0         18.0      7
+core_grid GROUND  y     0.0..3.0               3.0       2
+core_grid GROUND  y     7468.0..7471.0         3.0       2
+core_grid POWER   x     0.0..3.0               3.0       3
+core_grid POWER   x     4551.0..4554.0         3.0       7
+core_grid POWER   x     160.0..178.0           18.0      17
+core_grid POWER   x     4376.0..4394.0         18.0      39
+core_grid POWER   y     0.0..3.0               3.0       2
+core_grid POWER   y     7468.0..7471.0         3.0       2
+core_grid POWER   y     160.0..178.0           18.0      7
+core_grid POWER   y     7293.0..7311.0         18.0      7
+io_grid GROUND  x     126.0..134.0           8.0       17
+io_grid GROUND  x     4420.0..4428.0         8.0       39
+io_grid GROUND  x     34.5..60.0             25.5      17
+io_grid GROUND  x     4494.0..4519.5         25.5      39
+io_grid GROUND  x     7.0..32.5              25.5      17
+io_grid GROUND  x     4521.5..4547.0         25.5      39
+io_grid GROUND  y     126.0..134.0           8.0       7
+io_grid GROUND  y     7337.0..7345.0         8.0       7
+io_grid GROUND  y     34.5..60.0             25.5      7
+io_grid GROUND  y     7411.0..7436.5         25.5      7
+io_grid GROUND  y     7.0..32.5              25.5      7
+io_grid GROUND  y     7438.5..7464.0         25.5      7
+io_grid GROUND  y     0.0..3.0               3.0       1
+io_grid GROUND  y     7468.0..7471.0         3.0       1
+io_grid POWER   x     93.5..119.0            25.5      17
+io_grid POWER   x     4435.0..4460.5         25.5      39
+io_grid POWER   x     66.0..91.5             25.5      17
+io_grid POWER   x     4462.5..4488.0         25.5      39
+io_grid POWER   y     93.5..119.0            25.5      7
+io_grid POWER   y     7352.0..7377.5         25.5      7
+io_grid POWER   y     66.0..91.5             25.5      7
+io_grid POWER   y     7379.5..7405.0         25.5      7
+io_grid POWER   y     0.0..3.0               3.0       2
+io_grid POWER   y     7468.0..7471.0         3.0       2

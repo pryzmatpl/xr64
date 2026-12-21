@@ -1,0 +1,27 @@
+PhotonIP: the PDN grid's own keyword surface, measured on the tool.
+
+Probed in photonip/openlane2:ihp-v3.0.0.dev23-klayout, 2026-12-21T13:58:37Z, OpenROAD 26Q4-3689-gd8cef75187-dirty.
+
+The tool's own answer to 'help define_pdn_grid':
+  define_pdn_grid [-name <name>] [-macro] [-existing]
+    [-grid_over_pg_pins|-grid_over_boundary]
+    [-voltage_domains <list_of_voltage_domains>]
+    [-orient <...>] [-instances <...>] [-cells <...>] [-default]
+    [-halo <list_of_halo_values>] [-pins <list_of_pin_layers>]
+    [-starts_with (POWER|GROUND)] [-obstructions <...>]
+    [-power_switch_cell <name>] [-power_control <signal_name>]
+    [-power_control_network (STAR|DAISY)]
+    [-connect_to_pads] [-connect_to_pad_layers layers]
+
+WHAT THE TOOL SAID WHEN THE KEYWORD WAS USED:
+
+  
+  connect_to_pads :: PROBE_ERR=PDN-1022
+  connect_to_pad_layers :: PROBE_ERR=PDN-1022
+  grid_over_boundary :: PROBE_ERR=STA-0562
+  CLOSED [-halo 400] :: CLOSED_ERR=STA-0562
+  CLOSED [-area {0 0 4554.001 7471.001}] :: CLOSED_ERR=STA-0562
+
+A refusal that names the keyword as unknown means the keyword is NOT
+accepted. The help text LISTS keywords this build's parser refuses,
+so the help is not the contract and guessing is fatal.
