@@ -1,6 +1,12 @@
-
+{
   "schemaVersion": "photonip.pdn-check/v1",
-  "core": { "VDD": false, "VSS": false },
-  "io": { "present": true, "connected": false },
-  "ok": false
-
+  "ok": false,
+  "core": { "vdd": false, "vss": false },
+  "io": { "iovdd": false, "iovss": false },
+  "reports": {
+    "vdd": "harden/reports/pdn-vdd.rpt",
+    "vss": "harden/reports/pdn-vss.rpt"
+    , "iovdd": "harden/reports/pdn-iovdd.rpt",
+    "iovss": "harden/reports/pdn-iovss.rpt"
+  }
+}

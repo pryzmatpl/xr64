@@ -2,13 +2,14 @@
   "schemaVersion": "photonip.hardening-report/v2",
   "designId": "photonip.xr64.lp",
   "flatTopModule": "photonip_xr64_lp_flat",
-  "state": "assembled",
+  "state": "placed",
   "stateDerivedFrom": [
     "assemble",
     "detail",
     "finish",
     "measure",
     "padframe",
+    "place",
     "route",
     "synth"
   ],
@@ -128,7 +129,7 @@
   },
   "planDigest": "0bda96fdb79211f6a0ec4c9eec242d1a7d6ea6618a61814745f865a64f84777e",
   "startedAt": "",
-  "finishedAt": "2026-11-24T09:50:15Z",
+  "finishedAt": "2026-12-21T13:01:01Z",
   "stages": [
     {
       "name": "synth",
@@ -144,11 +145,6 @@
       "name": "padframe",
       "status": "pass",
       "exitCode": 0
-    },
-    {
-      "name": "place",
-      "status": "fail",
-      "exitCode": 1
     },
     {
       "name": "route",
@@ -169,6 +165,11 @@
       "name": "assemble",
       "status": "pass",
       "exitCode": 0
+    },
+    {
+      "name": "place",
+      "status": "pass",
+      "exitCode": 0
     }
   ],
   "artifacts": [
@@ -184,18 +185,18 @@
     },
     {
       "path": "harden/pnr/top_placed.def",
-      "bytes": 122788377,
-      "sha256": "86c75d1fdd95f7e9a1e127310cd55bca50cf44eed2bfe447685bc80a9d955e95"
+      "bytes": 116908712,
+      "sha256": "04c4d7db1dc6352334fe7c04c572ee07facc318b63f15993e03bcc67ba03b82d"
     },
     {
       "path": "harden/pnr/top_routed.def",
-      "bytes": 122788444,
-      "sha256": "5faa58fc67ea725fcd3333a04b84c220a327da76f61435721ff8e01d2a329cac"
+      "bytes": 124485673,
+      "sha256": "01f1d84c30eb0522837b855b1787421ef6ac267393a2cbdc9199fb3fe80f74bd"
     },
     {
       "path": "harden/pnr/top.route.guide",
-      "bytes": 25723029,
-      "sha256": "6321dc68428b1430082ceeef0eb698c259ce4dd5572853fdff919ae7f7bf47aa"
+      "bytes": 34452037,
+      "sha256": "eabc2639ecf1434811ad2597ab0c34097957f43050891b90f1503bdee1326e8a"
     },
     {
       "path": "harden/pnr/top_detail.def",
@@ -219,8 +220,8 @@
     },
     {
       "path": "harden/gds/top_placed.gds",
-      "bytes": 4781650,
-      "sha256": "e2f4c2a8465d7ec91890f4c585ecf39e3873597c3a046546d1f9d2eb6870b349"
+      "bytes": 4799110,
+      "sha256": "621392f578562462b30191f60fbf63004e159347ab5958ed9a3c98b530ad6f22"
     },
     {
       "path": "harden/gds/top_routed.gds",
@@ -229,23 +230,21 @@
     },
     {
       "path": "docs/screenshots/pnr-device.png",
-      "bytes": 22294,
-      "sha256": "fe8e236a42553e939291112ff70416e8372df8c8fe002fb15f401653670b5d4a"
+      "bytes": 655258,
+      "sha256": "4bfd9fa329724d2ee68ebef7750b5e8e616c698335f0e1effe9f020d1424ced4"
     },
     {
       "path": "docs/screenshots/pnr-routes.png",
-      "bytes": 1887772,
-      "sha256": "b44ce833a32147acc4171eb52215988a9ae899efbf6a18f058f34454d86500fe"
+      "bytes": 1887752,
+      "sha256": "ccdb658f51096308d2beb47a5f7aafadc11cd0e8fd2bbe3cdd69edbeb321aacf"
     }
   ],
   "metrics": {
     "drcSource": "top_drc.rpt",
     "drcViolationCount": 296,
     "staSource": "top_wns.rpt",
-    "worstNegativeSlackNs": -9.6351,
-    "totalNegativeSlackNs": -19477.1738,
     "powerSource": "top_power.rpt",
-    "totalPowerWatts": 0.00978
+    "totalPowerWatts": 0.0195
   },
   "notes": [
     "Flat-port top: Yosys cannot elaborate the interface-based reference top.",
