@@ -1,7 +1,7 @@
 {
   "schemaVersion": "photonip.gates/v1",
   "run": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64",
-  "generatedAt": "2026-12-21T09:35:26.075Z",
+  "generatedAt": "2026-12-21T12:16:55.627Z",
   "gates": [
     {
       "id": "A",
