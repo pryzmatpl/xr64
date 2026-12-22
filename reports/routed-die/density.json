@@ -1,53 +1,53 @@
 {
   "schemaVersion": "photonip.tapeout-density/v1",
   "pdk": "ihp-sg13g2",
-  "gds": "runs/four-chip-showcase/xr64-64/harden/gds/top_routed.gds",
-  "gdsDigest": "sha256:e32216b9a3533be7d3843527823f5aadee0cd53648a663b1572ae0624e42584b",
+  "gds": "runs/four-chip-showcase/xr64-64/harden/gds/top_filled.gds",
+  "gdsDigest": "sha256:3ef7ad04fc8b16b19d2bf2c1102354d75a82cfee9f7538a3cb782e286b955d57",
   "topCell": "photonip_xr64_lp_hardened_routed",
-  "dieAreaUm2": 34022946.025001004,
+  "dieAreaUm2": 34022958.050004005,
   "dieBasis": "top-cell-drawing",
   "strayPlacements": {
-    "count": 144,
+    "count": 496,
     "examples": [
       {
-        "cell": "sg13g2_Filler4000",
-        "because": "placed at (2260.00, 7471.00) its extent is x 2259.4..2280.6, y 7471.0..7651.0"
+        "cell": "Met1_M_FILL_CELL",
+        "because": "placed at (4555.00, 40.00) its extent is x 4555.0..4558.5, y 40.0..43.5"
       },
       {
-        "cell": "RM_IHPSG13_1P_8192x32_c4",
-        "because": "placed at (3831.90, 3590.58) its extent is x 3831.9..5352.1, y 3590.6..4208.9"
+        "cell": "Met1_M_FILL_CELL",
+        "because": "placed at (7365.00, 45.00) its extent is x 7365.0..7368.5, y 45.0..48.5"
       },
       {
-        "cell": "sg13g2_IOPadVss",
-        "because": "placed at (3380.00, 7471.00) its extent is x 3379.4..3460.6, y 7471.0..7651.0"
+        "cell": "Met1_M_FILL_CELL",
+        "because": "placed at (7370.00, 50.00) its extent is x 7370.0..7373.5, y 50.0..53.5"
       },
       {
-        "cell": "RM_IHPSG13_1P_8192x32_c4",
-        "because": "placed at (3831.90, 5230.68) its extent is x 3831.9..5352.1, y 5230.7..5849.0"
+        "cell": "Met1_M_FILL_CELL",
+        "because": "placed at (7375.00, 55.00) its extent is x 7375.0..7378.5, y 55.0..58.5"
       },
       {
-        "cell": "sg13g2_Filler10000",
-        "because": "placed at (3940.00, 7471.00) its extent is x 3939.4..3990.6, y 7471.0..7651.0"
+        "cell": "Met1_S_FILL_CELL",
+        "because": "placed at (7380.00, 55.00) its extent is x 7380.0..7381.0, y 55.0..56.0"
       },
       {
-        "cell": "sg13g2_Filler4000",
-        "because": "placed at (4554.00, 7060.00) its extent is x 4553.4..4574.6, y 7060.0..7240.0"
+        "cell": "Met2_S_FILL_CELL",
+        "because": "placed at (7380.00, 55.00) its extent is x 7380.0..7381.0, y 55.0..56.0"
       },
       {
-        "cell": "sg13g2_Filler10000",
-        "because": "placed at (4554.00, 7140.00) its extent is x 4553.4..4604.6, y 7140.0..7320.0"
+        "cell": "Met3_S_FILL_CELL",
+        "because": "placed at (7380.00, 54.00) its extent is x 7380.0..7381.0, y 54.0..55.0"
       },
       {
-        "cell": "sg13g2_Filler400",
-        "because": "placed at (4180.00, 7471.00) its extent is x 4179.4..4182.6, y 7471.0..7651.0"
+        "cell": "Met4_S_FILL_CELL",
+        "because": "placed at (7380.00, 54.00) its extent is x 7380.0..7381.0, y 54.0..55.0"
       },
       {
-        "cell": "sg13g2_Filler1000",
-        "because": "placed at (4260.00, 7471.00) its extent is x 4259.4..4265.6, y 7471.0..7651.0"
+        "cell": "Met5_S_FILL_CELL",
+        "because": "placed at (7380.00, 54.00) its extent is x 7380.0..7381.0, y 54.0..55.0"
       },
       {
-        "cell": "sg13g2_Filler200",
-        "because": "placed at (4100.00, 7471.00) its extent is x 4099.5..4101.5, y 7471.0..7651.0"
+        "cell": "Met2_S_FILL_CELL$1",
+        "because": "placed at (7382.58, 53.96) its extent is x 7382.6..7383.6, y 54.0..55.0"
       }
     ]
   },
@@ -61,7 +61,7 @@
         "datatype": 0
       },
       "areaUm2": 14159796.468075003,
-      "globalCoverage": 0.41618372664348324,
+      "globalCoverage": 0.416183579548379,
       "globalMin": 0.35,
       "globalMax": 0.55,
       "globalPass": true,
@@ -74,7 +74,7 @@
         "datatype": 0
       },
       "areaUm2": 8720856.173399998,
-      "globalCoverage": 0.2563227818952442,
+      "globalCoverage": 0.2563226913010573,
       "globalMin": 0.15,
       "globalMax": 1,
       "globalPass": true,
@@ -86,8 +86,8 @@
         "layer": 8,
         "datatype": 0
       },
-      "areaUm2": 12047836.681349969,
-      "globalCoverage": 0.35410915540638027,
+      "areaUm2": 18175888.93134997,
+      "globalCoverage": 0.5342242407211218,
       "globalMin": 0.35,
       "globalMax": 0.6,
       "globalPass": true,
@@ -99,8 +99,8 @@
         "layer": 10,
         "datatype": 0
       },
-      "areaUm2": 2123314.860799464,
-      "globalCoverage": 0.06240831876343669,
+      "areaUm2": 11507613.264399463,
+      "globalCoverage": 0.33823082776890145,
       "globalMin": 0.35,
       "globalMax": 0.6,
       "globalPass": false,
@@ -112,8 +112,8 @@
         "layer": 30,
         "datatype": 0
       },
-      "areaUm2": 3171945.4269000483,
-      "globalCoverage": 0.09322959347991837,
+      "areaUm2": 11746577.261700049,
+      "globalCoverage": 0.34525443803081274,
       "globalMin": 0.35,
       "globalMax": 0.6,
       "globalPass": false,
@@ -125,11 +125,11 @@
         "layer": 50,
         "datatype": 0
       },
-      "areaUm2": 7950243.808207952,
-      "globalCoverage": 0.23367299828668256,
+      "areaUm2": 16316164.808207951,
+      "globalCoverage": 0.4795633814152156,
       "globalMin": 0.35,
       "globalMax": 0.6,
-      "globalPass": false,
+      "globalPass": true,
       "coverageIsExact": true
     },
     {
@@ -138,11 +138,11 @@
         "layer": 67,
         "datatype": 0
       },
-      "areaUm2": 1582972.3882079986,
-      "globalCoverage": 0.04652661139469776,
+      "areaUm2": 13177188.388207998,
+      "globalCoverage": 0.38730284324018227,
       "globalMin": 0.35,
       "globalMax": 0.6,
-      "globalPass": false,
+      "globalPass": true,
       "coverageIsExact": true
     },
     {
@@ -151,11 +151,11 @@
         "layer": 126,
         "datatype": 0
       },
-      "areaUm2": 1388232.5380000002,
-      "globalCoverage": 0.04080283162368974,
+      "areaUm2": 15447982.538,
+      "globalCoverage": 0.45404583914472957,
       "globalMin": 0.25,
       "globalMax": 0.7,
-      "globalPass": false,
+      "globalPass": true,
       "coverageIsExact": true
     },
     {
@@ -164,16 +164,16 @@
         "layer": 134,
         "datatype": 0
       },
-      "areaUm2": 948252.91,
-      "globalCoverage": 0.027870981816307074,
+      "areaUm2": 15833602.91,
+      "globalCoverage": 0.465379961575626,
       "globalMin": 0.25,
       "globalMax": 0.7,
-      "globalPass": false,
+      "globalPass": true,
       "coverageIsExact": true
     }
   ],
-  "subject": "routed-die",
-  "signoff": true,
+  "subject": "unknown",
+  "signoff": false,
   "pdkCommit": "5e6d592e4002946a4616f798c357f0f3c06cf3b6",
-  "generatedAt": "2026-12-22T10:10:43.053Z"
+  "generatedAt": "2026-12-22T17:50:15.913Z"
 }

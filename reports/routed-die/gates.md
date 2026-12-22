@@ -1,7 +1,7 @@
 # Foundry gates — xr64-64
 
-**Status:** NOT READY — 24 blocker(s), 0 waiver(s)
-**Generated:** 2026-12-22T10:10:48.389Z
+**Status:** NOT READY — 15 blocker(s), 0 waiver(s)
+**Generated:** 2026-12-22T20:02:24.795Z
 **Run:** `/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64`
 
 ## Gate A — Hierarchy freeze: NOT_RUN
@@ -21,27 +21,19 @@
 
 | Check | Status | Detail |
 |---|---|---|
-| Metal2 global density | fail | 6.24 % outside the official limit |
-| Metal3 global density | fail | 9.32 % outside the official limit |
-| Metal4 global density | fail | 23.37 % outside the official limit |
-| Metal5 global density | fail | 4.65 % outside the official limit |
-| TopMetal1 global density | fail | 4.08 % outside the official limit |
-| TopMetal2 global density | fail | 2.79 % outside the official limit |
-| All density windows | fail | 6 density finding(s) across 6 layer(s) |
-| Metal2 filler present | fail | density fails but no fill record |
-| Metal3 filler present | fail | density fails but no fill record |
-| Metal4 filler present | fail | density fails but no fill record |
-| Metal5 filler present | fail | density fails but no fill record |
-| TopMetal1 filler present | fail | density fails but no fill record |
-| TopMetal2 filler present | fail | density fails but no fill record |
+| Metal2 global density | fail | 33.82 % outside the official limit |
+| Metal3 global density | fail | 34.53 % outside the official limit |
+| All density windows | fail | 2 density finding(s) across 2 layer(s) |
+| Metal2 filler present | pass | fill record present |
+| Metal3 filler present | pass | fill record present |
 | Fill-aware precheck clean | not_run | the official precheck has no completion line (still running or aborted); partial empty tables are not a pass |
 
 ## Gate C — Antenna and via integrity: FAIL
 
 | Check | Status | Detail |
 |---|---|---|
-| Antenna check after last metal edit | fail | latest log entry is fail — 0 net / 0 pin violation(s); official antenna deck: 75 violation(s) — 'Ant.e_Metal3', 'Ant.e_Metal4', 'Ant.e_Metal5', 'Ant.e_TopMetal1', 'Ant.e_TopMetal2' |
-| Via-stack integrity after last metal edit | pass | latest log entry is pass |
+| Antenna check after last metal edit | fail | latest log entry is fail — 735 net / 1003 pin violation(s) |
+| Via-stack integrity after last metal edit | not_run | latest log entry is not_run; top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it |
 
 ## Gate D — Foundry signoff authority: FAIL
 

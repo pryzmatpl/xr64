@@ -1,6 +1,5 @@
 {
   "schemaVersion": "photonip.antenna-via-log/v1",
-  "generatedAt": "2026-12-21T06:52:49.294092Z",
   "entries": [
     {
       "at": "2026-12-21T02:10:17.549501Z",
@@ -10,11 +9,27 @@
         "status": "fail",
         "netViolations": 0,
         "pinViolations": 0,
-        "notes": "official antenna deck: 75 violation(s) \u2014 'Ant.e_Metal3', 'Ant.e_Metal4', 'Ant.e_Metal5', 'Ant.e_TopMetal1', 'Ant.e_TopMetal2'"
+        "notes": "official antenna deck: 75 violation(s) — 'Ant.e_Metal3', 'Ant.e_Metal4', 'Ant.e_Metal5', 'Ant.e_TopMetal1', 'Ant.e_TopMetal2'"
       },
       "via": {
         "status": "pass",
         "notes": "4 via table(s) clean after the last metal edit (topvia1, topvia2, via1, vian)"
+      }
+    },
+    {
+      "at": "2026-12-22T19:54:46.824Z",
+      "gdsDigest": "sha256:e32216b9a3533be7d3843527823f5aadee0cd53648a663b1572ae0624e42584b",
+      "antenna": {
+        "status": "fail",
+        "netViolations": 735,
+        "pinViolations": 1003,
+        "report": "harden/reports/antenna-check.rpt",
+        "tool": "OpenROAD check_antennas (Gate C; the official deck is Gate D)"
+      },
+      "via": {
+        "status": "not_run",
+        "report": "harden/reports/top_drc.rpt",
+        "notes": "top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it"
       }
     }
   ]

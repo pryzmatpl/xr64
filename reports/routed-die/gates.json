@@ -1,7 +1,7 @@
 {
   "schemaVersion": "photonip.gates/v1",
   "run": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64",
-  "generatedAt": "2026-12-22T10:10:48.389Z",
+  "generatedAt": "2026-12-22T20:02:24.795Z",
   "gates": [
     {
       "id": "A",
@@ -68,79 +68,31 @@
           "id": "B.density.Metal2",
           "title": "Metal2 global density",
           "status": "fail",
-          "detail": "6.24 % outside the official limit"
+          "detail": "33.82 % outside the official limit"
         },
         {
           "id": "B.density.Metal3",
           "title": "Metal3 global density",
           "status": "fail",
-          "detail": "9.32 % outside the official limit"
-        },
-        {
-          "id": "B.density.Metal4",
-          "title": "Metal4 global density",
-          "status": "fail",
-          "detail": "23.37 % outside the official limit"
-        },
-        {
-          "id": "B.density.Metal5",
-          "title": "Metal5 global density",
-          "status": "fail",
-          "detail": "4.65 % outside the official limit"
-        },
-        {
-          "id": "B.density.TopMetal1",
-          "title": "TopMetal1 global density",
-          "status": "fail",
-          "detail": "4.08 % outside the official limit"
-        },
-        {
-          "id": "B.density.TopMetal2",
-          "title": "TopMetal2 global density",
-          "status": "fail",
-          "detail": "2.79 % outside the official limit"
+          "detail": "34.53 % outside the official limit"
         },
         {
           "id": "B.density",
           "title": "All density windows",
           "status": "fail",
-          "detail": "6 density finding(s) across 6 layer(s)"
+          "detail": "2 density finding(s) across 2 layer(s)"
         },
         {
           "id": "B.fill.Metal2",
           "title": "Metal2 filler present",
-          "status": "fail",
-          "detail": "density fails but no fill record"
+          "status": "pass",
+          "detail": "fill record present"
         },
         {
           "id": "B.fill.Metal3",
           "title": "Metal3 filler present",
-          "status": "fail",
-          "detail": "density fails but no fill record"
-        },
-        {
-          "id": "B.fill.Metal4",
-          "title": "Metal4 filler present",
-          "status": "fail",
-          "detail": "density fails but no fill record"
-        },
-        {
-          "id": "B.fill.Metal5",
-          "title": "Metal5 filler present",
-          "status": "fail",
-          "detail": "density fails but no fill record"
-        },
-        {
-          "id": "B.fill.TopMetal1",
-          "title": "TopMetal1 filler present",
-          "status": "fail",
-          "detail": "density fails but no fill record"
-        },
-        {
-          "id": "B.fill.TopMetal2",
-          "title": "TopMetal2 filler present",
-          "status": "fail",
-          "detail": "density fails but no fill record"
+          "status": "pass",
+          "detail": "fill record present"
         },
         {
           "id": "B.precheck",
@@ -159,13 +111,13 @@
           "id": "C.antenna",
           "title": "Antenna check after last metal edit",
           "status": "fail",
-          "detail": "latest log entry is fail — 0 net / 0 pin violation(s); official antenna deck: 75 violation(s) — 'Ant.e_Metal3', 'Ant.e_Metal4', 'Ant.e_Metal5', 'Ant.e_TopMetal1', 'Ant.e_TopMetal2'"
+          "detail": "latest log entry is fail — 735 net / 1003 pin violation(s)"
         },
         {
           "id": "C.via",
           "title": "Via-stack integrity after last metal edit",
-          "status": "pass",
-          "detail": "latest log entry is pass"
+          "status": "not_run",
+          "detail": "latest log entry is not_run; top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it"
         }
       ]
     },
@@ -401,7 +353,7 @@
     "antenna-via": {
       "status": "fail",
       "report": "harden/tapeout/antenna-via-log.json",
-      "notes": "latest entry 2026-12-21T02:10:17.549501Z: antenna fail, via pass"
+      "notes": "latest entry 2026-12-22T19:54:46.824Z: antenna fail, via not_run"
     },
     "analog": {
       "status": "not_run",
@@ -663,7 +615,7 @@
     }
   },
   "ready": false,
-  "blockers": 24,
+  "blockers": 15,
   "waivers": [],
   "boardGate": {
     "applicable": false,
