@@ -1,7 +1,7 @@
 # Foundry gates — xr64-64
 
 **Status:** NOT READY — 15 blocker(s), 0 waiver(s)
-**Generated:** 2026-12-23T00:10:28.042Z
+**Generated:** 2026-12-23T01:34:44.601Z
 **Run:** `/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64`
 
 ## Gate A — Hierarchy freeze: NOT_RUN
