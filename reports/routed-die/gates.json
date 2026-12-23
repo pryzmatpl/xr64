@@ -1,7 +1,7 @@
 {
   "schemaVersion": "photonip.gates/v1",
   "run": "/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64",
-  "generatedAt": "2026-12-22T20:02:24.795Z",
+  "generatedAt": "2026-12-23T00:10:28.042Z",
   "gates": [
     {
       "id": "A",
@@ -116,8 +116,8 @@
         {
           "id": "C.via",
           "title": "Via-stack integrity after last metal edit",
-          "status": "not_run",
-          "detail": "latest log entry is not_run; top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it"
+          "status": "fail",
+          "detail": "latest log entry is fail; top_drc.rpt reports 1570 violation(s)"
         }
       ]
     },
@@ -353,7 +353,7 @@
     "antenna-via": {
       "status": "fail",
       "report": "harden/tapeout/antenna-via-log.json",
-      "notes": "latest entry 2026-12-22T19:54:46.824Z: antenna fail, via not_run"
+      "notes": "latest entry 2026-12-23T00:05:54.453Z: antenna fail, via fail"
     },
     "analog": {
       "status": "not_run",

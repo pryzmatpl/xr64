@@ -31,6 +31,22 @@
         "report": "harden/reports/top_drc.rpt",
         "notes": "top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it"
       }
+    },
+    {
+      "at": "2026-12-23T00:05:54.453Z",
+      "gdsDigest": "sha256:e32216b9a3533be7d3843527823f5aadee0cd53648a663b1572ae0624e42584b",
+      "antenna": {
+        "status": "fail",
+        "netViolations": 735,
+        "pinViolations": 1003,
+        "report": "harden/reports/antenna-check.rpt",
+        "tool": "OpenROAD check_antennas (Gate C; the official deck is Gate D)"
+      },
+      "via": {
+        "status": "fail",
+        "report": "harden/reports/top_drc.rpt",
+        "notes": "top_drc.rpt reports 1570 violation(s)"
+      }
     }
   ]
 }

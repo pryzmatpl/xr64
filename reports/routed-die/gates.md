@@ -1,7 +1,7 @@
 # Foundry gates — xr64-64
 
 **Status:** NOT READY — 15 blocker(s), 0 waiver(s)
-**Generated:** 2026-12-22T20:02:24.795Z
+**Generated:** 2026-12-23T00:10:28.042Z
 **Run:** `/home/node/.jaisiu/workspace/jaisiu/runs/four-chip-showcase/xr64-64`
 
 ## Gate A — Hierarchy freeze: NOT_RUN
@@ -33,7 +33,7 @@
 | Check | Status | Detail |
 |---|---|---|
 | Antenna check after last metal edit | fail | latest log entry is fail — 735 net / 1003 pin violation(s) |
-| Via-stack integrity after last metal edit | not_run | latest log entry is not_run; top_drc.rpt predates the streamed GDS; re-run detailed route before trusting it |
+| Via-stack integrity after last metal edit | fail | latest log entry is fail; top_drc.rpt reports 1570 violation(s) |
 
 ## Gate D — Foundry signoff authority: FAIL
 
